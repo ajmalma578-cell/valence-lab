@@ -108,12 +108,9 @@ export const WhyChooseUsSection: React.FC = () => {
                 delay: (index % 3) * 0.07,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group rounded-3xl bg-white border border-[#EAEAEA] p-7 space-y-4 hover:border-[#1557F5] hover:-translate-y-1 transition-all duration-200"
+              className="group rounded-3xl bg-white border border-[#EAEAEA] p-7 space-y-3 hover:border-[#1557F5] hover:-translate-y-1 transition-all duration-200"
             >
               <div className="flex items-center justify-between gap-4">
-                <div className="w-11 h-11 rounded-xl bg-[#FAF9F8] border border-[#EAEAEA] text-[#1557F5] flex items-center justify-center group-hover:bg-[#1557F5] group-hover:text-white group-hover:border-[#1557F5] transition-colors duration-200">
-                  {renderIcon(item.iconName)}
-                </div>
                 <span className="font-mono-num text-xs font-bold text-[#111111]/40">
                   {item.number}
                 </span>
