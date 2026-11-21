@@ -13,6 +13,7 @@ import { Footer } from './components/Footer';
 import { DetailModal } from './components/DetailModal';
 import { CustomCursor } from './components/CustomCursor';
 import { BackToTop } from './components/BackToTop';
+import { ScrollRevealSection } from './components/ScrollRevealSection';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
@@ -205,37 +206,53 @@ export default function App() {
       default:
         return (
           <>
-            <HeroSection
-              onNavigate={handleNavigate}
-              onSelectServiceDetail={handleSelectServiceDetail}
-            />
+            <ScrollRevealSection immediate={true} testId="reveal-home-hero">
+              <HeroSection
+                onNavigate={handleNavigate}
+                onSelectServiceDetail={handleSelectServiceDetail}
+              />
+            </ScrollRevealSection>
 
-            <AboutSection
-              onNavigate={handleNavigate}
-              onPrefillService={handlePrefillService}
-              showBlueprint={false}
-            />
+            <ScrollRevealSection testId="reveal-home-about">
+              <AboutSection
+                onNavigate={handleNavigate}
+                onPrefillService={handlePrefillService}
+                showBlueprint={false}
+              />
+            </ScrollRevealSection>
 
-            <ServicesSection
-              onNavigate={handleNavigate}
-              onSelectServiceDetail={handleSelectServiceDetail}
-              onPrefillService={handlePrefillService}
-            />
+            <ScrollRevealSection testId="reveal-home-services">
+              <ServicesSection
+                onNavigate={handleNavigate}
+                onSelectServiceDetail={handleSelectServiceDetail}
+                onPrefillService={handlePrefillService}
+              />
+            </ScrollRevealSection>
 
-            <WhyChooseUsSection />
+            <ScrollRevealSection testId="reveal-home-why-choose-us">
+              <WhyChooseUsSection />
+            </ScrollRevealSection>
 
-            <ProjectsSection
-              onSelectProjectDemo={(project) => {
-                setSelectedProject(project);
-              }}
-              onPrefillService={handlePrefillService}
-            />
+            <ScrollRevealSection testId="reveal-home-projects">
+              <ProjectsSection
+                onSelectProjectDemo={(project) => {
+                  setSelectedProject(project);
+                }}
+                onPrefillService={handlePrefillService}
+              />
+            </ScrollRevealSection>
 
-            <ProcessSection onNavigate={handleNavigate} />
+            <ScrollRevealSection testId="reveal-home-process">
+              <ProcessSection onNavigate={handleNavigate} />
+            </ScrollRevealSection>
 
-            <CtaBannerSection onNavigate={handleNavigate} />
+            <ScrollRevealSection testId="reveal-home-cta">
+              <CtaBannerSection onNavigate={handleNavigate} />
+            </ScrollRevealSection>
 
-            <ContactSection prefilledService={prefilledService} />
+            <ScrollRevealSection testId="reveal-home-contact">
+              <ContactSection prefilledService={prefilledService} />
+            </ScrollRevealSection>
           </>
         );
     }

@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   validateContactForm,
+  formatInstagramBriefMessage,
+  buildInstagramDmUrl,
   filterDemoProjects,
   calculateCardTilt,
   shouldEnableInteractive3D,
@@ -13,7 +15,7 @@ import {
   computeProcessTimelineState,
   computeProcessBulbState,
 } from './validation';
-import { DEMO_PROJECTS_DATA } from '../data/valenceData';
+import { DEMO_PROJECTS_DATA, VALENCE_INSTAGRAM_DM_URL } from '../data/valenceData';
 
 test('validateContactForm rejects empty fields with clear messages', () => {
   const result = validateContactForm({
@@ -61,6 +63,30 @@ test('validateContactForm passes valid input and trims whitespace', () => {
   assert.deepEqual(result.errors, {});
   assert.equal(result.sanitized.name, 'Priya Sharma');
   assert.equal(result.sanitized.email, 'priya@valencelab.example');
+});
+
+test('buildInstagramDmUrl encodes all filled project brief fields into the Instagram DM link', () => {
+  const input = {
+    name: 'Alex Morgan',
+    email: 'alex@studio.io',
+    phone: '+1 555 010 2020',
+    service: 'E-commerce',
+    description: 'Looking to launch a fast modern storefront with product filters.',
+  };
+
+  const formatted = formatInstagramBriefMessage(input);
+  assert.ok(formatted.includes('Name: Alex Morgan'));
+  assert.ok(formatted.includes('Email: alex@studio.io'));
+  assert.ok(formatted.includes('Phone: +1 555 010 2020'));
+  assert.ok(formatted.includes('Service: E-commerce'));
+  assert.ok(formatted.includes('Project Details: Looking to launch a fast modern storefront'));
+
+  const url = buildInstagramDmUrl(VALENCE_INSTAGRAM_DM_URL, input);
+  assert.ok(url.startsWith(`${VALENCE_INSTAGRAM_DM_URL}?text=`));
+  assert.equal(
+    decodeURIComponent(url.slice(`${VALENCE_INSTAGRAM_DM_URL}?text=`.length)),
+    formatted
+  );
 });
 
 test('filterDemoProjects returns all items for All Categories and filters accurately by category', () => {

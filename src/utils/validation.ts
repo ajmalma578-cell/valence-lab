@@ -71,6 +71,24 @@ export function validateContactForm(input: ContactFormInput): ValidationResult {
   };
 }
 
+export function formatInstagramBriefMessage(input: ContactFormInput): string {
+  return [
+    'Hi VALENCE LAB! I would like to discuss a project:',
+    '',
+    `Name: ${input.name.trim()}`,
+    `Email: ${input.email.trim()}`,
+    `Phone: ${input.phone.trim()}`,
+    `Service: ${input.service.trim()}`,
+    `Project Details: ${input.description.trim()}`,
+  ].join('\n');
+}
+
+export function buildInstagramDmUrl(baseUrl: string, input: ContactFormInput): string {
+  const separator = baseUrl.includes('?') ? '&' : '?';
+  const message = formatInstagramBriefMessage(input);
+  return `${baseUrl}${separator}text=${encodeURIComponent(message)}`;
+}
+
 export function filterDemoProjects(
   projects: ProjectDemoItem[],
   category: ProjectCategoryFilter

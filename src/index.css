@@ -592,6 +592,83 @@
   animation: vlSculpturePulse 4s ease-in-out infinite;
 }
 
+/* ===== VALENCE LAB — Hero Contour Waves & Translucent 3D Glass Cubes ===== */
+@keyframes vlHeroWaveDriftSlow {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 10px, 0) scale(1.018);
+  }
+}
+
+@keyframes vlHeroWaveDriftMid {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(26px, -12px, 0) scale(1.022);
+  }
+}
+
+@keyframes vlHeroCubeSpinA {
+  0% {
+    transform: rotateX(22deg) rotateY(18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(382deg) rotateY(378deg) rotateZ(360deg);
+  }
+}
+
+@keyframes vlHeroCubeSpinB {
+  0% {
+    transform: rotateX(-16deg) rotateY(35deg) rotateZ(8deg);
+  }
+  100% {
+    transform: rotateX(344deg) rotateY(-325deg) rotateZ(368deg);
+  }
+}
+
+@keyframes vlHeroCubeSpinC {
+  0% {
+    transform: rotateX(32deg) rotateY(-24deg) rotateZ(12deg);
+  }
+  100% {
+    transform: rotateX(-328deg) rotateY(336deg) rotateZ(372deg);
+  }
+}
+
+.vl-hero-wave-drift-slow {
+  animation: vlHeroWaveDriftSlow 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.vl-hero-wave-drift-mid {
+  animation: vlHeroWaveDriftMid 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.vl-hero-cube-spin-a {
+  animation: vlHeroCubeSpinA 28s linear infinite;
+}
+
+.vl-hero-cube-spin-b {
+  animation: vlHeroCubeSpinB 34s linear infinite;
+}
+
+.vl-hero-cube-spin-c {
+  animation: vlHeroCubeSpinC 24s linear infinite;
+}
+
+@media (max-width: 767px) {
+  .vl-hero-wave-drift-slow {
+    animation-duration: 36s;
+  }
+  .vl-hero-wave-drift-mid {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -610,7 +687,12 @@
   .vl-bulb-orbit-reverse,
   .vl-bulb-ambient-pulse,
   .vl-sculpture-float,
-  .vl-sculpture-pulse {
+  .vl-sculpture-pulse,
+  .vl-hero-wave-drift-slow,
+  .vl-hero-wave-drift-mid,
+  .vl-hero-cube-spin-a,
+  .vl-hero-cube-spin-b,
+  .vl-hero-cube-spin-c {
     animation: none !important;
   }
   .vl-projects-eyebrow,

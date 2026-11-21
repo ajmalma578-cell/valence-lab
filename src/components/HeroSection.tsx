@@ -9,6 +9,7 @@ import {
 import { calculateCardTilt } from '../utils/validation';
 import { useInteractive3D } from '../utils/useInteractive3D';
 import { Cube3D, Ring3D, MiniBrowser3D } from './Floating3DDecor';
+import { HeroContourBackground } from './HeroContourBackground';
 
 interface HeroSectionProps {
   onNavigate: (sectionId: string) => void;
@@ -44,7 +45,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       id="home"
       className="relative overflow-hidden pt-10 pb-16 md:pt-16 md:pb-24"
     >
-      <div className="max-w-7xl mx-auto px-6">
+      <HeroContourBackground />
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
         {/* Main 2-Column Hero Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Column: Poster-Inspired Oversized Typography & CTAs with Word-by-Word Reveal */}

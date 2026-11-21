@@ -561,8 +561,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               />
             </div>
 
-            {/* Subtle Touch Swipe Navigation Chevrons on Mobile / Tablet */}
-            <div className="absolute top-[48%] -translate-y-1/2 w-full px-1 flex items-center justify-between pointer-events-none z-30">
+            {/* Desktop Navigation Chevrons (Hidden on mobile so visitors swipe cleanly) */}
+            <div
+              data-testid="services-chevron-controls"
+              className="hidden md:flex absolute top-[48%] -translate-y-1/2 w-full px-1 items-center justify-between pointer-events-none z-30"
+            >
               <button
                 type="button"
                 aria-label="Previous service"

@@ -1,11 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, Share2, CheckCircle2, AlertCircle, RotateCcw, Send } from 'lucide-react';
-import { SERVICES_DATA } from '../data/valenceData';
+import {
+  Mail,
+  Phone,
+  Share2,
+  CheckCircle2,
+  AlertCircle,
+  RotateCcw,
+  Send,
+  ArrowUpRight,
+  Copy,
+  Check,
+} from 'lucide-react';
+import { SERVICES_DATA, VALENCE_INSTAGRAM_DM_URL } from '../data/valenceData';
 import {
   ContactFormInput,
   ContactFormErrors,
   validateContactForm,
+  formatInstagramBriefMessage,
+  buildInstagramDmUrl,
 } from '../utils/validation';
 import { useInteractive3D } from '../utils/useInteractive3D';
 import {
@@ -29,6 +42,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
 
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [submittedRecord, setSubmittedRecord] = useState<ContactFormInput | null>(null);
+  const [instagramDmHref, setInstagramDmHref] = useState<string>(VALENCE_INSTAGRAM_DM_URL);
+  const [copiedBrief, setCopiedBrief] = useState<boolean>(false);
   const { prefersReducedMotion } = useInteractive3D();
 
   useEffect(() => {
@@ -36,6 +51,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
       setFormData((prev) => ({ ...prev, service: prefilledService }));
       setErrors((prev) => ({ ...prev, service: undefined }));
       setSubmittedRecord(null);
+      setCopiedBrief(false);
     }
   }, [prefilledService]);
 
@@ -49,6 +65,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
     }
   };
 
+  const handleCopyBrief = (record: ContactFormInput) => {
+    const formatted = formatInstagramBriefMessage(record);
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      navigator.clipboard
+        .writeText(formatted)
+        .then(() => setCopiedBrief(true))
+        .catch(() => {});
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const validation = validateContactForm(formData);
@@ -56,8 +82,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
       setErrors(validation.errors);
       return;
     }
+
+    const dmUrl = buildInstagramDmUrl(VALENCE_INSTAGRAM_DM_URL, validation.sanitized);
     setErrors({});
     setSubmittedRecord(validation.sanitized);
+    setInstagramDmHref(dmUrl);
+    handleCopyBrief(validation.sanitized);
+
+    // Trigger direct Instagram DM launch with filled message via anchor click
+    if (typeof document !== 'undefined') {
+      const link = document.createElement('a');
+      link.href = dmUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
   };
 
   const handleReset = () => {
@@ -70,6 +112,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
     });
     setErrors({});
     setSubmittedRecord(null);
+    setCopiedBrief(false);
   };
 
   return (
@@ -233,19 +276,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
 
                   <div className="space-y-2">
                     <div className="text-xs font-bold uppercase tracking-wider text-[#1557F5]">
-                      Frontend Interactive Demonstration State
+                      Instagram Direct Message Ready
                     </div>
                     <h3 className="font-display text-2xl font-extrabold text-[#111111]">
-                      Project Brief Validated
+                      Opening Instagram DM with Your Brief
                     </h3>
                     <p className="text-sm text-[#111111]/75 leading-relaxed">
-                      Your inquiry details passed client-side validation. Because this is a
-                      static frontend website without a backend server integration, no message
-                      has been transmitted over the network.
+                      Your filled project brief has been prepared for{' '}
+                      <span className="font-semibold text-[#111111]">@valence.lab</span> on
+                      Instagram DM
+                      {copiedBrief
+                        ? ' and copied to your clipboard so you can paste immediately if needed.'
+                        : '.'}
                     </p>
                   </div>
 
-                  {/* Summary of Validated Brief */}
+                  {/* Summary of Sent Brief */}
                   <div className="rounded-2xl bg-[#FAF9F8] border border-[#EAEAEA] p-5 space-y-3 text-sm">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
@@ -275,14 +321,45 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#1557F5] transition-colors cursor-pointer"
-                  >
-                    <RotateCcw className="w-4 h-4" />
-                    <span>Reset Form / Test Another Inquiry</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={instagramDmHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid="open-instagram-dm-link"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1557F5] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <span>Open Instagram DM</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => handleCopyBrief(submittedRecord)}
+                      className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#FAF9F8] border border-[#EAEAEA] text-[#111111] text-xs font-bold hover:border-[#1557F5] hover:text-[#1557F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      {copiedBrief ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#1557F5]" />
+                          <span>Brief Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Copy Brief</span>
+                        </>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-[#EAEAEA] text-[#111111]/75 text-xs font-bold hover:border-[#111111] hover:text-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>New Brief</span>
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
@@ -291,7 +368,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
                       Project Inquiry Brief
                     </h3>
                     <span className="text-xs text-[#111111]/60">
-                      Frontend-validated interactive form
+                      Sends directly to Instagram DM (@valence.lab)
                     </span>
                   </div>
 
@@ -476,7 +553,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
 
                   <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <p className="text-xs text-[#111111]/55">
-                      Static frontend preview — validates input without backend transmission.
+                      Opens your filled project brief directly in Instagram DM.
                     </p>
 
                     <button
