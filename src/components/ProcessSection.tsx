@@ -664,27 +664,22 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
             />
           </div>
 
-          {/* RIGHT COLUMN: Vertical Four Process Stages + Electric-Blue Progress Line */}
+          {/* RIGHT COLUMN: Vertical Four Process Stages + Segmented Ring-Ring Pipe Conduit */}
           <div className="lg:col-span-7 relative">
-            {/* Vertical Grey Track + Scroll-Driven Electric-Blue Fill */}
             <div
-              aria-hidden="true"
-              className="absolute left-[27px] sm:left-[31px] top-8 bottom-8 w-[2px] bg-[#EAEAEA] overflow-hidden"
+              data-testid="process-vertical-progress-bar"
+              className="flex flex-col gap-6 sm:gap-8 relative"
             >
-              <div
-                data-testid="process-vertical-progress-bar"
-                className="w-full h-full bg-[#1557F5] origin-top"
-                style={{
-                  transform: `scaleY(${lineProgress})`,
-                  willChange: 'transform',
-                }}
-              />
-            </div>
-
-            <div className="space-y-6 sm:space-y-8 relative">
               {PROCESS_STEPS_DATA.map((step, index) => {
                 const isActive = activeStepIndex === index;
                 const isCompleted = index < activeStepIndex;
+                const hasNextStage = index < PROCESS_STEPS_DATA.length - 1;
+                const segmentCount = Math.max(1, PROCESS_STEPS_DATA.length - 1);
+                const segmentFill = hasNextStage
+                  ? Math.max(0, Math.min(1, lineProgress * segmentCount - index))
+                  : 0;
+                const isPipeLit = segmentFill > 0.02;
+                const isPipeFull = segmentFill >= 0.98;
 
                 return (
                   <div
@@ -692,7 +687,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
                     ref={(el) => {
                       stepRefs.current[index] = el;
                     }}
-                    className={`relative flex items-start gap-4 sm:gap-6 ${
+                    className={`relative flex items-stretch gap-4 sm:gap-6 ${
                       prefersReducedMotion ? '' : 'transition-all duration-500 ease-out'
                     } ${
                       isVisible || prefersReducedMotion
@@ -705,33 +700,111 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
                         : { transitionDelay: `${index * 80}ms` }
                     }
                   >
-                    {/* Sequential Number Indicator Node */}
-                    <button
-                      type="button"
-                      onClick={() => handleSelectStage(index)}
-                      aria-current={isActive ? 'step' : undefined}
-                      aria-label={`Select stage ${step.number} ${step.title}`}
-                      data-testid={`process-node-${step.number}`}
-                      className={`relative z-10 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl font-mono-num text-base sm:text-lg font-bold flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5] ${
-                        prefersReducedMotion ? '' : 'transition-all duration-300 ease-out'
-                      } ${
-                        isActive
-                          ? 'bg-[#1557F5] text-white border-2 border-[#1557F5] shadow-[0_10px_24px_-6px_rgba(21,87,245,0.45)] ring-4 ring-[#1557F5]/15'
-                          : isCompleted
-                          ? 'bg-[#1557F5]/10 text-[#1557F5] border-2 border-[#1557F5]'
-                          : 'bg-white text-[#111111]/65 border-2 border-[#EAEAEA] hover:border-[#1557F5]/70 hover:text-[#1557F5]'
-                      }`}
-                    >
-                      <span>{step.number}</span>
-                      {isCompleted && (
-                        <span
-                          aria-label="Completed stage"
-                          className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#1557F5] text-white flex items-center justify-center shadow-xs"
+                    {/* Left Node + Premium Small Ring-Ring Pipe Conduit Column */}
+                    <div className="flex flex-col items-center shrink-0">
+                      {/* Sequential Number Indicator Node */}
+                      <button
+                        type="button"
+                        onClick={() => handleSelectStage(index)}
+                        aria-current={isActive ? 'step' : undefined}
+                        aria-label={`Select stage ${step.number} ${step.title}`}
+                        data-testid={`process-node-${step.number}`}
+                        className={`relative z-10 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl font-mono-num text-base sm:text-lg font-bold flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5] ${
+                          prefersReducedMotion ? '' : 'transition-all duration-300 ease-out'
+                        } ${
+                          isActive
+                            ? 'bg-[#1557F5] text-white border-2 border-[#1557F5] shadow-[0_10px_24px_-6px_rgba(21,87,245,0.45)] ring-4 ring-[#1557F5]/15'
+                            : isCompleted
+                            ? 'bg-[#1557F5]/10 text-[#1557F5] border-2 border-[#1557F5]'
+                            : 'bg-white text-[#111111]/65 border-2 border-[#EAEAEA] hover:border-[#1557F5]/70 hover:text-[#1557F5]'
+                        }`}
+                      >
+                        <span>{step.number}</span>
+                        {isCompleted && (
+                          <span
+                            aria-label="Completed stage"
+                            className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#1557F5] text-white flex items-center justify-center shadow-xs"
+                          >
+                            <Check className="w-3 h-3" strokeWidth={3} />
+                          </span>
+                        )}
+                      </button>
+
+                      {/* Precision Small Ring-Ring Pipe Segment (Only between 01->02, 02->03, 03->04) */}
+                      {hasNextStage && (
+                        <div
+                          aria-hidden="true"
+                          data-testid={`process-ring-pipe-${step.number}`}
+                          className="relative flex-1 -mb-6 sm:-mb-8 flex flex-col items-center pointer-events-none select-none z-0"
                         >
-                          <Check className="w-3 h-3" strokeWidth={3} />
-                        </span>
+                          {/* Top Machined Pipe Collar Ring */}
+                          <div
+                            className="w-[18px] h-[5px] rounded-full shrink-0 -mt-[1px] z-10 transition-all duration-300"
+                            style={{
+                              background: isPipeLit
+                                ? 'linear-gradient(90deg, #0E42C4 0%, #8CB5FF 36%, #1557F5 68%, #0B339B 100%)'
+                                : 'linear-gradient(90deg, #B5BDCB 0%, #FFFFFF 36%, #D7DCE5 70%, #9FA8B8 100%)',
+                              boxShadow: isPipeLit
+                                ? '0 1px 6px rgba(21, 87, 245, 0.35)'
+                                : '0 1px 2px rgba(17, 17, 17, 0.08)',
+                            }}
+                          />
+
+                          {/* Vertical Small Ring-Ring Corrugated Pipe Body */}
+                          <div
+                            className="relative flex-1 w-[13px] overflow-hidden border-x"
+                            style={{
+                              borderColor: isPipeLit
+                                ? 'rgba(21, 87, 245, 0.22)'
+                                : 'rgba(195, 202, 214, 0.85)',
+                              backgroundImage:
+                                'linear-gradient(90deg, rgba(17,17,17,0.14) 0%, rgba(255,255,255,0.88) 34%, rgba(255,255,255,0.22) 58%, rgba(17,17,17,0.18) 100%), repeating-linear-gradient(180deg, #CDD3DF 0px, #F6F8FB 2px, #FFFFFF 4px, #D7DCE6 6.5px, #AEB7C7 8px, #E4E8F0 9px)',
+                              boxShadow:
+                                'inset 0 2px 3px rgba(17,17,17,0.08), inset 0 -2px 3px rgba(17,17,17,0.08)',
+                            }}
+                          >
+                            {/* Illuminated Electric-Blue Ring-Ring Energy Fill */}
+                            <div
+                              className="absolute inset-x-0 top-0 w-full"
+                              style={{
+                                height: `${(segmentFill * 100).toFixed(2)}%`,
+                                backgroundImage:
+                                  'linear-gradient(90deg, rgba(8,30,104,0.34) 0%, rgba(196,219,255,0.82) 34%, rgba(21,87,245,0.12) 60%, rgba(8,30,104,0.36) 100%), repeating-linear-gradient(180deg, #0D3EC0 0px, #4C84FF 2px, #C6DBFF 4px, #1557F5 6.5px, #0B3196 8px, #2E6EF7 9px)',
+                                boxShadow: isPipeLit
+                                  ? '0 0 12px rgba(21, 87, 245, 0.42)'
+                                  : 'none',
+                                willChange: 'height',
+                              }}
+                            />
+
+                            {/* Leading Blue-White Ring Pulse Tip While Filling */}
+                            {segmentFill > 0.03 && segmentFill < 0.97 && (
+                              <div
+                                className="absolute inset-x-0 h-[5px] -translate-y-1/2 rounded-full bg-white"
+                                style={{
+                                  top: `${(segmentFill * 100).toFixed(2)}%`,
+                                  boxShadow:
+                                    '0 0 8px 2px rgba(21, 87, 245, 0.8), 0 0 3px 1px rgba(255, 255, 255, 0.95)',
+                                }}
+                              />
+                            )}
+                          </div>
+
+                          {/* Bottom Machined Pipe Collar Ring */}
+                          <div
+                            className="w-[18px] h-[5px] rounded-full shrink-0 -mb-[1px] z-10 transition-all duration-300"
+                            style={{
+                              background: isPipeFull
+                                ? 'linear-gradient(90deg, #0E42C4 0%, #8CB5FF 36%, #1557F5 68%, #0B339B 100%)'
+                                : 'linear-gradient(90deg, #B5BDCB 0%, #FFFFFF 36%, #D7DCE5 70%, #9FA8B8 100%)',
+                              boxShadow: isPipeFull
+                                ? '0 1px 6px rgba(21, 87, 245, 0.35)'
+                                : '0 1px 2px rgba(17, 17, 17, 0.08)',
+                            }}
+                          />
+                        </div>
                       )}
-                    </button>
+                    </div>
 
                     {/* Process Stage Card (Preserving Original Content) */}
                     <div
