@@ -150,6 +150,420 @@
   transform-style: preserve-3d;
 }
 
+/* ===== VALENCE LAB — Projects Section Premium CSS3 Motion ===== */
+@keyframes vlAmbientDriftPrimary {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(26px, -18px, 0) scale(1.05);
+  }
+}
+
+@keyframes vlAmbientDriftSecondary {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-22px, 16px, 0) scale(1.04);
+  }
+}
+
+.vl-projects-section {
+  position: relative;
+  overflow: hidden;
+  background-color: #FAF9F8;
+  padding: 4.25rem 0;
+  scroll-margin-top: 4rem;
+}
+
+@media (min-width: 640px) {
+  .vl-projects-section {
+    padding: 5.5rem 0;
+  }
+}
+
+.vl-projects-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.vl-projects-grid {
+  position: absolute;
+  inset: -24px;
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+  background-size: 38px 38px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 35%, transparent 95%);
+  mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 35%, transparent 95%);
+  transform: translate3d(0, calc(var(--projects-parallax, 0px) * 0.45), 0);
+  will-change: transform;
+}
+
+.vl-projects-orb-wrap {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, var(--projects-parallax, 0px), 0);
+  will-change: transform;
+}
+
+.vl-projects-orb-primary {
+  position: absolute;
+  top: -110px;
+  left: 12%;
+  width: 460px;
+  height: 460px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(21, 87, 245, 0.11) 0%, rgba(21, 87, 245, 0.03) 45%, transparent 72%);
+  animation: vlAmbientDriftPrimary 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.vl-projects-orb-secondary {
+  position: absolute;
+  bottom: -130px;
+  right: 8%;
+  width: 420px;
+  height: 420px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(21, 87, 245, 0.085) 0%, rgba(21, 87, 245, 0.02) 48%, transparent 74%);
+  animation: vlAmbientDriftSecondary 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.vl-projects-pointer-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    520px circle at var(--section-mx, 50%) var(--section-my, 50%),
+    rgba(21, 87, 245, 0.08),
+    transparent 65%
+  );
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vl-projects-section.is-pointer-active .vl-projects-pointer-glow {
+  opacity: 1;
+}
+
+.vl-projects-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.vl-projects-header {
+  margin-bottom: 2.5rem;
+}
+
+.vl-projects-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #1557F5;
+  margin-bottom: 0.6rem;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vl-projects-section.is-revealed .vl-projects-eyebrow {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.vl-projects-heading {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: #111111;
+  text-wrap: balance;
+}
+
+.vl-projects-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  margin-right: 0.28em;
+  padding-bottom: 0.06em;
+}
+
+.vl-projects-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.vl-projects-section.is-revealed .vl-projects-word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.vl-projects-underline-track {
+  margin-top: 1rem;
+  height: 2px;
+  width: 112px;
+  background-color: #EAEAEA;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.vl-projects-underline-fill {
+  height: 100%;
+  width: 100%;
+  background-color: #1557F5;
+  transform-origin: left center;
+  transform: scaleX(var(--underline-progress, 0));
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.vl-projects-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.125rem;
+  perspective: 1000px;
+}
+
+@media (min-width: 640px) {
+  .vl-projects-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+}
+
+.vl-project-card-slot {
+  opacity: 0;
+  transform: perspective(900px) translate3d(0, 22px, 0) rotateX(3deg);
+  transition: opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.vl-projects-section.is-revealed .vl-project-card-slot {
+  opacity: 1;
+  transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg);
+}
+
+.vl-project-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.6rem;
+  border-radius: 1rem;
+  background-color: #FFFFFF;
+  border: 1px solid #EAEAEA;
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow: 0 6px 20px -14px rgba(17, 17, 17, 0.08);
+  transform: perspective(900px)
+    rotateX(var(--card-rx, 0deg))
+    rotateY(var(--card-ry, 0deg))
+    translate3d(0, var(--card-ty, 0px), 0);
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.vl-project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    280px circle at var(--card-mx, 50%) var(--card-my, 50%),
+    rgba(21, 87, 245, 0.095),
+    transparent 68%
+  );
+  transition: opacity 280ms ease;
+}
+
+.vl-project-card:focus-visible {
+  outline: 2px solid #1557F5;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vl-project-card:hover {
+    --card-ty: -4px;
+    border-color: rgba(21, 87, 245, 0.65);
+    box-shadow: 0 22px 42px -22px rgba(21, 87, 245, 0.24),
+      0 6px 16px -10px rgba(17, 17, 17, 0.08);
+  }
+
+  .vl-project-card:hover::before {
+    opacity: 1;
+  }
+
+  .vl-project-card:hover .vl-project-name {
+    color: #1557F5;
+  }
+
+  .vl-project-card:hover .vl-project-name::after {
+    transform: scaleX(1);
+  }
+
+  .vl-project-card:hover .vl-project-arrow-btn {
+    background-color: #1557F5;
+    border-color: #1557F5;
+    color: #FFFFFF;
+  }
+
+  .vl-project-card:hover .vl-project-arrow-svg {
+    transform: translate3d(2px, -2px, 0);
+  }
+}
+
+.vl-project-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.vl-project-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1557F5;
+  flex-shrink: 0;
+}
+
+.vl-project-name {
+  position: relative;
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.125rem, 1.8vw, 1.325rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111111;
+  padding-bottom: 2px;
+  transition: color 240ms ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vl-project-name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: #1557F5;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vl-project-arrow-btn {
+  position: relative;
+  z-index: 1;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background-color: #FAF9F8;
+  border: 1px solid #EAEAEA;
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transform: translate3d(var(--arrow-mx, 0px), var(--arrow-my, 0px), 0);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease;
+  will-change: transform;
+}
+
+.vl-project-arrow-svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 767px) {
+  .vl-projects-orb-primary,
+  .vl-projects-orb-secondary {
+    animation: none;
+    opacity: 0.65;
+  }
+  .vl-projects-pointer-glow {
+    display: none;
+  }
+}
+
+/* ===== VALENCE LAB — Process 3D Electric-Blue Bulb Subtle Ambience ===== */
+@keyframes vlBulbOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vlBulbOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes vlBulbAmbientPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+.vl-bulb-orbit-slow {
+  animation: vlBulbOrbitSlow 28s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.vl-bulb-orbit-reverse {
+  animation: vlBulbOrbitReverse 36s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.vl-bulb-ambient-pulse {
+  animation: vlBulbAmbientPulse 4.6s ease-in-out infinite;
+  transform-origin: center center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -161,8 +575,22 @@
   .animate-mark-float-delayed,
   .animate-cube-3d,
   .animate-ring-3d,
-  .animate-window-float {
+  .animate-window-float,
+  .vl-projects-orb-primary,
+  .vl-projects-orb-secondary,
+  .vl-bulb-orbit-slow,
+  .vl-bulb-orbit-reverse,
+  .vl-bulb-ambient-pulse {
     animation: none !important;
+  }
+  .vl-projects-eyebrow,
+  .vl-projects-word,
+  .vl-project-card-slot {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .vl-projects-underline-fill {
+    transform: scaleX(1) !important;
   }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;

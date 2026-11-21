@@ -1,10 +1,25 @@
 import React from 'react';
-import { SERVICES_DATA, ServiceItem } from '../data/valenceData';
+import {
+  SERVICES_DATA,
+  ServiceItem,
+  VALENCE_INSTAGRAM_DM_URL,
+  VALENCE_INSTAGRAM_URL,
+  VALENCE_LINKEDIN_URL,
+} from '../data/valenceData';
 
 interface FooterProps {
   onNavigate: (sectionId: string) => void;
   onSelectServiceDetail: (service: ServiceItem) => void;
 }
+
+const FOOTER_NAV_LINKS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'process', label: 'Process' },
+  { id: 'contact', label: 'Contact' },
+] as const;
 
 export const Footer: React.FC<FooterProps> = ({
   onNavigate,
@@ -16,68 +31,59 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-white border-t border-[#EAEAEA] pt-16 pb-12">
+    <footer className="bg-white border-t border-[#EAEAEA] py-7">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-[#EAEAEA]">
-          {/* Column 1: Brand Identity & Footer Tagline */}
-          <div className="lg:col-span-5 space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pb-5 border-b border-[#EAEAEA] items-start">
+          {/* Column 1: Compact Brand Identity */}
+          <div className="md:col-span-4 space-y-2">
             <a
               href="#home"
               onClick={(e) => handleNavClick(e, 'home')}
-              className="inline-flex items-center gap-3 font-display text-2xl font-extrabold tracking-tight text-[#111111] hover:text-[#1557F5] transition-colors group"
+              className="inline-flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight text-[#111111] hover:text-[#1557F5] transition-colors group"
             >
               <img
                 src="/assets/aistudio/image_b1fd9c43.png"
                 alt="VALENCE LAB Logo"
-                className="w-10 h-10 rounded-xl object-contain bg-black shadow-sm transition-transform duration-200 group-hover:scale-105"
+                className="w-7 h-7 rounded-lg object-contain bg-black shadow-xs transition-transform duration-200 group-hover:scale-105"
               />
               <span>VALENCE LAB</span>
             </a>
-
-            <p className="font-display text-base font-bold text-[#1557F5]">
+            <p className="text-xs font-semibold text-[#1557F5]">
               Let&apos;s build your online presence.
-            </p>
-
-            <p className="text-sm text-[#111111]/70 max-w-md leading-relaxed">
-              VALENCE LAB helps businesses and individuals establish a professional online
-              presence through modern website development, customised ERP systems,
-              e-commerce platforms and personal portfolio websites.
             </p>
           </div>
 
           {/* Column 2: Quick Navigation */}
-          <div className="lg:col-span-2 space-y-3">
-            <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]">
-              Quick Navigation
+          <div className="md:col-span-3 space-y-2">
+            <h3 className="font-display text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
+              Navigation
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#111111]/75">
-              {[
-                { id: 'home', label: 'Home' },
-                { id: 'about', label: 'About' },
-                { id: 'services', label: 'Services' },
-                { id: 'projects', label: 'Projects' },
-                { id: 'process', label: 'Process' },
-                { id: 'contact', label: 'Contact' },
-              ].map((link) => (
-                <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
-                    onClick={(e) => handleNavClick(e, link.id)}
-                    className="hover:text-[#1557F5] transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#111111]/75">
+              {FOOTER_NAV_LINKS.map((link) => {
+                const isContact = link.id === 'contact';
+                return (
+                  <li key={link.id}>
+                    <a
+                      href={isContact ? VALENCE_INSTAGRAM_DM_URL : `#${link.id}`}
+                      target={isContact ? '_blank' : undefined}
+                      rel={isContact ? 'noopener noreferrer' : undefined}
+                      onClick={isContact ? undefined : (e) => handleNavClick(e, link.id)}
+                      className="hover:text-[#1557F5] transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
           {/* Column 3: Services */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]">
+          <div className="md:col-span-3 space-y-2">
+            <h3 className="font-display text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
               Services
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#111111]/75">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#111111]/75">
               {SERVICES_DATA.map((service) => (
                 <li key={service.id}>
                   <button
@@ -92,28 +98,28 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
 
-          {/* Column 4: Social Channels */}
-          <div className="lg:col-span-2 space-y-3">
-            <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#111111]">
-              Social Channels
+          {/* Column 4: Social */}
+          <div className="md:col-span-2 space-y-2">
+            <h3 className="font-display text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
+              Connect
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#111111]/75">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#111111]/75">
               <li>
                 <a
-                  href="https://www.linkedin.com/company/valence-lab"
+                  href={VALENCE_LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#1557F5] transition-colors inline-flex items-center gap-1.5"
+                  className="hover:text-[#1557F5] transition-colors"
                 >
                   LinkedIn
                 </a>
               </li>
               <li>
                 <a
-                  href="https://www.instagram.com/valence.lab?knvt=M3I2OGgyYXRjenpv"
+                  href={VALENCE_INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#1557F5] transition-colors inline-flex items-center gap-1.5"
+                  className="hover:text-[#1557F5] transition-colors"
                 >
                   Instagram
                 </a>
@@ -122,10 +128,10 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        {/* Bottom Copyright Row */}
-        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#111111]/60">
+        {/* Compact Copyright Row */}
+        <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#111111]/55">
           <p>© {new Date().getFullYear()} VALENCE LAB. All rights reserved.</p>
-          <p>NO WEBSITE? NO WAY! · Let&apos;s build your online presence.</p>
+          <p>NO WEBSITE? NO WAY!</p>
         </div>
       </div>
     </footer>

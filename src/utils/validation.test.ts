@@ -10,6 +10,8 @@ import {
   computeSwipeFeedback,
   computeCardHoverFeedback,
   computeProjectColumnParallax,
+  computeProcessTimelineState,
+  computeProcessBulbState,
 } from './validation';
 import { DEMO_PROJECTS_DATA } from '../data/valenceData';
 
@@ -227,4 +229,55 @@ test('computeProjectColumnParallax calculates symmetric opposite offsets for dua
   assert.equal(bottom.col1Offset, -20);
   assert.equal(bottom.col2Offset, 20);
   assert.equal(bottom.bgOffset, 30);
+});
+
+test('computeProcessTimelineState activates stages 01 to 04 sequentially with scroll progress', () => {
+  const s0 = computeProcessTimelineState(0, 4);
+  assert.equal(s0.activeStepIndex, 0);
+  assert.equal(s0.completedCount, 0);
+  assert.equal(s0.lineProgress, 0);
+
+  const s1 = computeProcessTimelineState(0.34, 4);
+  assert.equal(s1.activeStepIndex, 1);
+  assert.equal(s1.completedCount, 1);
+
+  const s2 = computeProcessTimelineState(0.67, 4);
+  assert.equal(s2.activeStepIndex, 2);
+  assert.equal(s2.completedCount, 2);
+
+  const s3 = computeProcessTimelineState(1, 4);
+  assert.equal(s3.activeStepIndex, 3);
+  assert.equal(s3.completedCount, 3);
+  assert.equal(s3.lineProgress, 1);
+
+  const clamped = computeProcessTimelineState(1.5, 4);
+  assert.equal(clamped.lineProgress, 1);
+  assert.equal(clamped.activeStepIndex, 3);
+});
+
+test('computeProcessBulbState starts OFF at Discover and progressively illuminates through Design, Develop, and Launch', () => {
+  const discover = computeProcessBulbState(0.05);
+  assert.equal(discover.activeStageIndex, 0);
+  assert.equal(discover.filamentGlow, 0);
+  assert.equal(discover.haloOpacity, 0);
+  assert.equal(discover.raysOpacity, 0);
+
+  const design = computeProcessBulbState(0.32);
+  assert.equal(design.activeStageIndex, 1);
+  assert.ok(design.filamentGlow > 0 && design.filamentGlow < 0.5);
+  assert.ok(design.pulseTravel > 0);
+  assert.equal(design.raysOpacity, 0);
+
+  const develop = computeProcessBulbState(0.64);
+  assert.equal(develop.activeStageIndex, 2);
+  assert.ok(develop.filamentGlow > design.filamentGlow);
+  assert.ok(develop.coreIllumination > design.coreIllumination);
+  assert.ok(develop.particlesOpacity > 0);
+
+  const launch = computeProcessBulbState(0.98);
+  assert.equal(launch.activeStageIndex, 3);
+  assert.equal(launch.filamentGlow, 1);
+  assert.equal(launch.coreIllumination, 1);
+  assert.equal(launch.haloOpacity, 1);
+  assert.equal(launch.raysOpacity, 1);
 });

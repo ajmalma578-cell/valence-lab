@@ -17,16 +17,48 @@ import { ServiceItem, ProjectDemoItem } from './data/valenceData';
 const SECTION_IDS = ['home', 'about', 'services', 'projects', 'process', 'contact'];
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState<string>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'about'>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#about' ? 'about' : 'home'
+  );
+  const [activeSection, setActiveSection] = useState<string>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#about' ? 'about' : 'home'
+  );
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectDemoItem | null>(null);
   const [prefilledService, setPrefilledService] = useState<string>('');
 
   const handleNavigate = (sectionId: string) => {
+    if (sectionId === 'about') {
+      setCurrentPage('about');
+      setActiveSection('about');
+      if (typeof window !== 'undefined') {
+        window.history.replaceState(null, '', '#about');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    const wasOnAbout = currentPage === 'about';
+    setCurrentPage('home');
     setActiveSection(sectionId);
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    const scrollToTarget = () => {
+      if (sectionId === 'home') {
+        window.history.replaceState(null, '', '#home');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      window.history.replaceState(null, '', `#${sectionId}`);
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    if (wasOnAbout) {
+      window.setTimeout(scrollToTarget, 60);
+    } else {
+      scrollToTarget();
     }
   };
 
@@ -36,6 +68,11 @@ export default function App() {
   };
 
   useEffect(() => {
+    if (currentPage === 'about') {
+      setActiveSection('about');
+      return;
+    }
+
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 180;
       for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
@@ -50,7 +87,7 @@ export default function App() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [currentPage]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -59,51 +96,63 @@ export default function App() {
         <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
 
         <main className="flex-1">
-        <HeroSection
+          {currentPage === 'about' ? (
+            <AboutSection
+              onNavigate={handleNavigate}
+              onPrefillService={handlePrefillService}
+              showBlueprint={true}
+              isStandalonePage={true}
+            />
+          ) : (
+            <>
+              <HeroSection
+                onNavigate={handleNavigate}
+                onSelectServiceDetail={(service) => {
+                  setSelectedProject(null);
+                  setSelectedService(service);
+                }}
+              />
+
+              <AboutSection
+                onNavigate={handleNavigate}
+                onPrefillService={handlePrefillService}
+                showBlueprint={false}
+              />
+
+              <ServicesSection
+                onSelectServiceDetail={(service) => {
+                  setSelectedProject(null);
+                  setSelectedService(service);
+                }}
+                onPrefillService={handlePrefillService}
+              />
+
+              <WhyChooseUsSection />
+
+              <ProjectsSection
+                onSelectProjectDemo={(project) => {
+                  setSelectedService(null);
+                  setSelectedProject(project);
+                }}
+                onPrefillService={handlePrefillService}
+              />
+
+              <ProcessSection onNavigate={handleNavigate} />
+
+              <CtaBannerSection onNavigate={handleNavigate} />
+
+              <ContactSection prefilledService={prefilledService} />
+            </>
+          )}
+        </main>
+
+        <Footer
           onNavigate={handleNavigate}
           onSelectServiceDetail={(service) => {
             setSelectedProject(null);
             setSelectedService(service);
           }}
         />
-
-        <AboutSection
-          onNavigate={handleNavigate}
-          onPrefillService={handlePrefillService}
-        />
-
-        <ServicesSection
-          onSelectServiceDetail={(service) => {
-            setSelectedProject(null);
-            setSelectedService(service);
-          }}
-          onPrefillService={handlePrefillService}
-        />
-
-        <WhyChooseUsSection />
-
-        <ProjectsSection
-          onSelectProjectDemo={(project) => {
-            setSelectedService(null);
-            setSelectedProject(project);
-          }}
-          onPrefillService={handlePrefillService}
-        />
-
-        <ProcessSection onNavigate={handleNavigate} />
-
-        <CtaBannerSection onNavigate={handleNavigate} />
-
-        <ContactSection prefilledService={prefilledService} />
-      </main>
-
-      <Footer
-        onNavigate={handleNavigate}
-        onSelectServiceDetail={(service) => {
-          setSelectedProject(null);
-          setSelectedService(service);
-        }}
-      />
 
         <DetailModal
           selectedService={selectedService}

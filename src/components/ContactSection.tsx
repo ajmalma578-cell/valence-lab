@@ -73,7 +73,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
   };
 
   return (
-    <section id="contact" className="py-14 md:py-20 border-b border-[#EAEAEA] scroll-mt-16">
+    <section id="contact" className="py-14 md:py-20 scroll-mt-16">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Contact Overview & Explicit Placeholders with Blur-to-Sharp Reveal */}

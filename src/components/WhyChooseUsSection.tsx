@@ -33,7 +33,7 @@ export const WhyChooseUsSection: React.FC = () => {
   };
 
   return (
-    <section className="relative py-12 sm:py-16 md:py-20 border-b border-[#EAEAEA] overflow-hidden scroll-mt-16">
+    <section className="relative py-12 sm:py-16 md:py-20 overflow-hidden scroll-mt-16">
       <div className="max-w-7xl mx-auto px-6 relative">
         {/* Subtle Parallax 3D Ring Accent */}
         <Parallax3DLayer

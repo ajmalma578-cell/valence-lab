@@ -351,3 +351,92 @@ export function computeCardHoverFeedback(
     catLookRotateY: Number((clampedX * 4.5).toFixed(2)),
   };
 }
+
+export interface ProcessTimelineState {
+  clampedProgress: number;
+  lineProgress: number;
+  activeStepIndex: number;
+  completedCount: number;
+}
+
+export function computeProcessTimelineState(
+  progress: number,
+  totalSteps = 4
+): ProcessTimelineState {
+  const safeTotal = Math.max(1, totalSteps);
+  const clamped = Number(Math.max(0, Math.min(1, progress)).toFixed(4));
+  const maxIndex = Math.max(1, safeTotal - 1);
+  const activeStepIndex = Math.min(
+    safeTotal - 1,
+    Math.floor(clamped * maxIndex + 0.12)
+  );
+
+  return {
+    clampedProgress: clamped,
+    lineProgress: clamped,
+    activeStepIndex,
+    completedCount: activeStepIndex,
+  };
+}
+
+export interface ProcessBulbState {
+  clampedProgress: number;
+  activeStageIndex: number;
+  filamentGlow: number;
+  coreIllumination: number;
+  haloOpacity: number;
+  raysOpacity: number;
+  particlesOpacity: number;
+  pulseTravel: number;
+}
+
+export function computeProcessBulbState(progress: number): ProcessBulbState {
+  const clamped = Number(Math.max(0, Math.min(1, progress)).toFixed(4));
+  const clamp01 = (v: number) => Number(Math.max(0, Math.min(1, v)).toFixed(3));
+
+  let activeStageIndex = 0;
+  if (clamped >= 0.78) {
+    activeStageIndex = 3;
+  } else if (clamped >= 0.48) {
+    activeStageIndex = 2;
+  } else if (clamped >= 0.2) {
+    activeStageIndex = 1;
+  }
+
+  // Stage 01 (0 - 0.18): Switched OFF (0). Smooth ramp through Stages 02 -> 04.
+  const filamentGlow =
+    clamped <= 0.18 ? 0 : clamp01((clamped - 0.18) / 0.74);
+
+  // Blue-white glass fill ramps softly in Stage 02 and expands strongly in Stage 03-04
+  const coreIllumination =
+    clamped <= 0.26 ? 0 : clamp01((clamped - 0.26) / 0.7);
+
+  // Soft electric-blue ambient halo
+  const haloOpacity =
+    clamped <= 0.22 ? 0 : clamp01((clamped - 0.22) / 0.74);
+
+  // Restrained electric-blue rays emerge cleanly toward Launch (Stage 03 -> 04)
+  const raysOpacity =
+    clamped <= 0.62 ? 0 : clamp01((clamped - 0.62) / 0.36);
+
+  // Subtle rotating blue light particles
+  const particlesOpacity =
+    clamped <= 0.3 ? 0 : clamp01((clamped - 0.3) / 0.65);
+
+  // Blue light pulse traveling up the stem into filament during Stage 02 — Design
+  const pulseTravel =
+    clamped <= 0.18 || clamped >= 0.56
+      ? 0
+      : clamp01((clamped - 0.18) / 0.34);
+
+  return {
+    clampedProgress: clamped,
+    activeStageIndex,
+    filamentGlow,
+    coreIllumination,
+    haloOpacity,
+    raysOpacity,
+    particlesOpacity,
+    pulseTravel,
+  };
+}

@@ -13,7 +13,7 @@ export const CtaBannerSection: React.FC<CtaBannerSectionProps> = ({ onNavigate }
   const { prefersReducedMotion } = useInteractive3D();
 
   return (
-    <section className="py-12 md:py-16 border-b border-[#EAEAEA]">
+    <section className="py-12 md:py-16">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

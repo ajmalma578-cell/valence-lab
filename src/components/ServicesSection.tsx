@@ -277,7 +277,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = () => {
     <section
       id="services"
       ref={sectionRef}
-      className="relative border-b border-[#EAEAEA] bg-[#FAF9F8] min-h-[200vh] sm:min-h-[215vh] lg:min-h-[230vh] scroll-mt-16"
+      className="relative bg-[#FAF9F8] min-h-[200vh] sm:min-h-[215vh] lg:min-h-[230vh] scroll-mt-16"
       style={{ overflowX: 'clip' }}
     >
       <div className="sticky top-16 sm:top-20 flex flex-col justify-center py-6 sm:py-8 lg:py-9">

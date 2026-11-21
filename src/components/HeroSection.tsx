@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Globe, Cpu, ShoppingBag, UserCheck, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   MASCOT_HERO_IMAGE,
-  SERVICES_DATA,
   ServiceItem,
   VALENCE_INSTAGRAM_DM_URL,
 } from '../data/valenceData';
@@ -13,7 +12,7 @@ import { Cube3D, Ring3D, MiniBrowser3D } from './Floating3DDecor';
 
 interface HeroSectionProps {
   onNavigate: (sectionId: string) => void;
-  onSelectServiceDetail: (service: ServiceItem) => void;
+  onSelectServiceDetail?: (service: ServiceItem) => void;
 }
 
 const HERO_LEAD_WORDS =
@@ -25,7 +24,6 @@ const HERO_DESC_WORDS =
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onNavigate,
-  onSelectServiceDetail,
 }) => {
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
   const [imgError, setImgError] = useState(false);
@@ -41,25 +39,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     setTilt({ rotateX: 0, rotateY: 0 });
   };
 
-  const getIcon = (iconName: ServiceItem['iconName']) => {
-    switch (iconName) {
-      case 'globe':
-        return <Globe className="w-4 h-4 text-[#1557F5] shrink-0" />;
-      case 'cpu':
-        return <Cpu className="w-4 h-4 text-[#1557F5] shrink-0" />;
-      case 'shopping-bag':
-        return <ShoppingBag className="w-4 h-4 text-[#1557F5] shrink-0" />;
-      case 'user-check':
-        return <UserCheck className="w-4 h-4 text-[#1557F5] shrink-0" />;
-      case 'search':
-        return <Search className="w-4 h-4 text-[#1557F5] shrink-0" />;
-    }
-  };
-
   return (
     <section
       id="home"
-      className="relative overflow-hidden pt-10 pb-16 md:pt-16 md:pb-24 border-b border-[#EAEAEA]"
+      className="relative overflow-hidden pt-10 pb-16 md:pt-16 md:pb-24"
     >
       <div className="max-w-7xl mx-auto px-6">
         {/* Main 2-Column Hero Split */}
@@ -316,46 +299,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* First-Screen Capability Strip: Immediately communicates the 5 pillars VALENCE LAB builds */}
-        <div className="mt-14 pt-8 border-t border-[#EAEAEA]">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-            <p className="text-xs font-bold tracking-wider uppercase text-[#111111]/60">
-              WHAT VALENCE LAB BUILDS
-            </p>
-            <p className="text-xs text-[#111111]/60">
-              Select any capability to inspect full deliverables
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {SERVICES_DATA.map((service) => (
-              <button
-                key={service.id}
-                type="button"
-                onClick={() => onSelectServiceDetail(service)}
-                className="group text-left p-4 rounded-2xl bg-white border border-[#EAEAEA] hover:border-[#1557F5] hover:-translate-y-0.5 transition-all duration-200 flex items-start justify-between gap-3 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5]"
-              >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono-num text-xs font-bold text-[#1557F5]">
-                      {service.number}.
-                    </span>
-                    <span className="font-display text-sm font-bold text-[#111111] group-hover:text-[#1557F5] transition-colors">
-                      {service.title}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#111111]/65 line-clamp-1">
-                    {service.deliverables[0]} &amp; more
-                  </p>
-                </div>
-                <div className="p-2 rounded-lg bg-[#FAF9F8] group-hover:bg-[#1557F5]/10 transition-colors">
-                  {getIcon(service.iconName)}
-                </div>
-              </button>
-            ))}
           </div>
         </div>
       </div>
