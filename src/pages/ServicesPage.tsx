@@ -81,11 +81,22 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 <article
                   key={service.id}
                   data-testid={`services-page-card-${service.id}`}
-                  className={`group rounded-3xl bg-white border border-[#EAEAEA] hover:border-[#1557F5] transition-colors duration-200 p-7 sm:p-9 flex flex-col justify-between gap-8 ${
+                  onMouseMove={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    e.currentTarget.style.setProperty(
+                      '--svc-mx',
+                      `${(e.clientX - rect.left).toFixed(1)}px`
+                    );
+                    e.currentTarget.style.setProperty(
+                      '--svc-my',
+                      `${(e.clientY - rect.top).toFixed(1)}px`
+                    );
+                  }}
+                  className={`vl-service-card-hover group relative overflow-hidden rounded-3xl bg-white border border-[#EAEAEA] p-7 sm:p-9 flex flex-col justify-between gap-8 ${
                     isFullSpan ? 'md:col-span-2' : ''
                   }`}
                 >
-                  <div className={isFullSpan ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-start' : 'space-y-6'}>
+                  <div className={isFullSpan ? 'relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start' : 'relative z-10 space-y-6'}>
                     <div className={isFullSpan ? 'lg:col-span-6 space-y-4' : 'space-y-4'}>
                       <div className="flex items-center justify-between gap-4">
                         <span className="font-mono-num text-xs font-bold tracking-wider text-[#1557F5]">
@@ -143,7 +154,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     </div>
                   </div>
 
-                  <div className="pt-5 border-t border-[#EAEAEA] flex flex-wrap items-center justify-between gap-3">
+                  <div className="relative z-10 pt-5 border-t border-[#EAEAEA] flex flex-wrap items-center justify-between gap-3">
                     <a
                       href={routeToHash({
                         page: 'service-detail',

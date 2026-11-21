@@ -505,18 +505,32 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                       transition: isDragging && isActive
                         ? 'none'
                         : isHoverActive
-                        ? 'transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, border-color 200ms ease'
-                        : 'transform 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease-out, box-shadow 200ms ease, border-color 200ms ease',
+                        ? 'transform 260ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1), border-color 240ms ease'
+                        : 'transform 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease-out, box-shadow 280ms ease, border-color 240ms ease',
                     }}
-                    className={`preserve-3d absolute inset-0 rounded-xl bg-white px-3 sm:px-5 flex items-center justify-center transition-colors transition-shadow ${
+                    className={`preserve-3d absolute inset-0 rounded-xl bg-white px-3 sm:px-5 flex items-center justify-center overflow-hidden ${
                       isActive
                         ? isHoverActive
-                          ? 'border border-[#1557F5]/50 shadow-[0_22px_38px_-10px_rgba(21,87,245,0.22)] ring-2 ring-[#1557F5]/15 cursor-pointer'
+                          ? 'border border-[#1557F5]/70 shadow-[0_24px_46px_-10px_rgba(21,87,245,0.32),0_0_26px_-4px_rgba(21,87,245,0.22)] ring-2 ring-[#1557F5]/20 cursor-pointer'
                           : 'border border-[#EAEAEA] shadow-[0_16px_30px_-10px_rgba(17,17,17,0.16)] cursor-pointer'
                         : 'border border-[#EAEAEA] pointer-events-none'
                     }`}
                   >
-                    <div className="flex items-center justify-center gap-2 sm:gap-2.5 text-center whitespace-nowrap pointer-events-none">
+                    {/* Subtle Electric-Blue Pointer-Tracked Glass Glow on Hover */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                      style={{
+                        opacity: isHoverActive ? 1 : 0,
+                        background: `radial-gradient(190px circle at ${Math.round(
+                          (cardHoverRelativePos.x + 0.5) * 100
+                        )}% ${Math.round(
+                          (cardHoverRelativePos.y + 0.5) * 100
+                        )}%, rgba(21, 87, 245, 0.12), rgba(21, 87, 245, 0.03) 55%, transparent 80%)`,
+                      }}
+                    />
+
+                    <div className="relative z-10 flex items-center justify-center gap-2 sm:gap-2.5 text-center whitespace-nowrap pointer-events-none">
                       <span className="inline-block overflow-hidden relative">
                         <motion.span
                           key={`num-${service.number}-${isActive}`}
@@ -534,7 +548,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                       >
                         —
                       </span>
-                      <h3 className="font-display text-xs sm:text-sm lg:text-base font-extrabold tracking-normal uppercase text-[#111111]">
+                      <h3
+                        className={`font-display text-xs sm:text-sm lg:text-base font-extrabold tracking-normal uppercase transition-colors duration-200 ${
+                          isHoverActive ? 'text-[#1557F5]' : 'text-[#111111]'
+                        }`}
+                      >
                         {service.shortTitle}
                       </h3>
                     </div>
