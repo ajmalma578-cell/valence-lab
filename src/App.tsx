@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -12,74 +12,129 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { DetailModal } from './components/DetailModal';
 import { CustomCursor } from './components/CustomCursor';
-import { ServiceItem, ProjectDemoItem } from './data/valenceData';
+import { BackToTop } from './components/BackToTop';
+import { AboutPage } from './pages/AboutPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
+import { ProjectsPage } from './pages/ProjectsPage';
+import { ProcessPage } from './pages/ProcessPage';
+import { ContactPage } from './pages/ContactPage';
+import { SERVICES_DATA, ServiceItem, ProjectDemoItem } from './data/valenceData';
+import {
+  AppRoute,
+  findServiceById,
+  getActiveNavSection,
+  getRouteTitle,
+  parseHashToRoute,
+  routeToHash,
+} from './utils/router';
 
-const SECTION_IDS = ['home', 'about', 'services', 'projects', 'process', 'contact'];
+const HOME_SECTION_IDS = ['home', 'about', 'services', 'projects', 'process', 'contact'];
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'about'>(() =>
-    typeof window !== 'undefined' && window.location.hash === '#about' ? 'about' : 'home'
+  const [route, setRoute] = useState<AppRoute>(() =>
+    typeof window !== 'undefined' ? parseHashToRoute(window.location.hash) : { page: 'home' }
   );
-  const [activeSection, setActiveSection] = useState<string>(() =>
-    typeof window !== 'undefined' && window.location.hash === '#about' ? 'about' : 'home'
-  );
-  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
+  const [homeScrollSection, setHomeScrollSection] = useState<string>('home');
   const [selectedProject, setSelectedProject] = useState<ProjectDemoItem | null>(null);
   const [prefilledService, setPrefilledService] = useState<string>('');
 
-  const handleNavigate = (sectionId: string) => {
-    if (sectionId === 'about') {
-      setCurrentPage('about');
-      setActiveSection('about');
-      if (typeof window !== 'undefined') {
-        window.history.replaceState(null, '', '#about');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-      return;
+  const navigateToRoute = useCallback((nextRoute: AppRoute) => {
+    setRoute(nextRoute);
+    if (nextRoute.page === 'home') {
+      setHomeScrollSection('home');
     }
 
-    const wasOnAbout = currentPage === 'about';
-    setCurrentPage('home');
-    setActiveSection(sectionId);
+    if (typeof window !== 'undefined') {
+      const nextHash = routeToHash(nextRoute);
+      if (window.location.hash !== nextHash) {
+        window.history.pushState(null, '', nextHash);
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
 
-    const scrollToTarget = () => {
-      if (sectionId === 'home') {
-        window.history.replaceState(null, '', '#home');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
+  const handleNavigate = useCallback(
+    (sectionId: string) => {
+      switch (sectionId) {
+        case 'about':
+          navigateToRoute({ page: 'about' });
+          return;
+        case 'services':
+          navigateToRoute({ page: 'services' });
+          return;
+        case 'projects':
+          navigateToRoute({ page: 'projects' });
+          return;
+        case 'process':
+          navigateToRoute({ page: 'process' });
+          return;
+        case 'contact':
+          navigateToRoute({ page: 'contact' });
+          return;
+        case 'home':
+        default:
+          navigateToRoute({ page: 'home' });
       }
-      window.history.replaceState(null, '', `#${sectionId}`);
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    [navigateToRoute]
+  );
+
+  const handleSelectServiceDetail = useCallback(
+    (service: ServiceItem) => {
+      setSelectedProject(null);
+      navigateToRoute({ page: 'service-detail', serviceId: service.id });
+    },
+    [navigateToRoute]
+  );
+
+  const handlePrefillService = useCallback(
+    (serviceTitle: string) => {
+      setPrefilledService(serviceTitle);
+      navigateToRoute({ page: 'contact' });
+    },
+    [navigateToRoute]
+  );
+
+  // Sync with browser Back / Forward buttons and direct hash changes
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const syncFromHash = () => {
+      const parsed = parseHashToRoute(window.location.hash);
+      setRoute(parsed);
+      if (parsed.page === 'home') {
+        setHomeScrollSection('home');
       }
+      window.scrollTo({ top: 0, behavior: 'auto' });
     };
 
-    if (wasOnAbout) {
-      window.setTimeout(scrollToTarget, 60);
-    } else {
-      scrollToTarget();
-    }
-  };
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
+  }, []);
 
-  const handlePrefillService = (serviceTitle: string) => {
-    setPrefilledService(serviceTitle);
-    handleNavigate('contact');
-  };
-
+  // Update document title per subpage
   useEffect(() => {
-    if (currentPage === 'about') {
-      setActiveSection('about');
-      return;
+    if (typeof document !== 'undefined') {
+      document.title = getRouteTitle(route);
     }
+  }, [route]);
+
+  // Track active Home section on scroll when viewing the Home landing page
+  useEffect(() => {
+    if (route.page !== 'home') return;
 
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 180;
-      for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
-        const id = SECTION_IDS[i];
+      for (let i = HOME_SECTION_IDS.length - 1; i >= 0; i--) {
+        const id = HOME_SECTION_IDS[i];
         const el = document.getElementById(id);
         if (el && el.offsetTop <= scrollPosition) {
-          setActiveSection(id);
+          setHomeScrollSection(id);
           break;
         }
       }
@@ -87,80 +142,123 @@ export default function App() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [currentPage]);
+  }, [route.page]);
+
+  const activeNavSection =
+    route.page === 'home' ? homeScrollSection : getActiveNavSection(route);
+
+  const renderPage = () => {
+    switch (route.page) {
+      case 'about':
+        return (
+          <AboutPage
+            onNavigate={handleNavigate}
+            onNavigateRoute={navigateToRoute}
+            onSelectServiceDetail={handleSelectServiceDetail}
+            onPrefillService={handlePrefillService}
+          />
+        );
+      case 'services':
+        return (
+          <ServicesPage
+            onNavigate={handleNavigate}
+            onNavigateRoute={navigateToRoute}
+            onSelectServiceDetail={handleSelectServiceDetail}
+            onPrefillService={handlePrefillService}
+          />
+        );
+      case 'service-detail': {
+        const service = findServiceById(route.serviceId) ?? SERVICES_DATA[0];
+        return (
+          <ServiceDetailPage
+            service={service}
+            onNavigate={handleNavigate}
+            onNavigateRoute={navigateToRoute}
+            onSelectServiceDetail={handleSelectServiceDetail}
+            onPrefillService={handlePrefillService}
+          />
+        );
+      }
+      case 'projects':
+        return (
+          <ProjectsPage
+            onNavigate={handleNavigate}
+            onNavigateRoute={navigateToRoute}
+            onSelectServiceDetail={handleSelectServiceDetail}
+          />
+        );
+      case 'process':
+        return (
+          <ProcessPage
+            onNavigate={handleNavigate}
+            onNavigateRoute={navigateToRoute}
+          />
+        );
+      case 'contact':
+        return (
+          <ContactPage
+            prefilledService={prefilledService}
+            onNavigateRoute={navigateToRoute}
+          />
+        );
+      case 'home':
+      default:
+        return (
+          <>
+            <HeroSection
+              onNavigate={handleNavigate}
+              onSelectServiceDetail={handleSelectServiceDetail}
+            />
+
+            <AboutSection
+              onNavigate={handleNavigate}
+              onPrefillService={handlePrefillService}
+              showBlueprint={false}
+            />
+
+            <ServicesSection
+              onNavigate={handleNavigate}
+              onSelectServiceDetail={handleSelectServiceDetail}
+              onPrefillService={handlePrefillService}
+            />
+
+            <WhyChooseUsSection />
+
+            <ProjectsSection
+              onSelectProjectDemo={(project) => {
+                setSelectedProject(project);
+              }}
+              onPrefillService={handlePrefillService}
+            />
+
+            <ProcessSection onNavigate={handleNavigate} />
+
+            <CtaBannerSection onNavigate={handleNavigate} />
+
+            <ContactSection prefilledService={prefilledService} />
+          </>
+        );
+    }
+  };
 
   return (
     <MotionConfig reducedMotion="user">
       <CustomCursor />
+      <BackToTop />
       <div className="min-h-screen bg-[#FAF9F8] text-[#111111] flex flex-col">
-        <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+        <Navbar activeSection={activeNavSection} onNavigate={handleNavigate} />
 
-        <main className="flex-1">
-          {currentPage === 'about' ? (
-            <AboutSection
-              onNavigate={handleNavigate}
-              onPrefillService={handlePrefillService}
-              showBlueprint={true}
-              isStandalonePage={true}
-            />
-          ) : (
-            <>
-              <HeroSection
-                onNavigate={handleNavigate}
-                onSelectServiceDetail={(service) => {
-                  setSelectedProject(null);
-                  setSelectedService(service);
-                }}
-              />
-
-              <AboutSection
-                onNavigate={handleNavigate}
-                onPrefillService={handlePrefillService}
-                showBlueprint={false}
-              />
-
-              <ServicesSection
-                onSelectServiceDetail={(service) => {
-                  setSelectedProject(null);
-                  setSelectedService(service);
-                }}
-                onPrefillService={handlePrefillService}
-              />
-
-              <WhyChooseUsSection />
-
-              <ProjectsSection
-                onSelectProjectDemo={(project) => {
-                  setSelectedService(null);
-                  setSelectedProject(project);
-                }}
-                onPrefillService={handlePrefillService}
-              />
-
-              <ProcessSection onNavigate={handleNavigate} />
-
-              <CtaBannerSection onNavigate={handleNavigate} />
-
-              <ContactSection prefilledService={prefilledService} />
-            </>
-          )}
-        </main>
+        <main className="flex-1">{renderPage()}</main>
 
         <Footer
           onNavigate={handleNavigate}
-          onSelectServiceDetail={(service) => {
-            setSelectedProject(null);
-            setSelectedService(service);
-          }}
+          onSelectServiceDetail={handleSelectServiceDetail}
         />
 
         <DetailModal
-          selectedService={selectedService}
+          selectedService={null}
           selectedProject={selectedProject}
-          onClose={() => {
-            setSelectedService(null);
-            setSelectedProject(null);
-          }}
+          onClose={() => setSelectedProject(null)}
           onPrefillService={handlePrefillService}
         />
       </div>

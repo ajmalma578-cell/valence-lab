@@ -564,6 +564,34 @@
   transform-origin: center center;
 }
 
+/* ===== VALENCE LAB — 3D Architectural Sculpture Animations ===== */
+@keyframes vlSculptureFloat {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotateX(1.5deg) rotateY(-1.5deg);
+  }
+}
+
+@keyframes vlSculpturePulse {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.vl-sculpture-float {
+  animation: vlSculptureFloat 9s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.vl-sculpture-pulse {
+  animation: vlSculpturePulse 4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -580,7 +608,9 @@
   .vl-projects-orb-secondary,
   .vl-bulb-orbit-slow,
   .vl-bulb-orbit-reverse,
-  .vl-bulb-ambient-pulse {
+  .vl-bulb-ambient-pulse,
+  .vl-sculpture-float,
+  .vl-sculpture-pulse {
     animation: none !important;
   }
   .vl-projects-eyebrow,
@@ -598,4 +628,5 @@
     animation-iteration-count: 1 !important;
   }
 }
+
 

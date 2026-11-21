@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   SERVICES_DATA,
   ServiceItem,
@@ -15,6 +15,7 @@ import {
 import { useInteractive3D } from '../utils/useInteractive3D';
 
 interface ServicesSectionProps {
+  onNavigate?: (sectionId: string) => void;
   onSelectServiceDetail?: (service: ServiceItem) => void;
   onPrefillService?: (serviceTitle: string) => void;
   _unusedProject?: ProjectDemoItem;
@@ -22,7 +23,10 @@ interface ServicesSectionProps {
 
 const STEP_INTERVAL_MS = 3200;
 
-export const ServicesSection: React.FC<ServicesSectionProps> = () => {
+export const ServicesSection: React.FC<ServicesSectionProps> = ({
+  onNavigate,
+  onSelectServiceDetail,
+}) => {
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
@@ -438,6 +442,27 @@ export const ServicesSection: React.FC<ServicesSectionProps> = () => {
                     key={service.id}
                     data-testid={`service-card-${service.id}`}
                     aria-hidden={!isActive}
+                    role={isActive && onSelectServiceDetail ? 'button' : undefined}
+                    tabIndex={isActive && onSelectServiceDetail ? 0 : undefined}
+                    onClick={
+                      isActive && onSelectServiceDetail
+                        ? (e) => {
+                            if (Math.abs(dragOffset) > 8) return;
+                            e.stopPropagation();
+                            onSelectServiceDetail(service);
+                          }
+                        : undefined
+                    }
+                    onKeyDown={
+                      isActive && onSelectServiceDetail
+                        ? (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              onSelectServiceDetail(service);
+                            }
+                          }
+                        : undefined
+                    }
                     onMouseEnter={
                       isActive
                         ? (e) => {
@@ -564,6 +589,40 @@ export const ServicesSection: React.FC<ServicesSectionProps> = () => {
               </button>
             </div>
           </div>
+
+          {/* Direct Subpage Actions for Active Service & Full Services Index */}
+          {(onSelectServiceDetail || onNavigate) && (
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+              {onSelectServiceDetail && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSelectServiceDetail(SERVICES_DATA[activeStepIndex] ?? SERVICES_DATA[0])
+                  }
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1557F5] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>
+                    Inspect {(SERVICES_DATA[activeStepIndex] ?? SERVICES_DATA[0]).shortTitle}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+
+              {onNavigate && (
+                <a
+                  href="#services"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('services');
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#111111]/75 hover:text-[#1557F5] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>Explore All Services</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
+          )}
 
           {/* Step Index Selector & Active Progress Rail (Visually hidden per user request; internal state, gestures & logic fully preserved) */}
           <div className="sr-only" aria-hidden="true">

@@ -49,14 +49,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
-            const isContact = link.id === 'contact';
             return (
               <a
                 key={link.id}
-                href={isContact ? VALENCE_INSTAGRAM_DM_URL : `#${link.id}`}
-                target={isContact ? '_blank' : undefined}
-                rel={isContact ? 'noopener noreferrer' : undefined}
-                onClick={isContact ? undefined : (e) => handleLinkClick(e, link.id)}
+                href={`#${link.id}`}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={(e) => handleLinkClick(e, link.id)}
                 className={`relative py-1 transition-colors whitespace-nowrap shrink-0 hover:text-[#1557F5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1557F5] ${
                   isActive ? 'text-[#1557F5] font-semibold' : 'text-[#111111]/80'
                 }`}
@@ -110,18 +108,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
           <div className="flex flex-col space-y-2">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
-              const isContact = link.id === 'contact';
               return (
                 <a
                   key={link.id}
-                  href={isContact ? VALENCE_INSTAGRAM_DM_URL : `#${link.id}`}
-                  target={isContact ? '_blank' : undefined}
-                  rel={isContact ? 'noopener noreferrer' : undefined}
-                  onClick={
-                    isContact
-                      ? () => setMobileMenuOpen(false)
-                      : (e) => handleLinkClick(e, link.id)
-                  }
+                  href={`#${link.id}`}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => handleLinkClick(e, link.id)}
                   className={`px-3 py-2.5 rounded-lg text-base font-medium transition-colors ${
                     isActive
                       ? 'bg-[#1557F5]/10 text-[#1557F5] font-semibold'

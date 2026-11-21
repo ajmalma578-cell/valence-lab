@@ -8,23 +8,16 @@ interface ProcessSectionProps {
   onNavigate?: (sectionId: string) => void;
 }
 
-const STAGE_ILLUMINATION_LABELS = [
-  'Standby · Filament Ready',
-  'Igniting · Electric Blue Pulse',
-  'Charging · Blue-White Spread',
-  'Launched · Full Illumination',
-] as const;
-
 interface ElectricBlueBulbProps {
   bulbState: ProcessBulbState;
   prefersReducedMotion: boolean;
-  compact?: boolean;
+  size?: 'mobile' | 'desktop';
 }
 
 const ElectricBlueLightBulb: React.FC<ElectricBlueBulbProps> = ({
   bulbState,
   prefersReducedMotion,
-  compact = false,
+  size = 'desktop',
 }) => {
   const rawId = useId().replace(/:/g, '');
   const {
@@ -38,11 +31,14 @@ const ElectricBlueLightBulb: React.FC<ElectricBlueBulbProps> = ({
 
   const isGlowing = filamentGlow > 0.05;
   const pulseCy = 258 - pulseTravel * 118;
+  const isMobileSize = size === 'mobile';
 
   return (
     <div
       className={`relative flex items-center justify-center select-none ${
-        compact ? 'w-[72px] h-[94px] shrink-0' : 'w-[240px] sm:w-[270px] h-[325px] sm:h-[360px]'
+        isMobileSize
+          ? 'w-[175px] sm:w-[210px] h-[235px] sm:h-[280px] shrink-0'
+          : 'w-[270px] xl:w-[300px] h-[365px] xl:h-[405px]'
       }`}
     >
       {/* Layer 1: Multi-Stop Electric-Blue Radial Ambient Halo (No Yellow / No Orange) */}
@@ -51,7 +47,7 @@ const ElectricBlueLightBulb: React.FC<ElectricBlueBulbProps> = ({
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
         style={{
           opacity: haloOpacity,
-          transform: `scale(${0.78 + coreIllumination * 0.34})`,
+          transform: `scale(${0.8 + coreIllumination * 0.36})`,
           transition: prefersReducedMotion ? undefined : 'opacity 180ms ease-out',
         }}
       >
@@ -60,44 +56,43 @@ const ElectricBlueLightBulb: React.FC<ElectricBlueBulbProps> = ({
             !prefersReducedMotion && isGlowing ? 'vl-bulb-ambient-pulse' : ''
           }`}
           style={{
-            background: compact
-              ? 'radial-gradient(circle at 50% 38%, rgba(21, 87, 245, 0.34) 0%, rgba(21, 87, 245, 0.12) 44%, transparent 72%)'
-              : 'radial-gradient(circle at 50% 36%, rgba(21, 87, 245, 0.32) 0%, rgba(164, 194, 255, 0.2) 26%, rgba(21, 87, 245, 0.08) 52%, transparent 74%)',
+            background:
+              'radial-gradient(circle at 50% 36%, rgba(21, 87, 245, 0.32) 0%, rgba(164, 194, 255, 0.2) 26%, rgba(21, 87, 245, 0.08) 52%, transparent 74%)',
           }}
         />
       </div>
 
-      {/* Layer 2: Subtle Rotating Electric-Blue Light Particles (Desktop / Full Stage) */}
-      {!compact && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center"
-          style={{
-            opacity: particlesOpacity,
-            transition: prefersReducedMotion ? undefined : 'opacity 260ms ease-out',
-          }}
+      {/* Layer 2: Subtle Rotating Electric-Blue Light Particles */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        style={{
+          opacity: particlesOpacity,
+          transition: prefersReducedMotion ? undefined : 'opacity 260ms ease-out',
+        }}
+      >
+        <svg
+          viewBox="0 0 280 280"
+          className={`${
+            isMobileSize ? 'w-[185px] h-[185px] -mt-10' : 'w-[265px] h-[265px] -mt-14'
+          } overflow-visible`}
+          fill="none"
         >
-          <svg
-            viewBox="0 0 280 280"
-            className="w-[250px] h-[250px] -mt-14 overflow-visible"
-            fill="none"
-          >
-            <g className={prefersReducedMotion ? '' : 'vl-bulb-orbit-slow'}>
-              <circle cx="140" cy="140" r="106" stroke="#1557F5" strokeOpacity="0.12" strokeWidth="1" strokeDasharray="3 9" />
-              <circle cx="140" cy="34" r="2.4" fill="#1557F5" fillOpacity="0.85" />
-              <circle cx="240" cy="112" r="1.8" fill="#1557F5" fillOpacity="0.6" />
-              <circle cx="62" cy="212" r="2" fill="#FFFFFF" stroke="#1557F5" strokeWidth="1" />
-              <circle cx="212" cy="218" r="1.5" fill="#1557F5" fillOpacity="0.7" />
-            </g>
-            <g className={prefersReducedMotion ? '' : 'vl-bulb-orbit-reverse'}>
-              <circle cx="140" cy="140" r="122" stroke="#EAEAEA" strokeOpacity="0.7" strokeWidth="0.8" strokeDasharray="2 14" />
-              <circle cx="24" cy="126" r="1.7" fill="#1557F5" fillOpacity="0.65" />
-              <circle cx="256" cy="158" r="2.1" fill="#1557F5" fillOpacity="0.55" />
-              <circle cx="164" cy="20" r="1.4" fill="#FFFFFF" stroke="#1557F5" strokeWidth="0.9" />
-            </g>
-          </svg>
-        </div>
-      )}
+          <g className={prefersReducedMotion ? '' : 'vl-bulb-orbit-slow'}>
+            <circle cx="140" cy="140" r="106" stroke="#1557F5" strokeOpacity="0.12" strokeWidth="1" strokeDasharray="3 9" />
+            <circle cx="140" cy="34" r="2.4" fill="#1557F5" fillOpacity="0.85" />
+            <circle cx="240" cy="112" r="1.8" fill="#1557F5" fillOpacity="0.6" />
+            <circle cx="62" cy="212" r="2" fill="#FFFFFF" stroke="#1557F5" strokeWidth="1" />
+            <circle cx="212" cy="218" r="1.5" fill="#1557F5" fillOpacity="0.7" />
+          </g>
+          <g className={prefersReducedMotion ? '' : 'vl-bulb-orbit-reverse'}>
+            <circle cx="140" cy="140" r="122" stroke="#EAEAEA" strokeOpacity="0.7" strokeWidth="0.8" strokeDasharray="2 14" />
+            <circle cx="24" cy="126" r="1.7" fill="#1557F5" fillOpacity="0.65" />
+            <circle cx="256" cy="158" r="2.1" fill="#1557F5" fillOpacity="0.55" />
+            <circle cx="164" cy="20" r="1.4" fill="#FFFFFF" stroke="#1557F5" strokeWidth="0.9" />
+          </g>
+        </svg>
+      </div>
 
       {/* Layer 3: Studio Product-Render 3D Electric-Blue Glass Light Bulb SVG */}
       <svg
@@ -513,13 +508,13 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
         const isDesktop = window.innerWidth >= 1024;
         const focusY = isDesktop
           ? Math.min(255, vh * 0.32)
-          : Math.min(245, vh * 0.34);
+          : Math.round(vh * 0.56);
         const span = Math.max(220, lastTop - firstTop);
         const raw = (focusY - firstTop) / span;
         clamped = Math.max(0, Math.min(1, raw));
       } else {
         const rect = trackEl.getBoundingClientRect();
-        const startY = vh * 0.34;
+        const startY = vh * 0.45;
         const distance = Math.max(220, rect.height - vh * 0.35);
         clamped = Math.max(0, Math.min(1, (startY - rect.top) / distance));
       }
@@ -560,8 +555,10 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
       const targetEl = stepRefs.current[index];
       if (targetEl) {
         const rect = targetEl.getBoundingClientRect();
-        const headerOffset = window.innerWidth < 1024 ? 214 : 140;
-        if (rect.top < headerOffset || rect.bottom > window.innerHeight - 24) {
+        const vh = window.innerHeight || 800;
+        const mobileStickyOffset = 73 + Math.min(360, Math.max(240, vh * 0.44)) + 16;
+        const headerOffset = window.innerWidth < 1024 ? mobileStickyOffset : 140;
+        if (rect.top < headerOffset || rect.bottom > vh - 24) {
           const desiredTop = window.scrollY + rect.top - headerOffset;
           window.scrollTo({
             top: Math.max(0, desiredTop),
@@ -638,72 +635,33 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
           ref={stageTrackRef}
           className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
         >
-          {/* MOBILE / TABLET DEDICATED STICKY COMPACT BULB BAR (< lg) */}
+          {/* MOBILE / TABLET HALF-SCREEN STICKY BULB STAGE (< lg) — Bulb & Animation Only, Top Half Fixed While Bottom Half Scrolls */}
           <div
             data-testid="process-mobile-sticky-bulb"
-            className="lg:hidden sticky top-[77px] md:top-[69px] z-20 -mx-1 px-4 py-3 rounded-2xl bg-[#FAF9F8]/95 backdrop-blur-md border border-[#EAEAEA] shadow-[0_10px_24px_-16px_rgba(17,17,17,0.14)] flex items-center justify-between gap-4"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <ElectricBlueLightBulb
-                bulbState={bulbState}
-                prefersReducedMotion={prefersReducedMotion}
-                compact={true}
-              />
-              <div className="min-w-0 space-y-1">
-                <div className="font-mono-num text-[11px] font-bold text-[#1557F5]">
-                  {activeStep.number} — {activeStep.title.toUpperCase()}
-                </div>
-                <p className="font-display text-sm font-extrabold text-[#111111] truncate">
-                  {STAGE_ILLUMINATION_LABELS[activeStepIndex]}
-                </p>
-                {/* Compact Scroll Progress Bar */}
-                <div className="w-36 sm:w-48 h-1.5 rounded-full bg-[#EAEAEA] overflow-hidden">
-                  <div
-                    className="h-full bg-[#1557F5] origin-left"
-                    style={{
-                      transform: `scaleX(${Math.max(0.08, lineProgress)})`,
-                      transition: prefersReducedMotion ? undefined : 'transform 180ms ease-out',
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <span className="font-mono-num text-xs font-bold text-[#111111] bg-white border border-[#EAEAEA] px-2.5 py-1 rounded-lg shrink-0">
-              {Math.round(bulbState.filamentGlow * 100)}%
-            </span>
-          </div>
-
-          {/* DESKTOP STICKY 3D ELECTRIC-BLUE BULB STAGE (LEFT COLUMN, lg+) */}
-          <div
-            data-testid="process-desktop-sticky-bulb"
-            className="hidden lg:flex lg:col-span-5 lg:sticky lg:top-24 flex-col items-center justify-center rounded-3xl bg-white border border-[#EAEAEA] px-8 py-10 shadow-[0_16px_40px_-24px_rgba(17,17,17,0.1)]"
+            className="lg:hidden sticky top-[73px] md:top-[69px] z-20 -mx-6 px-6 h-[44svh] min-h-[240px] max-h-[360px] bg-[#FAF9F8] flex items-center justify-center"
           >
             <ElectricBlueLightBulb
               bulbState={bulbState}
               prefersReducedMotion={prefersReducedMotion}
+              size="mobile"
             />
+            {/* Soft seamless bottom fade so scrolling stage cards glide cleanly beneath the bulb half */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 -bottom-6 h-6 bg-gradient-to-b from-[#FAF9F8] to-transparent"
+            />
+          </div>
 
-            {/* Stage Status Readout Below Bulb */}
-            <div className="w-full pt-5 mt-3 border-t border-[#EAEAEA] flex items-center justify-between gap-4">
-              <div>
-                <span className="font-mono-num text-[11px] font-bold text-[#1557F5] uppercase tracking-wider block">
-                  {activeStep.number} — {activeStep.title}
-                </span>
-                <span className="font-display text-sm font-bold text-[#111111] mt-0.5 block">
-                  {STAGE_ILLUMINATION_LABELS[activeStepIndex]}
-                </span>
-              </div>
-
-              <div className="text-right shrink-0">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#111111]/45 block">
-                  Output
-                </span>
-                <span className="font-mono-num text-sm font-extrabold text-[#1557F5]">
-                  {Math.round(bulbState.filamentGlow * 100)}%
-                </span>
-              </div>
-            </div>
+          {/* DESKTOP STICKY 3D ELECTRIC-BLUE BULB STAGE (LEFT COLUMN, lg+) — Pure Bulb & Animation Only */}
+          <div
+            data-testid="process-desktop-sticky-bulb"
+            className="hidden lg:flex lg:col-span-5 lg:sticky lg:top-28 items-center justify-center py-6"
+          >
+            <ElectricBlueLightBulb
+              bulbState={bulbState}
+              prefersReducedMotion={prefersReducedMotion}
+              size="desktop"
+            />
           </div>
 
           {/* RIGHT COLUMN: Vertical Four Process Stages + Electric-Blue Progress Line */}

@@ -2,7 +2,6 @@ import React from 'react';
 import {
   SERVICES_DATA,
   ServiceItem,
-  VALENCE_INSTAGRAM_DM_URL,
   VALENCE_INSTAGRAM_URL,
   VALENCE_LINKEDIN_URL,
 } from '../data/valenceData';
@@ -59,22 +58,17 @@ export const Footer: React.FC<FooterProps> = ({
               Navigation
             </h3>
             <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#111111]/75">
-              {FOOTER_NAV_LINKS.map((link) => {
-                const isContact = link.id === 'contact';
-                return (
-                  <li key={link.id}>
-                    <a
-                      href={isContact ? VALENCE_INSTAGRAM_DM_URL : `#${link.id}`}
-                      target={isContact ? '_blank' : undefined}
-                      rel={isContact ? 'noopener noreferrer' : undefined}
-                      onClick={isContact ? undefined : (e) => handleNavClick(e, link.id)}
-                      className="hover:text-[#1557F5] transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                );
-              })}
+              {FOOTER_NAV_LINKS.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    onClick={(e) => handleNavClick(e, link.id)}
+                    className="hover:text-[#1557F5] transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -86,13 +80,16 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#111111]/75">
               {SERVICES_DATA.map((service) => (
                 <li key={service.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectServiceDetail(service)}
-                    className="text-left hover:text-[#1557F5] transition-colors cursor-pointer"
+                  <a
+                    href={`#services/${service.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectServiceDetail(service);
+                    }}
+                    className="hover:text-[#1557F5] transition-colors"
                   >
                     {service.title}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
