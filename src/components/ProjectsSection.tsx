@@ -543,11 +543,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         if (rel < 0) {
           // Card sliding away to the left as visitor scrolls down or swipes left
           const t = Math.min(1.25, -rel);
-          const txPercent = -t * 124;
-          const scale = Math.max(0.88, 1 - t * 0.08);
-          const rotZ = -t * 3.5;
+          const normT = Math.min(1, t);
+          const slideEase = 1 - Math.pow(1 - normT, 1.35);
+          const txPercent = -slideEase * 124 - Math.max(0, t - 1) * 30;
+          const scale = Math.max(0.88, 1 - slideEase * 0.08);
+          const rotZ = -slideEase * 3.6;
           // Keep card opaque until it has slid past the center of the incoming card to prevent ghosting overlap
-          const opacity = t <= 0.52 ? 1 : Math.max(0, 1 - (t - 0.52) / 0.45);
+          const opacity = t <= 0.54 ? 1 : Math.max(0, 1 - (t - 0.54) / 0.42);
           const zIndex = t < 0.95 ? 35 : 5;
 
           holder.style.zIndex = String(zIndex);
@@ -560,11 +562,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         } else if (rel <= 1) {
           // Interpolating between slot 1 (rel=1, +stackStepX, scale 0.91) and Active Foreground Card (rel=0, 0px, scale 1.0)
           const t = rel; // 0 at active front, 1 at 2nd card slot
-          const txPx = t * stackStepX;
-          const tyPx = t * stackStepY;
-          const tzPx = -t * 40;
-          const scale = 1 - t * 0.09;
-          const zIndex = Math.round(30 - t * 10);
+          const smoothT = t * t * (3 - 2 * t);
+          const txPx = smoothT * stackStepX;
+          const tyPx = smoothT * stackStepY;
+          const tzPx = -smoothT * 40;
+          const scale = 1 - smoothT * 0.09;
+          const zIndex = Math.round(30 - smoothT * 10);
 
           holder.style.zIndex = String(zIndex);
           holder.style.opacity = '1';
@@ -578,11 +581,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         } else if (rel <= 2) {
           // Interpolating between slot 2 (rel=2, +1.95*stackStepX, scale 0.82) and slot 1 (rel=1, +stackStepX, scale 0.91)
           const t = rel - 1; // 0 at slot 1, 1 at slot 2
-          const txPx = stackStepX * (1 + t * 0.95);
-          const tyPx = stackStepY * (1 + t);
-          const tzPx = -40 - t * 40;
-          const scale = 0.91 - t * 0.09;
-          const zIndex = Math.round(20 - t * 10);
+          const smoothT = t * t * (3 - 2 * t);
+          const txPx = stackStepX * (1 + smoothT * 0.95);
+          const tyPx = stackStepY * (1 + smoothT);
+          const tzPx = -40 - smoothT * 40;
+          const scale = 0.91 - smoothT * 0.09;
+          const zIndex = Math.round(20 - smoothT * 10);
 
           holder.style.zIndex = String(zIndex);
           holder.style.opacity = '1';
@@ -596,11 +600,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         } else if (rel <= 3) {
           // 4th card emerging smoothly into slot 2 from behind
           const t = rel - 2; // 0 at slot 2, 1 at slot 3
-          const txPx = stackStepX * (1.95 + t * 0.35);
-          const tyPx = stackStepY * (2 + t * 0.5);
-          const tzPx = -80 - t * 40;
-          const scale = 0.82 - t * 0.07;
-          const opacity = Math.max(0, 1 - t);
+          const smoothT = t * t * (3 - 2 * t);
+          const txPx = stackStepX * (1.95 + smoothT * 0.35);
+          const tyPx = stackStepY * (2 + smoothT * 0.5);
+          const tzPx = -80 - smoothT * 40;
+          const scale = 0.82 - smoothT * 0.07;
+          const opacity = Math.max(0, 1 - smoothT);
 
           holder.style.zIndex = '5';
           holder.style.opacity = opacity.toFixed(3);
@@ -659,7 +664,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
       gsap.to(progressProxyRef.current, {
         value: clamped,
-        duration: 0.44,
+        duration: 0.48,
         ease: 'power3.out',
         overwrite: 'auto',
         onUpdate: renderCurrentFrame,
@@ -671,7 +676,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           const rect = section.getBoundingClientRect();
           const sectionTop = window.scrollY + rect.top;
           const stickyOffset = 64;
-          const scrollableDistance = Math.max(1, (rect.height - window.innerHeight) * 0.88);
+          const scrollableDistance = Math.max(1, (rect.height - window.innerHeight) * 0.9);
           if (rect.top <= stickyOffset + 120 && rect.bottom >= window.innerHeight * 0.5) {
             const targetProgress = clamped / Math.max(1, totalProjects - 1);
             const targetScrollY = sectionTop - stickyOffset + targetProgress * scrollableDistance;
@@ -702,6 +707,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
     let isInView = false;
     let scrollRafId = 0;
+    let scrollIdleTimerId = 0;
     let pointerRafId = 0;
     let pendingPointerX = 0;
     let pendingPointerY = 0;
@@ -739,6 +745,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           )
         : null;
 
+    // Shapes continuous scroll progress (0..4) with a reading dwell plateau at each card
+    // and a silky S-curve transition ramp between cards.
+    const shapeScrollProgressToIndex = (clampedProgress: number): number => {
+      if (clampedProgress <= 0.02) return 0;
+      if (clampedProgress >= 0.96) return totalProjects - 1;
+      const rawFloat = clampedProgress * (totalProjects - 1);
+      const base = Math.min(totalProjects - 2, Math.floor(rawFloat));
+      const frac = rawFloat - base;
+      const plateau = 0.16;
+      if (frac <= plateau) return base;
+      if (frac >= 1 - plateau) return base + 1;
+      const u = (frac - plateau) / (1 - 2 * plateau);
+      const smoothU = u * u * (3 - 2 * u);
+      return base + smoothU;
+    };
+
     const updateFromScroll = () => {
       scrollRafId = 0;
       const rect = section.getBoundingClientRect();
@@ -753,32 +775,50 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       section.style.setProperty('--underline-progress', clampedDraw.toFixed(3));
 
       // Scroll-driven card progress across the sticky section track (works on Mobile, Tablet, AND Desktop)
-      const scrollableDistance = Math.max(1, (rect.height - vh) * 0.88);
+      const scrollableDistance = Math.max(1, (rect.height - vh) * 0.9);
       const rawProgress = (stickyOffset - rect.top) / scrollableDistance;
 
       if (rawProgress >= -0.12 && rawProgress <= 1.15 && !isDraggingRef.current) {
         const clampedProgress = Math.max(0, Math.min(1, rawProgress));
         const isMobileOrTablet = window.innerWidth < 1024;
-
-        // On mobile/tablet, snap smoothly to discrete card steps (0..4) as the visitor scrolls vertically
-        // so cards transition with a crisp spring-like slide and never pause mid-overlap.
-        const targetIndexValue = isMobileOrTablet
-          ? Math.min(totalProjects - 1, Math.floor(clampedProgress * totalProjects * 0.999))
-          : clampedProgress >= 0.96
-          ? totalProjects - 1
-          : clampedProgress * (totalProjects - 1);
+        const shapedTarget = shapeScrollProgressToIndex(clampedProgress);
 
         if (reducedMotionQuery.matches) {
-          progressProxyRef.current.value = Math.round(targetIndexValue);
+          progressProxyRef.current.value = Math.round(shapedTarget);
           renderCurrentFrame();
         } else {
+          // Speed-controlled damping: caps fast scroll flicks to a smooth, readable transition pace
+          const delta = Math.abs(shapedTarget - progressProxyRef.current.value);
+          const controlledDuration = isMobileOrTablet
+            ? Math.min(0.68, Math.max(0.38, delta * 0.48))
+            : Math.min(0.54, Math.max(0.3, delta * 0.38));
+
           gsap.to(progressProxyRef.current, {
-            value: targetIndexValue,
-            duration: isMobileOrTablet ? 0.42 : 0.26,
+            value: shapedTarget,
+            duration: controlledDuration,
             ease: 'power3.out',
             overwrite: 'auto',
             onUpdate: renderCurrentFrame,
           });
+
+          // Magnetic scroll-idle settle: when scrolling pauses, finish settling to the nearest full card
+          if (scrollIdleTimerId) {
+            window.clearTimeout(scrollIdleTimerId);
+          }
+          scrollIdleTimerId = window.setTimeout(() => {
+            if (isDraggingRef.current) return;
+            const settledCardIndex = Math.max(
+              0,
+              Math.min(totalProjects - 1, Math.round(shapedTarget))
+            );
+            gsap.to(progressProxyRef.current, {
+              value: settledCardIndex,
+              duration: 0.42,
+              ease: 'power3.out',
+              overwrite: 'auto',
+              onUpdate: renderCurrentFrame,
+            });
+          }, 135);
         }
       }
     };
@@ -837,6 +877,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       revealObserver?.disconnect();
       viewportObserver?.disconnect();
       if (scrollRafId) window.cancelAnimationFrame(scrollRafId);
+      if (scrollIdleTimerId) window.clearTimeout(scrollIdleTimerId);
       if (pointerRafId) window.cancelAnimationFrame(pointerRafId);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);

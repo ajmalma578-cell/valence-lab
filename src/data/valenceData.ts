@@ -45,6 +45,7 @@ export interface ProcessStep {
 export const MASCOT_HERO_IMAGE = '/assets/aistudio/image_f4c27848.png';
 export const MASCOT_PRESENTER_IMAGE = '/assets/aistudio/image_7fbc0f6d.png';
 export const MASCOT_CENTERED_PRESENTER_IMAGE = '/assets/aistudio/image_7fbc0f6d.png';
+export const MASCOT_WALKING_INTRO_IMAGE = '/assets/aistudio/image_c0b07820.png';
 
 export const VALENCE_INSTAGRAM_DM_URL = 'https://ig.me/m/valence.lab';
 export const VALENCE_INSTAGRAM_URL = 'https://www.instagram.com/valence.lab?knvt=M3I2OGgyYXRjenpv';
