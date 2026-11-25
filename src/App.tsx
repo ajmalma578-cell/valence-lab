@@ -14,6 +14,7 @@ import { DetailModal } from './components/DetailModal';
 import { CustomCursor } from './components/CustomCursor';
 import { BackToTop } from './components/BackToTop';
 import { ScrollRevealSection } from './components/ScrollRevealSection';
+import { WebsiteEntryIntro } from './components/WebsiteEntryIntro';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
@@ -261,6 +262,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <WebsiteEntryIntro />
       <CustomCursor />
       <BackToTop />
       <div className="min-h-screen bg-[#FAF9F8] text-[#111111] flex flex-col">

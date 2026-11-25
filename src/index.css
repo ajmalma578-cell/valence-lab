@@ -1099,11 +1099,433 @@
   .vl-service-card-hover:hover {
     transform: none !important;
   }
+  .vl-entry-overlay {
+    display: none !important;
+  }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ==========================================================================
+   VALENCE LAB — Cinematic Website Entry Animation
+   ========================================================================== */
+
+.vl-entry-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: #FAF9F8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.vl-entry-overlay.is-exiting {
+  opacity: 0;
+  transform: scale(1.018);
+  pointer-events: none;
+}
+
+.vl-entry-light-spread {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.35);
+  background:
+    radial-gradient(
+      circle at 54% 48%,
+      rgba(21, 87, 245, 0.16) 0%,
+      rgba(21, 87, 245, 0.07) 36%,
+      rgba(21, 87, 245, 0.02) 62%,
+      transparent 78%
+    );
+  transition:
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.vl-entry-light-spread.is-active {
+  opacity: 0.85;
+  transform: scale(0.88);
+}
+
+.vl-entry-light-spread.is-expanded {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+.vl-entry-skip-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(17, 17, 17, 0.62);
+  background-color: rgba(255, 255, 255, 0.82);
+  border: 1px solid #EAEAEA;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition:
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .vl-entry-skip-btn {
+    top: 1.75rem;
+    right: 2rem;
+  }
+}
+
+.vl-entry-skip-btn:hover,
+.vl-entry-skip-btn:focus-visible {
+  color: #1557F5;
+  border-color: #1557F5;
+  background-color: #FFFFFF;
+  outline: none;
+}
+
+.vl-entry-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 28rem;
+  padding: 1.5rem;
+  perspective: 1100px;
+}
+
+.vl-entry-character-rig {
+  position: relative;
+  width: 205px;
+  height: 235px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+@media (min-width: 640px) {
+  .vl-entry-character-rig {
+    width: 235px;
+    height: 268px;
+  }
+}
+
+.vl-entry-floor-shadow {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 132px;
+  height: 22px;
+  transform: translate3d(-50%, 0, 0);
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(17, 17, 17, 0.14) 0%,
+    rgba(17, 17, 17, 0.04) 58%,
+    transparent 80%
+  );
+  transition:
+    background 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vl-entry-floor-shadow.is-lit {
+  transform: translate3d(-50%, 0, 0) scale(1.16);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(21, 87, 245, 0.32) 0%,
+    rgba(21, 87, 245, 0.1) 58%,
+    transparent 82%
+  );
+}
+
+@keyframes vlEntryCatEnter {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, 26px, -24px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.vl-entry-cat-actor {
+  position: relative;
+  z-index: 3;
+  width: 176px;
+  height: 216px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 72%;
+  animation: vlEntryCatEnter 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+@media (min-width: 640px) {
+  .vl-entry-cat-actor {
+    width: 204px;
+    height: 248px;
+  }
+}
+
+/* 02 — Cat looks towards the electric-blue switch on its right side */
+.vl-entry-cat-actor.phase-look {
+  transform: perspective(900px) translate3d(6px, -2px, 10px) rotateY(9deg) rotateZ(2.2deg);
+}
+
+/* 02 — Cat presses the switch with its extended paw */
+.vl-entry-cat-actor.phase-press {
+  transform: perspective(900px) translate3d(14px, 7px, 16px) rotateY(12deg) rotateZ(4.6deg) scale(1.012);
+}
+
+/* 03 & 04 — Cat settles smoothly as VALENCE LAB brand reveals */
+.vl-entry-cat-actor.phase-reveal,
+.vl-entry-cat-actor.phase-exit {
+  transform: perspective(900px) translate3d(0, -6px, 0) rotateY(0deg) rotateZ(0deg) scale(0.95);
+}
+
+.vl-entry-cat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 12px 24px rgba(17, 17, 17, 0.08));
+}
+
+/* Minimal Electric-Blue Switch Aligned with Cat's Extended Paw */
+.vl-entry-switch-wrap {
+  position: absolute;
+  right: 14px;
+  top: 47%;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(8px, 10px, 0) scale(0.72);
+  transition:
+    opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+@media (min-width: 640px) {
+  .vl-entry-switch-wrap {
+    right: 16px;
+    top: 47%;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.vl-entry-switch-wrap.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 18px) scale(1);
+}
+
+.vl-entry-switch-housing {
+  position: relative;
+  width: 38px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  border: 1.5px solid #D5DCEB;
+  box-shadow:
+    0 8px 18px -6px rgba(21, 87, 245, 0.22),
+    0 2px 6px rgba(17, 17, 17, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  transition:
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vl-entry-switch-cap {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: rgba(21, 87, 245, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(0, -1.5px, 0);
+  transition:
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vl-entry-switch-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #1557F5;
+  box-shadow: 0 0 10px rgba(21, 87, 245, 0.65);
+  transition:
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Pressed Switch State when Cat's Paw Taps It */
+.vl-entry-switch-wrap.is-pressed .vl-entry-switch-housing {
+  border-color: #1557F5;
+  background-color: #1557F5;
+  transform: translate3d(0, 3px, 0) scale(0.95);
+  box-shadow:
+    0 0 0 5px rgba(21, 87, 245, 0.16),
+    0 10px 24px -4px rgba(21, 87, 245, 0.55);
+}
+
+.vl-entry-switch-wrap.is-pressed .vl-entry-switch-cap {
+  background-color: #1557F5;
+  transform: translate3d(0, 0, 0);
+}
+
+.vl-entry-switch-wrap.is-pressed .vl-entry-switch-led {
+  background-color: #FFFFFF;
+  transform: scale(1.15);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.95);
+}
+
+.vl-entry-switch-pulse-ring,
+.vl-entry-switch-pulse-ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid #1557F5;
+  opacity: 0;
+  transform: scale(0.75);
+  pointer-events: none;
+}
+
+.vl-entry-switch-wrap.is-pressed .vl-entry-switch-pulse-ring {
+  animation: vlEntrySwitchPulse 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.vl-entry-switch-wrap.is-pressed .vl-entry-switch-pulse-ring-outer {
+  animation: vlEntrySwitchPulseOuter 780ms cubic-bezier(0.16, 1, 0.3, 1) 70ms forwards;
+}
+
+@keyframes vlEntrySwitchPulse {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.35);
+  }
+}
+
+@keyframes vlEntrySwitchPulseOuter {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+/* 03 — Brand Reveal Lockup & Thin Electric-Blue Drawing Line */
+.vl-entry-brand-lockup {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 440ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.vl-entry-brand-lockup.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.vl-entry-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.vl-entry-logo-mark {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.5rem;
+  object-fit: contain;
+  background-color: #111111;
+  box-shadow: 0 6px 16px -4px rgba(17, 17, 17, 0.22);
+}
+
+.vl-entry-logo-wordmark {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.35rem, 3vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #111111;
+}
+
+.vl-entry-underline-track {
+  margin-top: 0.65rem;
+  width: 100%;
+  min-width: 176px;
+  height: 2px;
+  background-color: rgba(17, 17, 17, 0.07);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.vl-entry-underline-fill {
+  width: 100%;
+  height: 100%;
+  background-color: #1557F5;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
+  will-change: transform;
+}
+
+.vl-entry-underline-fill.is-drawn {
+  transform: scaleX(1);
+}
+
 
 
