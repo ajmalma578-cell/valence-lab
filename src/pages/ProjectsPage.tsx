@@ -68,7 +68,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                   e.preventDefault();
                   onSelectServiceDetail(service);
                 }}
-                className="group rounded-2xl bg-[#FAF9F8] border border-[#EAEAEA] hover:border-[#1557F5] p-5 flex flex-col justify-between gap-4 transition-colors"
+                className="group rounded-none bg-[#FAF9F8] border border-[#EAEAEA] hover:border-[#1557F5] p-5 flex flex-col justify-between gap-4 transition-colors"
               >
                 <div className="space-y-2">
                   <span className="font-mono-num text-xs font-bold text-[#1557F5]">

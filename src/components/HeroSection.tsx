@@ -10,6 +10,7 @@ import { calculateCardTilt } from '../utils/validation';
 import { useInteractive3D } from '../utils/useInteractive3D';
 import { Cube3D, Ring3D, MiniBrowser3D } from './Floating3DDecor';
 import { HeroContourBackground } from './HeroContourBackground';
+import { HeroGlassEnvironment } from './HeroGlassEnvironment';
 
 interface HeroSectionProps {
   onNavigate: (sectionId: string) => void;
@@ -17,17 +18,13 @@ interface HeroSectionProps {
 }
 
 const HERO_LEAD_WORDS =
-  'Take your business online with a website that makes people stop and explore.'.split(' ');
-const HERO_DESC_WORDS =
-  'VALENCE LAB helps businesses and individuals establish a professional online presence through modern website development, customised ERP systems, e-commerce platforms, personal portfolio websites and SEO services.'.split(
-    ' '
-  );
+  'Websites, software and digital solutions designed around your business.'.split(' ');
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onNavigate,
 }) => {
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
-  const [imgError, setImgError] = useState(false);
+  const [imageError, setImageError] = useState(false);
   const { enablePointer3D, prefersReducedMotion } = useInteractive3D();
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -73,7 +70,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     animate={{ y: 0 }}
                     transition={{ duration: 0.52, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    NO
+                    IDEAS
                   </motion.span>
                 </span>
                 <span className="inline-block overflow-hidden">
@@ -81,9 +78,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     className="inline-block"
                     initial={prefersReducedMotion ? false : { y: '105%' }}
                     animate={{ y: 0 }}
-                    transition={{ duration: 0.52, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.52, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    WEBSITE?
+                    INTO
+                  </motion.span>
+                </span>
+              </span>
+              <span className="block overflow-hidden mt-1">
+                <span className="inline-block overflow-hidden">
+                  <motion.span
+                    className="inline-block"
+                    initial={prefersReducedMotion ? false : { y: '105%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.52, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    REALITY.
                   </motion.span>
                 </span>
               </span>
@@ -92,10 +101,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <motion.span
                     initial={prefersReducedMotion ? false : { y: '105%' }}
                     animate={{ y: 0 }}
-                    transition={{ duration: 0.54, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="inline-block px-5 py-2 bg-[#1557F5] text-white rounded-2xl shadow-sm"
+                    transition={{ duration: 0.54, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                    className="inline-block px-5 py-2 bg-[#1557F5] text-white rounded-none shadow-sm"
                   >
-                    NO WAY!
+                    LET&apos;S BUILD.
                   </motion.span>
                 </span>
               </span>
@@ -121,33 +130,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               ))}
             </p>
 
-            {/* Supporting Paragraph with Word-by-Word Upward Movement */}
-            <p className="text-sm sm:text-base text-[#111111]/65 max-w-xl leading-relaxed">
-              {HERO_DESC_WORDS.map((word, idx) => (
-                <span key={idx} className="inline-block overflow-hidden mr-[0.24em]">
-                  <motion.span
-                    className="inline-block"
-                    initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{
-                      duration: 0.34,
-                      delay: prefersReducedMotion ? 0 : 0.48 + idx * 0.014,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                  >
-                    {word}
-                  </motion.span>
-                </span>
-              ))}
-            </p>
-
             {/* Primary & Secondary CTA Buttons with Staggered Entrance */}
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.42,
-                delay: prefersReducedMotion ? 0 : 0.8,
+                delay: prefersReducedMotion ? 0 : 0.55,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="flex flex-wrap items-center gap-4 pt-2"
@@ -158,7 +147,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => onNavigate('services')}
-                className="inline-flex items-center gap-2.5 px-7 py-4 text-sm font-bold tracking-wide text-white bg-[#1557F5] rounded-xl hover:bg-[#111111] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5]"
+                className="inline-flex items-center gap-2.5 px-7 py-4 text-sm font-bold tracking-wide text-white bg-[#1557F5] rounded-none hover:bg-[#111111] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5]"
               >
                 <span>EXPLORE OUR SERVICES</span>
                 <ArrowRight className="w-4 h-4" />
@@ -171,7 +160,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                className="inline-flex items-center gap-2.5 px-7 py-4 text-sm font-bold tracking-wide text-[#111111] bg-white border-2 border-[#111111] rounded-xl hover:border-[#1557F5] hover:text-[#1557F5] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5]"
+                className="inline-flex items-center gap-2.5 px-7 py-4 text-sm font-bold tracking-wide text-[#111111] bg-white border-2 border-[#111111] rounded-none hover:border-[#1557F5] hover:text-[#1557F5] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5]"
               >
                 <span>START YOUR PROJECT</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -179,7 +168,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </motion.div>
           </div>
 
-          {/* Right Column: 3D Orange Thinking Cat Mascot with Subtle 3D Geometric Objects */}
+          {/* Right Column: Orange Thinking Cat Mascot with Subtle 3D Geometric Objects */}
           <div className="lg:col-span-5 flex justify-center">
             <div
               onMouseMove={handleMouseMove}
@@ -239,43 +228,31 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
                   transition: 'transform 220ms cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
-                className="preserve-3d relative z-10 rounded-3xl bg-white border-2 border-[#EAEAEA] p-5 shadow-[0_24px_48px_-20px_rgba(17,17,17,0.14)] hover:border-[#1557F5] transition-colors duration-200"
+                className="preserve-3d relative z-10 rounded-none bg-white border-2 border-[#EAEAEA] p-5 shadow-[0_24px_48px_-20px_rgba(17,17,17,0.14)] hover:border-[#1557F5] transition-colors duration-200"
               >
-                <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#FAF9F8] flex items-center justify-center perspective-container">
-                  {/* Natural Ground Shadow for Mascot Depth */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 w-3/5 h-5 rounded-full bg-[#111111]/12 blur-md"
-                  />
-
-                  <div
-                    className="animate-mascot-float w-full h-full preserve-3d"
-                    style={{ transform: 'translateZ(18px)' }}
-                  >
-                    <div className="animate-mascot-look w-full h-full">
-                      {!imgError ? (
-                        <img
-                          src={MASCOT_HERO_IMAGE}
-                          alt="VALENCE LAB 3D orange thinking cat mascot wearing yellow glasses and studio headphones"
-                          referrerPolicy="no-referrer"
-                          onError={() => setImgError(true)}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <div className="flex flex-col items-center justify-center p-8 text-center h-full">
-                          <div className="w-20 h-20 rounded-2xl bg-[#1557F5]/10 text-[#1557F5] flex items-center justify-center font-display font-extrabold text-3xl mb-3">
-                            ?
-                          </div>
-                          <p className="font-display font-bold text-[#111111] text-base">
-                            VALENCE LAB Creative Mascot
-                          </p>
-                          <p className="text-xs text-[#111111]/60 mt-1">
-                            Thinking up your next digital experience
-                          </p>
-                        </div>
-                      )}
+                <div
+                  data-testid="hero-cat-showcase-box"
+                  className="relative aspect-square w-full overflow-hidden rounded-none bg-[#FAF9F8] flex items-center justify-center perspective-container"
+                >
+                  <HeroGlassEnvironment />
+                  {!imageError ? (
+                    <img
+                      src={MASCOT_HERO_IMAGE}
+                      alt="VALENCE LAB orange thinking cat mascot wearing yellow glasses, striped shirt, and studio headphones"
+                      referrerPolicy="no-referrer"
+                      onError={() => setImageError(true)}
+                      className="relative z-10 w-[85%] h-[85%] -translate-y-2 object-contain mix-blend-multiply select-none transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="relative z-10 w-full h-full flex flex-col items-center justify-center text-center p-6 bg-transparent">
+                      <span className="font-display text-lg font-extrabold text-[#1557F5]">
+                        VALENCE LAB
+                      </span>
+                      <span className="text-xs text-[#111111]/60 mt-1">
+                        Digital Solutions Mascot
+                      </span>
                     </div>
-                  </div>
+                  )}
                 </div>
 
                 {/* Bottom Caption Bar inside Mascot Stage */}
@@ -294,7 +271,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate('about')}
-                    className="px-3.5 py-2 rounded-lg bg-[#FAF9F8] border border-[#EAEAEA] text-xs font-bold text-[#1557F5] hover:bg-[#1557F5] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-3.5 py-2 rounded-none bg-[#FAF9F8] border border-[#EAEAEA] text-xs font-bold text-[#1557F5] hover:bg-[#1557F5] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Why Valence
                   </button>

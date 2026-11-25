@@ -42,9 +42,9 @@ export interface ProcessStep {
   deliverableNote: string;
 }
 
-export const MASCOT_HERO_IMAGE = '/src/assets/images/valence_cat_mascot_hero_1795075771973.jpg';
-export const MASCOT_PRESENTER_IMAGE = '/src/assets/images/valence_cat_presenter_standing_1795086561389.jpg';
-export const MASCOT_CENTERED_PRESENTER_IMAGE = '/src/assets/images/valence_cat_centered_smiling_1795101333631.jpg';
+export const MASCOT_HERO_IMAGE = '/assets/aistudio/image_f4c27848.png';
+export const MASCOT_PRESENTER_IMAGE = '/assets/aistudio/image_7fbc0f6d.png';
+export const MASCOT_CENTERED_PRESENTER_IMAGE = '/assets/aistudio/image_7fbc0f6d.png';
 
 export const VALENCE_INSTAGRAM_DM_URL = 'https://ig.me/m/valence.lab';
 export const VALENCE_INSTAGRAM_URL = 'https://www.instagram.com/valence.lab?knvt=M3I2OGgyYXRjenpv';

@@ -85,7 +85,7 @@ export const CustomCursor: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden select-none transition-opacity duration-200"
+      className="hidden md:block fixed inset-0 pointer-events-none z-[9999] overflow-hidden select-none transition-opacity duration-200"
       style={{ opacity: isVisible ? 1 : 0 }}
     >
       {/* Precision Instant Center Dot */}

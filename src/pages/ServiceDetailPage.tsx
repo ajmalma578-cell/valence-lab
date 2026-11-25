@@ -116,7 +116,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                   e.preventDefault();
                   onSelectServiceDetail(item);
                 }}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                   isCurrent
                     ? 'bg-[#1557F5] text-white'
                     : 'text-[#111111]/70 hover:text-[#1557F5] hover:bg-[#FAF9F8]'
@@ -142,7 +142,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-8 space-y-6">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-white border border-[#EAEAEA] text-[#1557F5] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-none bg-white border border-[#EAEAEA] text-[#1557F5] flex items-center justify-center shrink-0">
                   {renderServiceIcon(service.iconName)}
                 </div>
                 <div className="font-mono-num text-xs font-bold tracking-wider uppercase text-[#1557F5]">
@@ -163,7 +163,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                   href={VALENCE_INSTAGRAM_DM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-[#1557F5] text-white text-sm font-bold tracking-wide hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-none bg-[#1557F5] text-white text-sm font-bold tracking-wide hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>START YOUR PROJECT</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -172,7 +172,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onPrefillService(service.title)}
-                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-white border-2 border-[#111111] text-[#111111] text-sm font-bold tracking-wide hover:border-[#1557F5] hover:text-[#1557F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-none bg-white border-2 border-[#111111] text-[#111111] text-sm font-bold tracking-wide hover:border-[#1557F5] hover:text-[#1557F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>REQUEST TAILORED BRIEF</span>
                   <ArrowRight className="w-4 h-4" />
@@ -181,7 +181,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             </div>
 
             {/* Right Ideal-For Summary Panel */}
-            <aside className="lg:col-span-4 rounded-3xl bg-white border border-[#EAEAEA] p-7 space-y-5">
+            <aside className="lg:col-span-4 rounded-none bg-white border border-[#EAEAEA] p-7 space-y-5">
               <div className="text-xs font-bold uppercase tracking-wider text-[#1557F5]">
                 Best Suited For
               </div>
@@ -225,7 +225,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               </h2>
             </div>
 
-            <ol className="divide-y divide-[#EAEAEA] border border-[#EAEAEA] rounded-2xl overflow-hidden bg-[#FAF9F8]">
+            <ol className="divide-y divide-[#EAEAEA] border border-[#EAEAEA] rounded-none overflow-hidden bg-[#FAF9F8]">
               {service.deliverables.map((item, idx) => (
                 <li
                   key={item}
@@ -257,9 +257,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               {service.architectureHighlights.map((highlight) => (
                 <div
                   key={highlight}
-                  className="rounded-2xl border border-[#EAEAEA] bg-[#FAF9F8] p-5 flex items-start gap-3.5"
+                  className="rounded-none border border-[#EAEAEA] bg-[#FAF9F8] p-5 flex items-start gap-3.5"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-[#1557F5] text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-7 h-7 rounded-none bg-[#1557F5] text-white flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-4 h-4" />
                   </div>
                   <p className="text-sm sm:text-base font-medium text-[#111111]/85 leading-relaxed">
@@ -276,7 +276,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
       <section className="py-14 md:py-20 border-t border-[#EAEAEA] bg-[#FAF9F8]">
         <div className="max-w-7xl mx-auto px-6">
           {relatedDemo ? (
-            <div className="rounded-3xl bg-white border border-[#EAEAEA] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div className="rounded-none bg-white border border-[#EAEAEA] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-span-5 bg-[#FAF9F8] border-b lg:border-b-0 lg:border-r border-[#EAEAEA] p-6 sm:p-8 flex items-center justify-center">
                 {!imgError ? (
                   <img
@@ -284,10 +284,10 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                     alt={`${relatedDemo.title} reference layout`}
                     referrerPolicy="no-referrer"
                     onError={() => setImgError(true)}
-                    className="w-full h-auto max-h-[340px] object-cover rounded-2xl border border-[#EAEAEA]"
+                    className="w-full h-auto max-h-[340px] object-cover rounded-none border border-[#EAEAEA]"
                   />
                 ) : (
-                  <div className="w-full aspect-4/3 rounded-2xl bg-white border border-[#EAEAEA] flex flex-col items-center justify-center p-6 text-center space-y-2">
+                  <div className="w-full aspect-4/3 rounded-none bg-white border border-[#EAEAEA] flex flex-col items-center justify-center p-6 text-center space-y-2">
                     <Layers className="w-8 h-8 text-[#1557F5]" />
                     <p className="font-display text-sm font-bold text-[#111111]">
                       {relatedDemo.title}
@@ -344,7 +344,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                     {relatedDemo.keyModules.map((mod) => (
                       <li
                         key={mod}
-                        className="rounded-xl bg-[#FAF9F8] border border-[#EAEAEA] px-4 py-3 text-xs font-medium text-[#111111]/85"
+                        className="rounded-none bg-[#FAF9F8] border border-[#EAEAEA] px-4 py-3 text-xs font-medium text-[#111111]/85"
                       >
                         {mod}
                       </li>
@@ -354,7 +354,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               </div>
             </div>
           ) : (
-            <div className="rounded-3xl bg-white border border-[#EAEAEA] p-7 sm:p-10 space-y-8">
+            <div className="rounded-none bg-white border border-[#EAEAEA] p-7 sm:p-10 space-y-8">
               <div className="space-y-2 max-w-2xl">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#1557F5]">
                   SEARCH ENGINEERING BLUEPRINT
@@ -373,7 +373,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                 {SEO_AUDIT_BLUEPRINT.map((block, index) => (
                   <div
                     key={block.label}
-                    className="rounded-2xl bg-[#FAF9F8] border border-[#EAEAEA] p-5 space-y-2.5"
+                    className="rounded-none bg-[#FAF9F8] border border-[#EAEAEA] p-5 space-y-2.5"
                   >
                     <span className="font-mono-num text-xs font-bold text-[#1557F5]">
                       {String(index + 1).padStart(2, '0')}
@@ -422,7 +422,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             {PROCESS_STEPS_DATA.map((step) => (
               <div
                 key={step.number}
-                className="rounded-2xl border border-[#EAEAEA] bg-[#FAF9F8] p-6 space-y-2.5"
+                className="rounded-none border border-[#EAEAEA] bg-[#FAF9F8] p-6 space-y-2.5"
               >
                 <div className="font-mono-num text-xs font-bold text-[#1557F5]">
                   {step.number}
@@ -454,9 +454,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               e.preventDefault();
               onSelectServiceDetail(previous);
             }}
-            className="group rounded-2xl bg-white border border-[#EAEAEA] hover:border-[#1557F5] p-5 flex items-center gap-4 transition-colors"
+            className="group rounded-none bg-white border border-[#EAEAEA] hover:border-[#1557F5] p-5 flex items-center gap-4 transition-colors"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#FAF9F8] border border-[#EAEAEA] text-[#111111] group-hover:bg-[#1557F5] group-hover:text-white group-hover:border-[#1557F5] flex items-center justify-center transition-colors shrink-0">
+            <div className="w-10 h-10 rounded-none bg-[#FAF9F8] border border-[#EAEAEA] text-[#111111] group-hover:bg-[#1557F5] group-hover:text-white group-hover:border-[#1557F5] flex items-center justify-center transition-colors shrink-0">
               <ArrowLeft className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -478,7 +478,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               e.preventDefault();
               onSelectServiceDetail(next);
             }}
-            className="group rounded-2xl bg-white border border-[#EAEAEA] hover:border-[#1557F5] p-5 flex items-center justify-between gap-4 text-right transition-colors"
+            className="group rounded-none bg-white border border-[#EAEAEA] hover:border-[#1557F5] p-5 flex items-center justify-between gap-4 text-right transition-colors"
           >
             <div className="min-w-0 flex-1">
               <div className="text-[11px] font-bold uppercase tracking-wider text-[#111111]/50">
@@ -488,7 +488,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                 {next.number} — {next.title}
               </div>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-[#FAF9F8] border border-[#EAEAEA] text-[#111111] group-hover:bg-[#1557F5] group-hover:text-white group-hover:border-[#1557F5] flex items-center justify-center transition-colors shrink-0">
+            <div className="w-10 h-10 rounded-none bg-[#FAF9F8] border border-[#EAEAEA] text-[#111111] group-hover:bg-[#1557F5] group-hover:text-white group-hover:border-[#1557F5] flex items-center justify-center transition-colors shrink-0">
               <ArrowRight className="w-4 h-4" />
             </div>
           </a>

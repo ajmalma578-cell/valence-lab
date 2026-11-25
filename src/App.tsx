@@ -218,6 +218,7 @@ export default function App() {
                 onNavigate={handleNavigate}
                 onPrefillService={handlePrefillService}
                 showBlueprint={false}
+                compactHome={true}
               />
             </ScrollRevealSection>
 
@@ -230,7 +231,7 @@ export default function App() {
             </ScrollRevealSection>
 
             <ScrollRevealSection testId="reveal-home-why-choose-us">
-              <WhyChooseUsSection />
+              <WhyChooseUsSection collapsibleHome={true} />
             </ScrollRevealSection>
 
             <ScrollRevealSection testId="reveal-home-projects">

@@ -90,7 +90,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <div
               role="tablist"
               aria-label="Solution Blueprint Capabilities"
-              className="lg:col-span-4 flex flex-col divide-y divide-[#EAEAEA] border border-[#EAEAEA] rounded-2xl overflow-hidden bg-[#FAF9F8]"
+              className="lg:col-span-4 flex flex-col divide-y divide-[#EAEAEA] border border-[#EAEAEA] rounded-none overflow-hidden bg-[#FAF9F8]"
             >
               {SERVICES_DATA.map((service) => {
                 const isSelected = service.id === activeService.id;
@@ -133,7 +133,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <div
               role="tabpanel"
               aria-label={`${activeService.title} blueprint details`}
-              className="lg:col-span-8 rounded-3xl border border-[#EAEAEA] bg-[#FAF9F8] p-7 sm:p-9 space-y-8"
+              className="lg:col-span-8 rounded-none border border-[#EAEAEA] bg-[#FAF9F8] p-7 sm:p-9 space-y-8"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-[#EAEAEA]">
                 <div className="space-y-2 max-w-2xl">
@@ -200,7 +200,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectServiceDetail(activeService)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1557F5] text-white text-xs font-bold tracking-wider uppercase hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-none bg-[#1557F5] text-white text-xs font-bold tracking-wider uppercase hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <span>Open Service Detail</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -210,7 +210,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     href={VALENCE_INSTAGRAM_DM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-white border border-[#EAEAEA] text-[#111111] text-xs font-bold tracking-wider uppercase hover:border-[#1557F5] hover:text-[#1557F5] transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-4 py-3 rounded-none bg-white border border-[#EAEAEA] text-[#111111] text-xs font-bold tracking-wider uppercase hover:border-[#1557F5] hover:text-[#1557F5] transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Discuss</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />

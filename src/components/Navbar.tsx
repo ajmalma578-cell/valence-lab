@@ -82,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
             href={VALENCE_INSTAGRAM_DM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold tracking-wider text-white bg-[#1557F5] rounded-xl hover:bg-[#111111] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5]"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold tracking-wider text-white bg-[#1557F5] rounded-none hover:bg-[#111111] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5]"
           >
             LET&apos;S TALK
           </a>
@@ -92,7 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex md:hidden items-center justify-center w-11 h-11 rounded-xl border border-[#EAEAEA] bg-white text-[#111111] hover:border-[#1557F5] hover:text-[#1557F5] transition-colors"
+            className="inline-flex md:hidden items-center justify-center w-11 h-11 rounded-none border border-[#EAEAEA] bg-white text-[#111111] hover:border-[#1557F5] hover:text-[#1557F5] transition-colors"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -114,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
                   href={`#${link.id}`}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => handleLinkClick(e, link.id)}
-                  className={`px-3 py-2.5 rounded-lg text-base font-medium transition-colors ${
+                  className={`px-3 py-2.5 rounded-none text-base font-medium transition-colors ${
                     isActive
                       ? 'bg-[#1557F5]/10 text-[#1557F5] font-semibold'
                       : 'text-[#111111] hover:bg-[#FAF9F8]'
@@ -131,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full inline-flex items-center justify-center px-5 py-3 text-sm font-bold tracking-wider text-white bg-[#1557F5] rounded-xl hover:bg-[#111111] transition-colors"
+              className="w-full inline-flex items-center justify-center px-5 py-3 text-sm font-bold tracking-wider text-white bg-[#1557F5] rounded-none hover:bg-[#111111] transition-colors"
             >
               LET&apos;S TALK
             </a>

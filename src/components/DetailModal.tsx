@@ -44,7 +44,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl rounded-3xl bg-white border-2 border-[#EAEAEA] p-6 sm:p-9 shadow-xl max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-2xl rounded-none bg-white border-2 border-[#EAEAEA] p-6 sm:p-9 shadow-xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#EAEAEA]">
@@ -63,7 +63,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
             type="button"
             aria-label="Close detail dialog"
             onClick={onClose}
-            className="w-10 h-10 rounded-xl bg-[#FAF9F8] border border-[#EAEAEA] text-[#111111] hover:border-[#1557F5] hover:text-[#1557F5] flex items-center justify-center shrink-0 cursor-pointer"
+            className="w-10 h-10 rounded-none bg-[#FAF9F8] border border-[#EAEAEA] text-[#111111] hover:border-[#1557F5] hover:text-[#1557F5] flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -75,7 +75,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
               {selectedService.summary}
             </p>
 
-            <div className="rounded-2xl bg-[#FAF9F8] border border-[#EAEAEA] p-5 space-y-3">
+            <div className="rounded-none bg-[#FAF9F8] border border-[#EAEAEA] p-5 space-y-3">
               <p className="text-xs font-bold uppercase tracking-wider text-[#111111]/60">
                 Core Deliverables
               </p>
@@ -113,7 +113,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-5 py-2.5 rounded-xl border border-[#EAEAEA] text-xs font-bold text-[#111111] hover:border-[#111111] transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-none border border-[#EAEAEA] text-xs font-bold text-[#111111] hover:border-[#111111] transition-colors cursor-pointer"
               >
                 Close Preview
               </button>
@@ -123,7 +123,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onClose}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1557F5] text-white text-xs font-bold hover:bg-[#111111] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-[#1557F5] text-white text-xs font-bold hover:bg-[#111111] transition-colors cursor-pointer"
               >
                 <span>Select {selectedService.title} for My Project</span>
                 <ArrowRight className="w-4 h-4" />
@@ -134,7 +134,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
 
         {selectedProject && (
           <div className="py-6 space-y-6">
-            <div className="aspect-16/9 w-full rounded-2xl overflow-hidden bg-[#FAF9F8] border border-[#EAEAEA]">
+            <div className="aspect-16/9 w-full rounded-none overflow-hidden bg-[#FAF9F8] border border-[#EAEAEA]">
               <img
                 src={selectedProject.imagePath}
                 alt={selectedProject.title}
@@ -148,19 +148,19 @@ export const DetailModal: React.FC<DetailModalProps> = ({
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-4 rounded-2xl bg-[#FAF9F8] border border-[#EAEAEA]">
+              <div className="p-4 rounded-none bg-[#FAF9F8] border border-[#EAEAEA]">
                 <span className="text-xs text-[#111111]/55 block">Layout System</span>
                 <strong className="text-xs font-bold text-[#111111] mt-1 block">
                   {selectedProject.interactiveSpecs.layoutSystem}
                 </strong>
               </div>
-              <div className="p-4 rounded-2xl bg-[#FAF9F8] border border-[#EAEAEA]">
+              <div className="p-4 rounded-none bg-[#FAF9F8] border border-[#EAEAEA]">
                 <span className="text-xs text-[#111111]/55 block">Primary User Flow</span>
                 <strong className="text-xs font-bold text-[#111111] mt-1 block">
                   {selectedProject.interactiveSpecs.primaryFlow}
                 </strong>
               </div>
-              <div className="p-4 rounded-2xl bg-[#FAF9F8] border border-[#EAEAEA]">
+              <div className="p-4 rounded-none bg-[#FAF9F8] border border-[#EAEAEA]">
                 <span className="text-xs text-[#111111]/55 block">Responsive Target</span>
                 <strong className="text-xs font-bold text-[#111111] mt-1 block">
                   {selectedProject.interactiveSpecs.responsiveTarget}
@@ -168,7 +168,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#FAF9F8] border border-[#EAEAEA] p-5 space-y-2.5">
+            <div className="rounded-none bg-[#FAF9F8] border border-[#EAEAEA] p-5 space-y-2.5">
               <p className="text-xs font-bold uppercase tracking-wider text-[#111111]/60">
                 Demonstration Modules Included
               </p>
@@ -189,7 +189,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-5 py-2.5 rounded-xl border border-[#EAEAEA] text-xs font-bold text-[#111111] hover:border-[#111111] transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-none border border-[#EAEAEA] text-xs font-bold text-[#111111] hover:border-[#111111] transition-colors cursor-pointer"
               >
                 Close Demo Modal
               </button>
@@ -199,7 +199,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onClose}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1557F5] text-white text-xs font-bold hover:bg-[#111111] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-[#1557F5] text-white text-xs font-bold hover:bg-[#111111] transition-colors cursor-pointer"
               >
                 <span>Start a Similar {selectedProject.category}</span>
                 <ArrowRight className="w-4 h-4" />

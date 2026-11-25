@@ -41,8 +41,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
   });
 
   const [errors, setErrors] = useState<ContactFormErrors>({});
-  const [submittedRecord, setSubmittedRecord] = useState<ContactFormInput | null>(null);
-  const [instagramDmHref, setInstagramDmHref] = useState<string>(VALENCE_INSTAGRAM_DM_URL);
+  const [successToast, setSuccessToast] = useState<boolean>(false);
   const [copiedBrief, setCopiedBrief] = useState<boolean>(false);
   const { prefersReducedMotion } = useInteractive3D();
 
@@ -50,7 +49,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
     if (prefilledService) {
       setFormData((prev) => ({ ...prev, service: prefilledService }));
       setErrors((prev) => ({ ...prev, service: undefined }));
-      setSubmittedRecord(null);
+      setSuccessToast(false);
       setCopiedBrief(false);
     }
   }, [prefilledService]);
@@ -85,8 +84,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
 
     const dmUrl = buildInstagramDmUrl(VALENCE_INSTAGRAM_DM_URL, validation.sanitized);
     setErrors({});
-    setSubmittedRecord(validation.sanitized);
-    setInstagramDmHref(dmUrl);
+    setSuccessToast(true);
     handleCopyBrief(validation.sanitized);
 
     // Trigger direct Instagram DM launch with filled message via anchor click
@@ -111,7 +109,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
       description: '',
     });
     setErrors({});
-    setSubmittedRecord(null);
+    setSuccessToast(false);
     setCopiedBrief(false);
   };
 
@@ -182,7 +180,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
               whileInView="visible"
               viewport={{ once: true, amount: 'some' }}
               variants={blurToSharpVariants}
-              className="rounded-3xl bg-white border-2 border-[#EAEAEA] p-7 space-y-6"
+              className="rounded-none bg-white border-2 border-[#EAEAEA] p-7 space-y-6"
             >
               <div className="pb-4 border-b border-[#EAEAEA]">
                 <h3 className="font-display text-base font-extrabold text-[#111111]">
@@ -195,7 +193,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
 
               <div className="space-y-5">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF9F8] border border-[#EAEAEA] text-[#1557F5] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-none bg-[#FAF9F8] border border-[#EAEAEA] text-[#1557F5] flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
@@ -209,7 +207,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF9F8] border border-[#EAEAEA] text-[#1557F5] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-none bg-[#FAF9F8] border border-[#EAEAEA] text-[#1557F5] flex items-center justify-center shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
@@ -223,7 +221,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF9F8] border border-[#EAEAEA] text-[#1557F5] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-none bg-[#FAF9F8] border border-[#EAEAEA] text-[#1557F5] flex items-center justify-center shrink-0">
                     <Share2 className="w-5 h-5" />
                   </div>
                   <div>
@@ -262,115 +260,40 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
               whileInView="visible"
               viewport={{ once: true, amount: 'some' }}
               variants={blurToSharpVariants}
-              className="rounded-3xl bg-white border-2 border-[#EAEAEA] p-7 sm:p-10"
+              className="rounded-none bg-white border-2 border-[#EAEAEA] p-7 sm:p-10"
             >
-              {submittedRecord ? (
-                <div
-                  role="status"
-                  aria-live="polite"
-                  className="space-y-6 py-4"
-                >
-                  <div className="w-14 h-14 rounded-2xl bg-[#1557F5] text-white flex items-center justify-center">
-                    <CheckCircle2 className="w-7 h-7" />
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#1557F5]">
-                      Instagram Direct Message Ready
-                    </div>
-                    <h3 className="font-display text-2xl font-extrabold text-[#111111]">
-                      Opening Instagram DM with Your Brief
-                    </h3>
-                    <p className="text-sm text-[#111111]/75 leading-relaxed">
-                      Your filled project brief has been prepared for{' '}
-                      <span className="font-semibold text-[#111111]">@valence.lab</span> on
-                      Instagram DM
-                      {copiedBrief
-                        ? ' and copied to your clipboard so you can paste immediately if needed.'
-                        : '.'}
-                    </p>
-                  </div>
-
-                  {/* Summary of Sent Brief */}
-                  <div className="rounded-2xl bg-[#FAF9F8] border border-[#EAEAEA] p-5 space-y-3 text-sm">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <span className="text-xs text-[#111111]/55 block">Name</span>
-                        <strong className="text-[#111111]">{submittedRecord.name}</strong>
-                      </div>
-                      <div>
-                        <span className="text-xs text-[#111111]/55 block">Email</span>
-                        <strong className="text-[#111111]">{submittedRecord.email}</strong>
-                      </div>
-                      <div>
-                        <span className="text-xs text-[#111111]/55 block">Phone</span>
-                        <strong className="text-[#111111]">{submittedRecord.phone}</strong>
-                      </div>
-                      <div>
-                        <span className="text-xs text-[#111111]/55 block">
-                          Service Interested In
-                        </span>
-                        <strong className="text-[#1557F5]">{submittedRecord.service}</strong>
-                      </div>
-                    </div>
-                    <div className="pt-2 border-t border-[#EAEAEA]">
-                      <span className="text-xs text-[#111111]/55 block">
-                        Project Description
+              <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                {successToast && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="p-4 rounded-none bg-[#1557F5]/10 border border-[#1557F5]/30 flex items-center justify-between gap-4 text-xs sm:text-sm text-[#1557F5]"
+                  >
+                    <div className="flex items-center gap-2.5 font-medium">
+                      <CheckCircle2 className="w-5 h-5 shrink-0 text-[#1557F5]" />
+                      <span>
+                        Project brief filled and sent directly to Instagram DM (@valence.lab)!
+                        {copiedBrief ? ' Copied to clipboard.' : ''}
                       </span>
-                      <p className="text-[#111111]/85 mt-1">{submittedRecord.description}</p>
                     </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={instagramDmHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-testid="open-instagram-dm-link"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1557F5] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0"
-                    >
-                      <span>Open Instagram DM</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </a>
-
                     <button
                       type="button"
-                      onClick={() => handleCopyBrief(submittedRecord)}
-                      className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#FAF9F8] border border-[#EAEAEA] text-[#111111] text-xs font-bold hover:border-[#1557F5] hover:text-[#1557F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      onClick={() => setSuccessToast(false)}
+                      className="underline font-bold shrink-0 hover:text-[#111111] cursor-pointer"
                     >
-                      {copiedBrief ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-[#1557F5]" />
-                          <span>Brief Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          <span>Copy Brief</span>
-                        </>
-                      )}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-[#EAEAEA] text-[#111111]/75 text-xs font-bold hover:border-[#111111] hover:text-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      <span>New Brief</span>
+                      Dismiss
                     </button>
                   </div>
+                )}
+
+                <div className="pb-4 border-b border-[#EAEAEA] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <h3 className="font-display text-xl font-extrabold text-[#111111]">
+                    Project Inquiry Brief
+                  </h3>
+                  <span className="text-xs text-[#111111]/60">
+                    Sends directly to Instagram DM (@valence.lab)
+                  </span>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                  <div className="pb-4 border-b border-[#EAEAEA] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <h3 className="font-display text-xl font-extrabold text-[#111111]">
-                      Project Inquiry Brief
-                    </h3>
-                    <span className="text-xs text-[#111111]/60">
-                      Sends directly to Instagram DM (@valence.lab)
-                    </span>
-                  </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {/* Name */}
@@ -390,7 +313,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
                         placeholder="Your full name"
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'error-name' : undefined}
-                        className={`w-full px-4 py-3 rounded-xl bg-[#FAF9F8] border text-sm text-[#111111] placeholder:text-[#111111]/40 focus:outline-none focus:bg-white transition-colors ${
+                        className={`w-full px-4 py-3 rounded-none bg-[#FAF9F8] border text-sm text-[#111111] placeholder:text-[#111111]/40 focus:outline-none focus:bg-white transition-colors ${
                           errors.name
                             ? 'border-red-600 focus:border-red-600'
                             : 'border-[#EAEAEA] focus:border-[#1557F5]'
@@ -424,7 +347,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
                         placeholder="you@company.com"
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'error-email' : undefined}
-                        className={`w-full px-4 py-3 rounded-xl bg-[#FAF9F8] border text-sm text-[#111111] placeholder:text-[#111111]/40 focus:outline-none focus:bg-white transition-colors ${
+                        className={`w-full px-4 py-3 rounded-none bg-[#FAF9F8] border text-sm text-[#111111] placeholder:text-[#111111]/40 focus:outline-none focus:bg-white transition-colors ${
                           errors.email
                             ? 'border-red-600 focus:border-red-600'
                             : 'border-[#EAEAEA] focus:border-[#1557F5]'
@@ -460,7 +383,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
                         placeholder="+1 (555) 000-0000"
                         aria-invalid={Boolean(errors.phone)}
                         aria-describedby={errors.phone ? 'error-phone' : undefined}
-                        className={`w-full px-4 py-3 rounded-xl bg-[#FAF9F8] border text-sm text-[#111111] placeholder:text-[#111111]/40 focus:outline-none focus:bg-white transition-colors ${
+                        className={`w-full px-4 py-3 rounded-none bg-[#FAF9F8] border text-sm text-[#111111] placeholder:text-[#111111]/40 focus:outline-none focus:bg-white transition-colors ${
                           errors.phone
                             ? 'border-red-600 focus:border-red-600'
                             : 'border-[#EAEAEA] focus:border-[#1557F5]'
@@ -492,7 +415,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
                         onChange={handleChange}
                         aria-invalid={Boolean(errors.service)}
                         aria-describedby={errors.service ? 'error-service' : undefined}
-                        className={`w-full px-4 py-3 rounded-xl bg-[#FAF9F8] border text-sm text-[#111111] focus:outline-none focus:bg-white transition-colors ${
+                        className={`w-full px-4 py-3 rounded-none bg-[#FAF9F8] border text-sm text-[#111111] focus:outline-none focus:bg-white transition-colors ${
                           errors.service
                             ? 'border-red-600 focus:border-red-600'
                             : 'border-[#EAEAEA] focus:border-[#1557F5]'
@@ -534,7 +457,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
                       placeholder="Describe your business, goals, and what you would like VALENCE LAB to build..."
                       aria-invalid={Boolean(errors.description)}
                       aria-describedby={errors.description ? 'error-description' : undefined}
-                      className={`w-full px-4 py-3 rounded-xl bg-[#FAF9F8] border text-sm text-[#111111] placeholder:text-[#111111]/40 focus:outline-none focus:bg-white transition-colors ${
+                      className={`w-full px-4 py-3 rounded-none bg-[#FAF9F8] border text-sm text-[#111111] placeholder:text-[#111111]/40 focus:outline-none focus:bg-white transition-colors ${
                         errors.description
                           ? 'border-red-600 focus:border-red-600'
                           : 'border-[#EAEAEA] focus:border-[#1557F5]'
@@ -558,14 +481,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
 
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#1557F5] text-white text-sm font-bold tracking-wide hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-none bg-[#1557F5] text-white text-sm font-bold tracking-wide hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <span>SUBMIT PROJECT BRIEF</span>
                       <Send className="w-4 h-4" />
                     </button>
                   </div>
                 </form>
-              )}
             </motion.div>
           </div>
         </div>

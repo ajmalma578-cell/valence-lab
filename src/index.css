@@ -145,6 +145,120 @@
   }
 }
 
+@keyframes platformSpin {
+  0% {
+    transform: rotateZ(0deg);
+  }
+  100% {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes glassFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(12deg) rotateY(18deg) rotateZ(-6deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 12px) rotateX(14deg) rotateY(14deg) rotateZ(-4deg);
+  }
+}
+
+@keyframes glassFloatB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(-8deg) rotateY(-20deg) rotateZ(7deg);
+  }
+  50% {
+    transform: translate3d(0, 9px, 10px) rotateX(-6deg) rotateY(-15deg) rotateZ(5deg);
+  }
+}
+
+@keyframes glassFloatC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(10deg) rotateY(-14deg) rotateZ(-5deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 8px) rotateX(12deg) rotateY(-10deg) rotateZ(-3deg);
+  }
+}
+
+@keyframes mobileShapeFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+    opacity: 0.95;
+  }
+}
+
+.vl-platform-spin {
+  animation: platformSpin 32s linear infinite;
+}
+
+.vl-pulse-glow {
+  animation: pulseGlow 4.2s ease-in-out infinite;
+}
+
+.vl-glass-float-a {
+  animation: glassFloatA 8.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.vl-glass-float-b {
+  animation: glassFloatB 9.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.vl-glass-float-c {
+  animation: glassFloatC 7.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.vl-mobile-shape-float-a {
+  animation: mobileShapeFloat 5.5s ease-in-out infinite;
+}
+
+.vl-mobile-shape-float-b {
+  animation: mobileShapeFloat 6.8s ease-in-out 1.2s infinite;
+}
+
+.vl-mobile-shape-float-c {
+  animation: mobileShapeFloat 6.1s ease-in-out 0.6s infinite;
+}
+
+/* Tablet (768px-1023px): reduce animation speed and movement distance */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .vl-platform-spin {
+    animation-duration: 48s;
+  }
+  .vl-glass-float-a,
+  .vl-glass-float-b {
+    animation-duration: 14s;
+  }
+  .vl-pulse-glow {
+    animation-duration: 6s;
+  }
+}
+
+/* Pause animations when hero cat stage is outside the viewport */
+.vl-env-paused *,
+.vl-env-paused *::before,
+.vl-env-paused *::after {
+  animation-play-state: paused !important;
+}
+
 .animate-mascot-breathe {
   animation: mascotBreathe 4.5s ease-in-out infinite;
   transform-style: preserve-3d;
@@ -171,15 +285,39 @@
 
 .vl-projects-section {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
   background-color: #FAF9F8;
-  padding: 4.25rem 0;
+  min-height: 235vh;
   scroll-margin-top: 4rem;
 }
 
 @media (min-width: 640px) {
   .vl-projects-section {
-    padding: 5.5rem 0;
+    min-height: 245vh;
+  }
+}
+
+@media (min-width: 1024px) {
+  .vl-projects-section {
+    min-height: 265vh;
+  }
+}
+
+.vl-projects-sticky-stage {
+  position: sticky;
+  top: 4rem;
+  min-height: calc(100vh - 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 1.15rem 0 1.5rem 0;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .vl-projects-sticky-stage {
+    justify-content: center;
+    padding: 2.25rem 0 2.75rem 0;
   }
 }
 
@@ -254,13 +392,38 @@
 .vl-projects-inner {
   position: relative;
   z-index: 1;
-  max-width: 64rem;
+  max-width: 78rem;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1.25rem;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .vl-projects-inner {
+    padding: 0 2rem;
+  }
 }
 
 .vl-projects-header {
-  margin-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1.15rem;
+}
+
+@media (min-width: 640px) {
+  .vl-projects-header {
+    margin-bottom: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .vl-projects-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 2.25rem;
+  }
 }
 
 .vl-projects-eyebrow {
@@ -269,7 +432,7 @@
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: #1557F5;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.45rem;
   opacity: 0;
   transform: translate3d(0, 10px, 0);
   transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -314,7 +477,7 @@
 }
 
 .vl-projects-underline-track {
-  margin-top: 1rem;
+  margin-top: 0.85rem;
   height: 2px;
   width: 112px;
   background-color: #EAEAEA;
@@ -332,55 +495,120 @@
   will-change: transform;
 }
 
-.vl-projects-cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.125rem;
-  perspective: 1000px;
+/* Layered Jumbo Project Deck Stage */
+.vl-jumbo-stage-wrap {
+  position: relative;
+  width: 100%;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1) 140ms,
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1) 140ms;
 }
 
-@media (min-width: 640px) {
-  .vl-projects-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.35rem;
+.vl-projects-section.is-revealed .vl-jumbo-stage-wrap {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.vl-jumbo-deck {
+  position: relative;
+  width: 100%;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* Mobile (<768px) & Tablet (768-1023px): Right-Stacked Layered Jumbo Carousel */
+@media (max-width: 1023px) {
+  .vl-jumbo-deck {
+    min-height: 315px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0.35rem 0 0.5rem 0;
   }
 }
 
-.vl-project-card-slot {
-  opacity: 0;
-  transform: perspective(900px) translate3d(0, 22px, 0) rotateX(3deg);
-  transition: opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+@media (min-width: 640px) and (max-width: 1023px) {
+  .vl-jumbo-deck {
+    min-height: 410px;
+    padding-left: 0.5rem;
+  }
+}
+
+/* Desktop (1024px+): Centered 3-Card Layered Horizontal Showcase */
+@media (min-width: 1024px) {
+  .vl-jumbo-deck {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 0;
+  }
+}
+
+.vl-jumbo-card-holder {
+  position: absolute;
+  top: 50%;
+  transform-style: preserve-3d;
   will-change: transform, opacity;
 }
 
-.vl-projects-section.is-revealed .vl-project-card-slot {
-  opacity: 1;
-  transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg);
+/* Mobile card width: ~83% with right-center origin so 2nd & 3rd cards protrude cleanly on the right */
+@media (max-width: 639px) {
+  .vl-jumbo-card-holder {
+    left: 0;
+    width: 83%;
+    transform-origin: right center;
+  }
+}
+
+/* Tablet card width: ~78% with right-center origin */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .vl-jumbo-card-holder {
+    left: 2%;
+    width: 78%;
+    max-width: 530px;
+    transform-origin: right center;
+  }
+}
+
+/* Desktop card width: large centered jumbo card */
+@media (min-width: 1024px) {
+  .vl-jumbo-card-holder {
+    left: 50%;
+    width: min(600px, 52vw);
+    transform-origin: center center;
+  }
 }
 
 .vl-project-card {
   position: relative;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.5rem 1.6rem;
-  border-radius: 1rem;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  border-radius: 1.25rem;
   background-color: #FFFFFF;
-  border: 1px solid #EAEAEA;
+  border: 1.5px solid #D5DCEB;
   text-decoration: none;
   overflow: hidden;
-  box-shadow: 0 6px 20px -14px rgba(17, 17, 17, 0.08);
-  transform: perspective(900px)
-    rotateX(var(--card-rx, 0deg))
-    rotateY(var(--card-ry, 0deg))
-    translate3d(0, var(--card-ty, 0px), 0);
+  box-shadow:
+    0 20px 42px -16px rgba(17, 17, 17, 0.18),
+    0 8px 18px -8px rgba(17, 17, 17, 0.09);
   transition:
-    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+    border-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vl-project-card.is-active-card {
+  border-color: #1557F5;
+  box-shadow:
+    0 32px 68px -16px rgba(21, 87, 245, 0.28),
+    0 16px 34px -12px rgba(17, 17, 17, 0.14),
+    0 0 0 1px rgba(21, 87, 245, 0.18);
 }
 
 .vl-project-card::before {
@@ -389,46 +617,118 @@
   inset: 0;
   opacity: 0;
   pointer-events: none;
+  z-index: 3;
   background: radial-gradient(
-    280px circle at var(--card-mx, 50%) var(--card-my, 50%),
-    rgba(21, 87, 245, 0.095),
+    340px circle at var(--card-mx, 50%) var(--card-my, 50%),
+    rgba(21, 87, 245, 0.10),
     transparent 68%
   );
   transition: opacity 280ms ease;
 }
 
-.vl-project-card:focus-visible {
+.vl-project-preview-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #FAF9F8;
+  border-bottom: 1px solid #EAEAEA;
+  text-decoration: none;
+}
+
+.vl-project-preview-link:focus-visible,
+.vl-project-footer-link:focus-visible {
   outline: 2px solid #1557F5;
-  outline-offset: 3px;
+  outline-offset: -2px;
+}
+
+.vl-project-preview-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.vl-project-preview-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 48%,
+    rgba(21, 87, 245, 0.14) 55%,
+    transparent 78%
+  );
+  transform: translate3d(-110%, 0, 0);
+  transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vl-project-footer-link {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background-color: #FFFFFF;
+  text-decoration: none;
+  transition: background-color 240ms ease;
+}
+
+@media (min-width: 640px) {
+  .vl-project-footer-link {
+    padding: 1.2rem 1.5rem;
+  }
+}
+
+.vl-project-card.is-active-card .vl-project-arrow-btn {
+  background-color: #1557F5;
+  border-color: #1557F5;
+  color: #FFFFFF;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .vl-project-card:hover {
-    --card-ty: -4px;
-    border-color: rgba(21, 87, 245, 0.65);
-    box-shadow: 0 22px 42px -22px rgba(21, 87, 245, 0.24),
-      0 6px 16px -10px rgba(17, 17, 17, 0.08);
+  .vl-project-card.is-active-card:hover {
+    box-shadow:
+      0 34px 72px -18px rgba(21, 87, 245, 0.34),
+      0 14px 32px -10px rgba(17, 17, 17, 0.12);
   }
 
   .vl-project-card:hover::before {
     opacity: 1;
   }
 
-  .vl-project-card:hover .vl-project-name {
+  .vl-project-card.is-active-card:hover .vl-project-preview-canvas {
+    transform: scale(1.035);
+  }
+
+  .vl-project-card.is-active-card:hover .vl-project-preview-sheen {
+    transform: translate3d(110%, 0, 0);
+  }
+
+  .vl-project-card.is-active-card:hover .vl-project-footer-link {
+    background-color: #FAF9F8;
+  }
+
+  .vl-project-card.is-active-card:hover .vl-project-name {
     color: #1557F5;
   }
 
-  .vl-project-card:hover .vl-project-name::after {
+  .vl-project-card.is-active-card:hover .vl-project-name::after {
     transform: scaleX(1);
   }
 
-  .vl-project-card:hover .vl-project-arrow-btn {
-    background-color: #1557F5;
-    border-color: #1557F5;
-    color: #FFFFFF;
+  .vl-project-card.is-active-card:hover .vl-project-visit-hint {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 
-  .vl-project-card:hover .vl-project-arrow-svg {
+  .vl-project-card.is-active-card:hover .vl-project-arrow-svg {
     transform: translate3d(2px, -2px, 0);
   }
 }
@@ -438,7 +738,7 @@
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
   min-width: 0;
 }
 
@@ -447,6 +747,9 @@
   font-size: 0.75rem;
   font-weight: 700;
   color: #1557F5;
+  background-color: rgba(21, 87, 245, 0.08);
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.45rem;
   flex-shrink: 0;
 }
 
@@ -454,7 +757,7 @@
   position: relative;
   display: inline-block;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(1.125rem, 1.8vw, 1.325rem);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #111111;
@@ -478,11 +781,38 @@
   transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.vl-project-action-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.vl-project-visit-hint {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1557F5;
+  opacity: 0.85;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vl-project-visit-hint {
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+  }
+}
+
 .vl-project-arrow-btn {
   position: relative;
   z-index: 1;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.4rem;
+  height: 2.4rem;
   border-radius: 0.75rem;
   background-color: #FAF9F8;
   border: 1px solid #EAEAEA;
@@ -504,6 +834,19 @@
   width: 1rem;
   height: 1rem;
   transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes vlWorkFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.vl-work-preview-float {
+  animation: vlWorkFloatSlow 5.5s ease-in-out infinite;
 }
 
 @media (max-width: 767px) {
@@ -732,7 +1075,16 @@
   .vl-hero-wave-drift-mid,
   .vl-hero-cube-spin-a,
   .vl-hero-cube-spin-b,
-  .vl-hero-cube-spin-c {
+  .vl-hero-cube-spin-c,
+  .vl-platform-spin,
+  .vl-pulse-glow,
+  .vl-glass-float-a,
+  .vl-glass-float-b,
+  .vl-glass-float-c,
+  .vl-mobile-shape-float-a,
+  .vl-mobile-shape-float-b,
+  .vl-mobile-shape-float-c,
+  .vl-work-preview-float {
     animation: none !important;
   }
   .vl-projects-eyebrow,

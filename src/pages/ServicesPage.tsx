@@ -92,7 +92,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       `${(e.clientY - rect.top).toFixed(1)}px`
                     );
                   }}
-                  className={`vl-service-card-hover group relative overflow-hidden rounded-3xl bg-white border border-[#EAEAEA] p-7 sm:p-9 flex flex-col justify-between gap-8 ${
+                  className={`vl-service-card-hover group relative overflow-hidden rounded-none bg-white border border-[#EAEAEA] p-7 sm:p-9 flex flex-col justify-between gap-8 ${
                     isFullSpan ? 'md:col-span-2' : ''
                   }`}
                 >
@@ -102,7 +102,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                         <span className="font-mono-num text-xs font-bold tracking-wider text-[#1557F5]">
                           {service.number}
                         </span>
-                        <div className="w-10 h-10 rounded-xl bg-[#FAF9F8] border border-[#EAEAEA] text-[#1557F5] group-hover:bg-[#1557F5] group-hover:text-white group-hover:border-[#1557F5] transition-colors flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 rounded-none bg-[#FAF9F8] border border-[#EAEAEA] text-[#1557F5] group-hover:bg-[#1557F5] group-hover:text-white group-hover:border-[#1557F5] transition-colors flex items-center justify-center shrink-0">
                           {renderServiceIcon(service.iconName)}
                         </div>
                       </div>
@@ -164,7 +164,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                         e.preventDefault();
                         onSelectServiceDetail(service);
                       }}
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1557F5] text-white text-xs font-bold tracking-wider uppercase hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-none bg-[#1557F5] text-white text-xs font-bold tracking-wider uppercase hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0"
                     >
                       <span>View Service Details</span>
                       <ArrowRight className="w-4 h-4" />
@@ -173,7 +173,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     <button
                       type="button"
                       onClick={() => onPrefillService(service.title)}
-                      className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#FAF9F8] border border-[#EAEAEA] text-[#111111] text-xs font-bold tracking-wider uppercase hover:border-[#1557F5] hover:text-[#1557F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-3 rounded-none bg-[#FAF9F8] border border-[#EAEAEA] text-[#111111] text-xs font-bold tracking-wider uppercase hover:border-[#1557F5] hover:text-[#1557F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <span>Request Brief</span>
                     </button>
@@ -184,7 +184,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           </div>
 
           {/* Process Link Bar */}
-          <div className="mt-10 rounded-3xl bg-white border border-[#EAEAEA] p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="mt-10 rounded-none bg-white border border-[#EAEAEA] p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-xl">
               <div className="text-xs font-bold uppercase tracking-wider text-[#1557F5]">
                 HOW WE WORK
@@ -203,7 +203,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 e.preventDefault();
                 onNavigateRoute({ page: 'process' });
               }}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#111111] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1557F5] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-none bg-[#111111] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1557F5] transition-colors whitespace-nowrap shrink-0"
             >
               <span>Explore Our Process</span>
               <ArrowRight className="w-4 h-4" />

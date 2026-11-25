@@ -630,42 +630,25 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
           </p>
         </div>
 
-        {/* Two-Column Sticky Bulb + Vertical Process Stages Track */}
+        {/* Process Stages Track (Light bulb hidden as requested) */}
         <div
           ref={stageTrackRef}
-          className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+          className="relative max-w-4xl mx-auto"
         >
-          {/* MOBILE / TABLET HALF-SCREEN STICKY BULB STAGE (< lg) — Bulb & Animation Only, Top Half Fixed While Bottom Half Scrolls */}
+          {/* Hidden Bulb Stages (hidden as requested) */}
           <div
             data-testid="process-mobile-sticky-bulb"
-            className="lg:hidden sticky top-[73px] md:top-[69px] z-20 -mx-6 px-6 h-[44svh] min-h-[240px] max-h-[360px] bg-[#FAF9F8] flex items-center justify-center"
-          >
-            <ElectricBlueLightBulb
-              bulbState={bulbState}
-              prefersReducedMotion={prefersReducedMotion}
-              size="mobile"
-            />
-            {/* Soft seamless bottom fade so scrolling stage cards glide cleanly beneath the bulb half */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 -bottom-6 h-6 bg-gradient-to-b from-[#FAF9F8] to-transparent"
-            />
-          </div>
-
-          {/* DESKTOP STICKY 3D ELECTRIC-BLUE BULB STAGE (LEFT COLUMN, lg+) — Pure Bulb & Animation Only */}
+            className="hidden"
+            aria-hidden="true"
+          />
           <div
             data-testid="process-desktop-sticky-bulb"
-            className="hidden lg:flex lg:col-span-5 lg:sticky lg:top-28 items-center justify-center py-6"
-          >
-            <ElectricBlueLightBulb
-              bulbState={bulbState}
-              prefersReducedMotion={prefersReducedMotion}
-              size="desktop"
-            />
-          </div>
+            className="hidden"
+            aria-hidden="true"
+          />
 
-          {/* RIGHT COLUMN: Vertical Four Process Stages + Segmented Ring-Ring Pipe Conduit */}
-          <div className="lg:col-span-7 relative">
+          {/* Vertical Four Process Stages + Segmented Ring-Ring Pipe Conduit */}
+          <div className="relative pt-3 sm:pt-5">
             <div
               data-testid="process-vertical-progress-bar"
               className="flex flex-col gap-6 sm:gap-8 relative"
@@ -709,7 +692,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
                         aria-current={isActive ? 'step' : undefined}
                         aria-label={`Select stage ${step.number} ${step.title}`}
                         data-testid={`process-node-${step.number}`}
-                        className={`relative z-10 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl font-mono-num text-base sm:text-lg font-bold flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5] ${
+                        className={`relative z-10 w-14 h-14 sm:w-16 sm:h-16 rounded-none font-mono-num text-base sm:text-lg font-bold flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5] ${
                           prefersReducedMotion ? '' : 'transition-all duration-300 ease-out'
                         } ${
                           isActive
@@ -723,7 +706,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
                         {isCompleted && (
                           <span
                             aria-label="Completed stage"
-                            className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#1557F5] text-white flex items-center justify-center shadow-xs"
+                            className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-none bg-[#1557F5] text-white flex items-center justify-center shadow-xs"
                           >
                             <Check className="w-3 h-3" strokeWidth={3} />
                           </span>
@@ -818,7 +801,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
                         }
                       }}
                       data-testid={`process-card-${step.number}`}
-                      className={`w-full rounded-3xl bg-white border p-6 sm:p-8 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5] ${
+                      className={`w-full rounded-none bg-white border p-6 sm:p-8 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5] ${
                         prefersReducedMotion ? '' : 'transition-all duration-300 ease-out'
                       } ${
                         isActive
@@ -880,7 +863,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
             </div>
 
             {/* Bottom Process CTA Bar */}
-            <div className="mt-8 p-6 rounded-2xl bg-white border border-[#EAEAEA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="mt-8 p-6 rounded-none bg-white border border-[#EAEAEA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#1557F5]">
                   Active Stage Focus: {activeStep.number} — {activeStep.title}
@@ -893,7 +876,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
                 href={VALENCE_INSTAGRAM_DM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-xl bg-[#1557F5] text-white text-xs font-bold hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center"
+                className="px-5 py-2.5 rounded-none bg-[#1557F5] text-white text-xs font-bold hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center"
               >
                 Begin Step 01 — Discover
               </a>

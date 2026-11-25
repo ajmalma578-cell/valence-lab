@@ -365,16 +365,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               {!catImgError ? (
                 <img
                   src={MASCOT_CENTERED_PRESENTER_IMAGE}
-                  alt="VALENCE LAB 3D smiling orange ginger cat mascot standing centered in round yellow glasses, striped t-shirt, and neck headphones holding up service cards"
+                  alt="VALENCE LAB orange ginger cat mascot standing centered in round yellow glasses, striped t-shirt, mustard pants, and neck headphones"
                   referrerPolicy="no-referrer"
                   onError={() => setCatImgError(true)}
-                  style={{
-                    WebkitMaskImage:
-                      'radial-gradient(ellipse 62% 80% at 50% 51%, #000 50%, rgba(0, 0, 0, 0.5) 70%, transparent 88%)',
-                    maskImage:
-                      'radial-gradient(ellipse 62% 80% at 50% 51%, #000 50%, rgba(0, 0, 0, 0.5) 70%, transparent 88%)',
-                  }}
-                  className="w-full h-auto object-contain mix-blend-multiply brightness-[1.07] contrast-[1.05] select-none pointer-events-none"
+                  className="w-full max-h-[340px] sm:max-h-[410px] lg:max-h-[460px] h-auto object-contain mix-blend-multiply select-none pointer-events-none mx-auto"
                 />
               ) : (
                 <div className="aspect-3/4 w-full rounded-2xl bg-white border border-[#EAEAEA] flex flex-col items-center justify-center p-6 text-center">
@@ -508,7 +502,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                         ? 'transform 260ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1), border-color 240ms ease'
                         : 'transform 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease-out, box-shadow 280ms ease, border-color 240ms ease',
                     }}
-                    className={`preserve-3d absolute inset-0 rounded-xl bg-white px-3 sm:px-5 flex items-center justify-center overflow-hidden ${
+                    className={`preserve-3d absolute inset-0 rounded-none bg-white px-3 sm:px-5 flex items-center justify-center overflow-hidden ${
                       isActive
                         ? isHoverActive
                           ? 'border border-[#1557F5]/70 shadow-[0_24px_46px_-10px_rgba(21,87,245,0.32),0_0_26px_-4px_rgba(21,87,245,0.22)] ring-2 ring-[#1557F5]/20 cursor-pointer'
@@ -593,7 +587,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     (activeStepIndex - 1 + SERVICES_DATA.length) % SERVICES_DATA.length
                   );
                 }}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 border border-[#EAEAEA] shadow-sm text-[#111111]/70 hover:text-[#1557F5] hover:border-[#1557F5] flex items-center justify-center pointer-events-auto transition-transform active:scale-90 cursor-pointer"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-none bg-white/90 border border-[#EAEAEA] shadow-sm text-[#111111]/70 hover:text-[#1557F5] hover:border-[#1557F5] flex items-center justify-center pointer-events-auto transition-transform active:scale-90 cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
@@ -604,7 +598,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   e.stopPropagation();
                   handleSelectStep((activeStepIndex + 1) % SERVICES_DATA.length);
                 }}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 border border-[#EAEAEA] shadow-sm text-[#111111]/70 hover:text-[#1557F5] hover:border-[#1557F5] flex items-center justify-center pointer-events-auto transition-transform active:scale-90 cursor-pointer"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-none bg-white/90 border border-[#EAEAEA] shadow-sm text-[#111111]/70 hover:text-[#1557F5] hover:border-[#1557F5] flex items-center justify-center pointer-events-auto transition-transform active:scale-90 cursor-pointer"
               >
                 <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
@@ -620,7 +614,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   onClick={() =>
                     onSelectServiceDetail(SERVICES_DATA[activeStepIndex] ?? SERVICES_DATA[0])
                   }
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1557F5] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none bg-[#1557F5] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>
                     Inspect {(SERVICES_DATA[activeStepIndex] ?? SERVICES_DATA[0]).shortTitle}
@@ -636,7 +630,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     e.preventDefault();
                     onNavigate('services');
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#111111]/75 hover:text-[#1557F5] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-none bg-white border border-[#EAEAEA] text-xs font-bold uppercase tracking-wider text-[#111111] hover:border-[#1557F5] hover:text-[#1557F5] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>Explore All Services</span>
                   <ArrowRight className="w-3.5 h-3.5" />

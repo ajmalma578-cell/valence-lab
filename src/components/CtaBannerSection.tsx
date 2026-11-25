@@ -20,7 +20,7 @@ export const CtaBannerSection: React.FC<CtaBannerSectionProps> = ({ onNavigate }
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-3xl bg-[#1557F5] text-white px-8 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-10"
+          className="relative overflow-hidden rounded-none bg-[#1557F5] text-white px-8 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-10"
         >
           {/* Floating Electric-Blue & Crisp White-Edged 3D Shapes Creating Depth Behind Heading */}
           <Parallax3DLayer
@@ -101,7 +101,7 @@ export const CtaBannerSection: React.FC<CtaBannerSectionProps> = ({ onNavigate }
               href={VALENCE_INSTAGRAM_DM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-white text-[#111111] font-display text-sm font-extrabold tracking-wide hover:bg-[#111111] hover:text-white transition-colors duration-200 shadow-sm whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-none bg-white text-[#111111] font-display text-sm font-extrabold tracking-wide hover:bg-[#111111] hover:text-white transition-colors duration-200 shadow-sm whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span>START YOUR PROJECT</span>
               <ArrowRight className="w-4 h-4" />

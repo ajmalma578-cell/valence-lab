@@ -7,11 +7,13 @@ interface AboutSectionProps {
   onPrefillService?: (serviceTitle: string) => void;
   showBlueprint?: boolean;
   isStandalonePage?: boolean;
+  compactHome?: boolean;
 }
 
 export const AboutSection: React.FC<AboutSectionProps> = ({
   onNavigate,
   isStandalonePage = false,
+  compactHome = false,
 }) => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -108,19 +110,21 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 connect with customers and build a strong online presence.
               </p>
 
-              <p
-                className={`text-base text-[#111111]/75 leading-relaxed ${
-                  prefersReducedMotion ? '' : 'transition-all duration-500 ease-out delay-200'
-                } ${
-                  isVisible || prefersReducedMotion
-                    ? 'opacity-100 translate-y-0'
-                    : 'opacity-0 translate-y-2'
-                }`}
-              >
-                VALENCE LAB helps businesses and individuals establish a professional online
-                presence through modern website development, customised ERP systems,
-                e-commerce platforms, personal portfolio websites and SEO services.
-              </p>
+              {!compactHome && (
+                <p
+                  className={`text-base text-[#111111]/75 leading-relaxed ${
+                    prefersReducedMotion ? '' : 'transition-all duration-500 ease-out delay-200'
+                  } ${
+                    isVisible || prefersReducedMotion
+                      ? 'opacity-100 translate-y-0'
+                      : 'opacity-0 translate-y-2'
+                  }`}
+                >
+                  VALENCE LAB helps businesses and individuals establish a professional online
+                  presence through modern website development, customised ERP systems,
+                  e-commerce platforms, personal portfolio websites and SEO services.
+                </p>
+              )}
             </div>
 
             {/* Existing Architectural Principles */}
@@ -129,19 +133,23 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 <h3 className="font-display text-base font-bold text-[#111111]">
                   Built for Real Outcomes
                 </h3>
-                <p className="text-sm text-[#111111]/70 leading-relaxed">
-                  Whether launching a first company website or streamlining internal operations
-                  with a custom ERP interface, every layout is built for clarity and speed.
-                </p>
+                {!compactHome && (
+                  <p className="text-sm text-[#111111]/70 leading-relaxed">
+                    Whether launching a first company website or streamlining internal operations
+                    with a custom ERP interface, every layout is built for clarity and speed.
+                  </p>
+                )}
               </div>
               <div className="space-y-1.5">
                 <h3 className="font-display text-base font-bold text-[#111111]">
                   Distinctive Brand Craft
                 </h3>
-                <p className="text-sm text-[#111111]/70 leading-relaxed">
-                  We pair bold typography and clean white space with responsive engineering so
-                  your digital presence stands out immediately.
-                </p>
+                {!compactHome && (
+                  <p className="text-sm text-[#111111]/70 leading-relaxed">
+                    We pair bold typography and clean white space with responsive engineering so
+                    your digital presence stands out immediately.
+                  </p>
+                )}
               </div>
             </div>
           </div>
