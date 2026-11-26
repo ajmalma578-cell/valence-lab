@@ -5,11 +5,7 @@ import { useInteractive3D } from '../utils/useInteractive3D';
 import { Cube3D, Ring3D, LayeredCard3D, Parallax3DLayer } from './Floating3DDecor';
 import { VALENCE_INSTAGRAM_DM_URL } from '../data/valenceData';
 
-interface CtaBannerSectionProps {
-  onNavigate: (sectionId: string) => void;
-}
-
-export const CtaBannerSection: React.FC<CtaBannerSectionProps> = ({ onNavigate }) => {
+export const CtaBannerSection: React.FC = () => {
   const { prefersReducedMotion } = useInteractive3D();
 
   return (

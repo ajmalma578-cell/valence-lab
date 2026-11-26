@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { VALENCE_INSTAGRAM_DM_URL } from '../data/valenceData';
@@ -18,15 +18,62 @@ const NAV_LINKS = [
 
 export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollYRef = useRef<number>(0);
+  const tickingRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    lastScrollYRef.current = window.scrollY;
+
+    const updateNavbarVisibility = () => {
+      const currentY = Math.max(0, window.scrollY);
+      const prevY = lastScrollYRef.current;
+      const delta = currentY - prevY;
+
+      if (mobileMenuOpen || currentY <= 48) {
+        setIsHidden(false);
+        lastScrollYRef.current = currentY;
+      } else if (delta > 6) {
+        setIsHidden(true);
+        lastScrollYRef.current = currentY;
+      } else if (delta < -6) {
+        setIsHidden(false);
+        lastScrollYRef.current = currentY;
+      }
+
+      tickingRef.current = false;
+    };
+
+    const handleScroll = () => {
+      if (!tickingRef.current) {
+        tickingRef.current = true;
+        window.requestAnimationFrame(updateNavbarVisibility);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [mobileMenuOpen]);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
+    setIsHidden(false);
     onNavigate(id);
   };
 
+  const shouldHide = isHidden && !mobileMenuOpen;
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#FAF9F8]/95 backdrop-blur-md border-b border-[#EAEAEA]">
+    <header
+      data-nav-hidden={shouldHide ? 'true' : 'false'}
+      onFocus={() => setIsHidden(false)}
+      className={`sticky top-0 z-50 w-full bg-[#FAF9F8]/95 backdrop-blur-md border-b border-[#EAEAEA] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+        shouldHide ? '-translate-y-full pointer-events-none' : 'translate-y-0'
+      }`}
+    >
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-8 px-6 py-4">
         {/* Zone 1: Official VALENCE LAB logo brandmark & wordmark */}
         <a

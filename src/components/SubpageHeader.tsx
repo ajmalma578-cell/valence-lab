@@ -30,11 +30,11 @@ export const SubpageHeader: React.FC<SubpageHeaderProps> = ({
 
   return (
     <div className="border-b border-[#EAEAEA] bg-[#FAF9F8]">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
         <a
           href={routeToHash(backRoute)}
           onClick={(e) => handleRouteClick(e, backRoute)}
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#111111]/75 hover:text-[#1557F5] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1557F5]"
+          className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#111111]/75 hover:text-[#1557F5] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1557F5]"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>{backLabel}</span>
@@ -51,14 +51,14 @@ export const SubpageHeader: React.FC<SubpageHeaderProps> = ({
                 {idx > 0 && (
                   <ChevronRight
                     aria-hidden="true"
-                    className="w-3.5 h-3.5 text-[#111111]/30 shrink-0"
+                    className="w-3.5 h-3.5 shrink-0 text-[#111111]/30"
                   />
                 )}
                 {crumb.route && !isLast ? (
                   <a
                     href={routeToHash(crumb.route)}
                     onClick={(e) => handleRouteClick(e, crumb.route!)}
-                    className="hover:text-[#1557F5] transition-colors whitespace-nowrap"
+                    className="transition-colors whitespace-nowrap hover:text-[#1557F5]"
                   >
                     {crumb.label}
                   </a>
@@ -67,7 +67,7 @@ export const SubpageHeader: React.FC<SubpageHeaderProps> = ({
                     aria-current={isLast ? 'page' : undefined}
                     className={
                       isLast
-                        ? 'font-semibold text-[#111111] whitespace-nowrap'
+                        ? 'font-semibold whitespace-nowrap text-[#111111]'
                         : 'whitespace-nowrap'
                     }
                   >

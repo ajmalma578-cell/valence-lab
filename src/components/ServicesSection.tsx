@@ -4,7 +4,6 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   SERVICES_DATA,
   ServiceItem,
-  ProjectDemoItem,
   MASCOT_CENTERED_PRESENTER_IMAGE,
 } from '../data/valenceData';
 import {
@@ -18,7 +17,6 @@ interface ServicesSectionProps {
   onNavigate?: (sectionId: string) => void;
   onSelectServiceDetail?: (service: ServiceItem) => void;
   onPrefillService?: (serviceTitle: string) => void;
-  _unusedProject?: ProjectDemoItem;
 }
 
 const STEP_INTERVAL_MS = 3200;
@@ -30,9 +28,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
-  const [stepTimerPercent, setStepTimerPercent] = useState<number>(0);
   const [catImgError, setCatImgError] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(true);
   const [isSectionVisible, setIsSectionVisible] = useState(false);
   const [isUserInteracting, setIsUserInteracting] = useState(false);
 
@@ -51,16 +47,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
   const userInteractionTimeoutRef = useRef<number | null>(null);
   const { prefersReducedMotion } = useInteractive3D();
-
-  // Track viewport breakpoint for desktop sticky scroll
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const lgQuery = window.matchMedia('(min-width: 1024px)');
-    const sync = () => setIsDesktop(lgQuery.matches);
-    sync();
-    lgQuery.addEventListener('change', sync);
-    return () => lgQuery.removeEventListener('change', sync);
-  }, []);
 
   // IntersectionObserver to detect when section is visible on screen
   useEffect(() => {
@@ -139,26 +125,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
       return;
     }
 
-    const startTime = Date.now();
-    let animFrameId = 0;
-
-    const tick = () => {
-      const elapsed = Date.now() - startTime;
-      const progress = Math.min(1, elapsed / STEP_INTERVAL_MS);
-      setStepTimerPercent(progress * 100);
-
-      if (progress < 1) {
-        animFrameId = window.requestAnimationFrame(tick);
-      } else {
-        setActiveStepIndex((prev) => (prev + 1) % SERVICES_DATA.length);
-        setStepTimerPercent(0);
-      }
-    };
-
-    animFrameId = window.requestAnimationFrame(tick);
+    const timerId = window.setTimeout(() => {
+      setActiveStepIndex((prev) => (prev + 1) % SERVICES_DATA.length);
+    }, STEP_INTERVAL_MS);
 
     return () => {
-      if (animFrameId) window.cancelAnimationFrame(animFrameId);
+      window.clearTimeout(timerId);
     };
   }, [isSectionVisible, prefersReducedMotion, isUserInteracting, isDragging, isCardHovered, activeStepIndex]);
 
@@ -166,7 +138,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   const handleSelectStep = useCallback(
     (index: number) => {
       setActiveStepIndex(index);
-      setStepTimerPercent(0);
       setIsUserInteracting(true);
       setIsCardHovered(false);
       setCardHoverRelativePos({ x: 0, y: 0 });

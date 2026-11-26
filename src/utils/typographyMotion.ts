@@ -35,35 +35,6 @@ export const maskLineVariants: Variants = {
 };
 
 /**
- * Staggered word mask reveal.
- */
-export const maskWordVariants: Variants = {
-  hidden: { y: '105%' },
-  visible: {
-    y: '0%',
-    transition: {
-      duration: 0.48,
-      ease: AGENCY_EASE,
-    },
-  },
-};
-
-/**
- * Line-by-line text entrance with subtle upward glide and opacity fade.
- */
-export const lineEntranceVariants: Variants = {
-  hidden: { y: '100%', opacity: 0 },
-  visible: {
-    y: '0%',
-    opacity: 1,
-    transition: {
-      duration: 0.46,
-      ease: AGENCY_EASE,
-    },
-  },
-};
-
-/**
  * Contact section subtle blur-to-sharp animation:
  * Begins with a soft 6px blur and subtle offset, clearing smoothly into crisp focus.
  */

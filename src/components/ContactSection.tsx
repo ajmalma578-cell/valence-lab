@@ -6,11 +6,7 @@ import {
   Share2,
   CheckCircle2,
   AlertCircle,
-  RotateCcw,
   Send,
-  ArrowUpRight,
-  Copy,
-  Check,
 } from 'lucide-react';
 import { SERVICES_DATA, VALENCE_INSTAGRAM_DM_URL } from '../data/valenceData';
 import {
@@ -98,19 +94,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
       link.click();
       document.body.removeChild(link);
     }
-  };
-
-  const handleReset = () => {
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      service: '',
-      description: '',
-    });
-    setErrors({});
-    setSuccessToast(false);
-    setCopiedBrief(false);
   };
 
   return (

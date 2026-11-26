@@ -6,14 +6,12 @@ interface DetailModalProps {
   selectedService: ServiceItem | null;
   selectedProject: ProjectDemoItem | null;
   onClose: () => void;
-  onPrefillService: (serviceTitle: string) => void;
 }
 
 export const DetailModal: React.FC<DetailModalProps> = ({
   selectedService,
   selectedProject,
   onClose,
-  onPrefillService,
 }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

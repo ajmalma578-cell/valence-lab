@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -40,6 +40,11 @@ export default function App() {
   const [homeScrollSection, setHomeScrollSection] = useState<string>('home');
   const [selectedProject, setSelectedProject] = useState<ProjectDemoItem | null>(null);
   const [prefilledService, setPrefilledService] = useState<string>('');
+  const [heroRevealReady, setHeroRevealReady] = useState<boolean>(false);
+
+  const handleHeroRevealReady = useCallback(() => {
+    setHeroRevealReady(true);
+  }, []);
 
   const navigateToRoute = useCallback((nextRoute: AppRoute) => {
     setRoute(nextRoute);
@@ -187,6 +192,7 @@ export default function App() {
             onNavigate={handleNavigate}
             onNavigateRoute={navigateToRoute}
             onSelectServiceDetail={handleSelectServiceDetail}
+            onPrefillService={handlePrefillService}
           />
         );
       case 'process':
@@ -211,6 +217,7 @@ export default function App() {
               <HeroSection
                 onNavigate={handleNavigate}
                 onSelectServiceDetail={handleSelectServiceDetail}
+                revealReady={heroRevealReady}
               />
             </ScrollRevealSection>
 
@@ -249,7 +256,7 @@ export default function App() {
             </ScrollRevealSection>
 
             <ScrollRevealSection testId="reveal-home-cta">
-              <CtaBannerSection onNavigate={handleNavigate} />
+              <CtaBannerSection />
             </ScrollRevealSection>
 
             <ScrollRevealSection testId="reveal-home-contact">
@@ -262,7 +269,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <WebsiteEntryIntro />
+      <WebsiteEntryIntro onHeroRevealReady={handleHeroRevealReady} />
       <CustomCursor />
       <BackToTop />
       <div className="min-h-screen bg-[#FAF9F8] text-[#111111] flex flex-col">
@@ -279,7 +286,6 @@ export default function App() {
           selectedService={null}
           selectedProject={selectedProject}
           onClose={() => setSelectedProject(null)}
-          onPrefillService={handlePrefillService}
         />
       </div>
     </MotionConfig>

@@ -181,7 +181,7 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
 
         {/* 2-Column Editorial Grid for Why Choose Us */}
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3 sm:gap-y-4 items-start">
-          {WHY_CHOOSE_US_DATA.map((item, index) => {
+          {WHY_CHOOSE_US_DATA.map((item) => {
             const isOpen = collapsibleHome ? Boolean(expandedIds[item.id]) : true;
             const IconComponent = getItemIcon(item.iconName);
             const highlights = WHY_CHOOSE_HIGHLIGHTS[item.id] || [

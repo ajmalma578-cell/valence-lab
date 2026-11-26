@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {
   detectCursorVariant,
   getCursorStyles,
-  CursorVariant,
 } from './cursorUtils';
 
 // Minimal mock DOM node for testing detectCursorVariant

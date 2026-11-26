@@ -1,447 +1,573 @@
 import React, { useState, useEffect, useRef, useCallback, useId } from 'react';
-import { Check } from 'lucide-react';
-import { PROCESS_STEPS_DATA, VALENCE_INSTAGRAM_DM_URL } from '../data/valenceData';
-import { computeProcessBulbState, ProcessBulbState } from '../utils/validation';
+import {
+  Search,
+  PenTool,
+  Code2,
+  Rocket,
+  Check,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
+import { VALENCE_INSTAGRAM_DM_URL } from '../data/valenceData';
 import { useInteractive3D } from '../utils/useInteractive3D';
 
 interface ProcessSectionProps {
   onNavigate?: (sectionId: string) => void;
 }
 
-interface ElectricBlueBulbProps {
-  bulbState: ProcessBulbState;
-  prefersReducedMotion: boolean;
-  size?: 'mobile' | 'desktop';
+interface JourneyStage {
+  number: string;
+  id: 'discover' | 'design' | 'develop' | 'launch';
+  title: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
 }
 
-const ElectricBlueLightBulb: React.FC<ElectricBlueBulbProps> = ({
-  bulbState,
+const JOURNEY_STAGES: JourneyStage[] = [
+  {
+    number: '01',
+    id: 'discover',
+    title: 'Discover',
+    description: 'Understand your business, goals and requirements.',
+    icon: Search,
+  },
+  {
+    number: '02',
+    id: 'design',
+    title: 'Design',
+    description: 'Transform ideas into intuitive and beautiful user experiences.',
+    icon: PenTool,
+  },
+  {
+    number: '03',
+    id: 'develop',
+    title: 'Develop',
+    description: 'Build powerful, responsive and scalable digital solutions.',
+    icon: Code2,
+  },
+  {
+    number: '04',
+    id: 'launch',
+    title: 'Launch',
+    description: 'Deploy your solution and bring your ideas to the world.',
+    icon: Rocket,
+  },
+];
+
+interface StageVisualProps {
+  stageId: JourneyStage['id'];
+  isActive: boolean;
+  isCompleted: boolean;
+  prefersReducedMotion: boolean;
+}
+
+/**
+ * Custom 3D architectural stage illustrations crafted in the VALENCE LAB palette
+ * (#1557F5, #FAF9F8, #111111, #EAEAEA) — clean, sharp, lightweight vector geometry.
+ */
+const Stage3DVisual: React.FC<StageVisualProps> = ({
+  stageId,
+  isActive,
+  isCompleted,
   prefersReducedMotion,
-  size = 'desktop',
 }) => {
-  const rawId = useId().replace(/:/g, '');
-  const {
-    filamentGlow,
-    coreIllumination,
-    haloOpacity,
-    raysOpacity,
-    particlesOpacity,
-    pulseTravel,
-  } = bulbState;
+  const uid = useId().replace(/:/g, '');
+  const floatPrimary = !prefersReducedMotion && isActive ? 'vl-process-float' : '';
+  const floatSecondary = !prefersReducedMotion && isActive ? 'vl-process-float-alt' : '';
+  const accentOpacity = isActive ? 1 : isCompleted ? 0.72 : 0.48;
 
-  const isGlowing = filamentGlow > 0.05;
-  const pulseCy = 258 - pulseTravel * 118;
-  const isMobileSize = size === 'mobile';
-
-  return (
-    <div
-      className={`relative flex items-center justify-center select-none ${
-        isMobileSize
-          ? 'w-[175px] sm:w-[210px] h-[235px] sm:h-[280px] shrink-0'
-          : 'w-[270px] xl:w-[300px] h-[365px] xl:h-[405px]'
-      }`}
-    >
-      {/* Layer 1: Multi-Stop Electric-Blue Radial Ambient Halo (No Yellow / No Orange) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center"
-        style={{
-          opacity: haloOpacity,
-          transform: `scale(${0.8 + coreIllumination * 0.36})`,
-          transition: prefersReducedMotion ? undefined : 'opacity 180ms ease-out',
-        }}
-      >
-        <div
-          className={`w-full h-full rounded-full ${
-            !prefersReducedMotion && isGlowing ? 'vl-bulb-ambient-pulse' : ''
-          }`}
-          style={{
-            background:
-              'radial-gradient(circle at 50% 36%, rgba(21, 87, 245, 0.32) 0%, rgba(164, 194, 255, 0.2) 26%, rgba(21, 87, 245, 0.08) 52%, transparent 74%)',
-          }}
-        />
-      </div>
-
-      {/* Layer 2: Subtle Rotating Electric-Blue Light Particles */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center"
-        style={{
-          opacity: particlesOpacity,
-          transition: prefersReducedMotion ? undefined : 'opacity 260ms ease-out',
-        }}
-      >
-        <svg
-          viewBox="0 0 280 280"
-          className={`${
-            isMobileSize ? 'w-[185px] h-[185px] -mt-10' : 'w-[265px] h-[265px] -mt-14'
-          } overflow-visible`}
-          fill="none"
-        >
-          <g className={prefersReducedMotion ? '' : 'vl-bulb-orbit-slow'}>
-            <circle cx="140" cy="140" r="106" stroke="#1557F5" strokeOpacity="0.12" strokeWidth="1" strokeDasharray="3 9" />
-            <circle cx="140" cy="34" r="2.4" fill="#1557F5" fillOpacity="0.85" />
-            <circle cx="240" cy="112" r="1.8" fill="#1557F5" fillOpacity="0.6" />
-            <circle cx="62" cy="212" r="2" fill="#FFFFFF" stroke="#1557F5" strokeWidth="1" />
-            <circle cx="212" cy="218" r="1.5" fill="#1557F5" fillOpacity="0.7" />
-          </g>
-          <g className={prefersReducedMotion ? '' : 'vl-bulb-orbit-reverse'}>
-            <circle cx="140" cy="140" r="122" stroke="#EAEAEA" strokeOpacity="0.7" strokeWidth="0.8" strokeDasharray="2 14" />
-            <circle cx="24" cy="126" r="1.7" fill="#1557F5" fillOpacity="0.65" />
-            <circle cx="256" cy="158" r="2.1" fill="#1557F5" fillOpacity="0.55" />
-            <circle cx="164" cy="20" r="1.4" fill="#FFFFFF" stroke="#1557F5" strokeWidth="0.9" />
-          </g>
-        </svg>
-      </div>
-
-      {/* Layer 3: Studio Product-Render 3D Electric-Blue Glass Light Bulb SVG */}
+  if (stageId === 'discover') {
+    return (
       <svg
-        viewBox="0 0 280 380"
-        className="relative z-10 w-full h-full overflow-visible"
+        viewBox="0 0 220 140"
+        className="w-full h-full overflow-visible"
         fill="none"
-        role="img"
-        aria-label={`VALENCE LAB 3D electric-blue light bulb illumination at ${Math.round(
-          filamentGlow * 100
-        )}% brightness`}
+        aria-hidden="true"
       >
         <defs>
-          {/* Outer Glass Ambient & Fresnel Shading */}
-          <radialGradient id={`glassBody-${rawId}`} cx="42%" cy="34%" r="64%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.88" />
-            <stop offset="52%" stopColor="#FAF9F8" stopOpacity="0.52" />
-            <stop offset="84%" stopColor="#EAEAEA" stopOpacity="0.68" />
-            <stop offset="100%" stopColor="#D6E2FF" stopOpacity="0.78" />
-          </radialGradient>
-
-          {/* Blue-White Internal Glass Illumination */}
-          <radialGradient id={`blueCore-${rawId}`} cx="50%" cy="46%" r="54%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.98" />
-            <stop offset="28%" stopColor="#DCE7FF" stopOpacity="0.92" />
-            <stop offset="62%" stopColor="#1557F5" stopOpacity="0.48" />
+          <radialGradient id={`discGlow-${uid}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#1557F5" stopOpacity={isActive ? '0.26' : '0.09'} />
+            <stop offset="70%" stopColor="#1557F5" stopOpacity="0.03" />
             <stop offset="100%" stopColor="#1557F5" stopOpacity="0" />
           </radialGradient>
-
-          {/* Specular Softbox Glass Highlights */}
-          <linearGradient id={`glassHighlight-${rawId}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
-            <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#1557F5" stopOpacity="0.06" />
+          <linearGradient id={`discPlate-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#ECEEF3" />
           </linearGradient>
-
-          {/* Metallic Silver-White Screw Base Gradient (Horizontal Cylinder Shading) */}
-          <linearGradient id={`metalBase-${rawId}`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#9AA1AE" />
-            <stop offset="20%" stopColor="#E6E8EC" />
-            <stop offset="44%" stopColor="#FFFFFF" />
-            <stop offset="72%" stopColor="#C8CDD6" />
-            <stop offset="100%" stopColor="#8C93A0" />
-          </linearGradient>
-
-          {/* Metallic Screw Thread Groove Shading */}
-          <linearGradient id={`metalGroove-${rawId}`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#6D7480" />
-            <stop offset="35%" stopColor="#AEB4BF" />
-            <stop offset="55%" stopColor="#D4D8DF" />
-            <stop offset="100%" stopColor="#6B727E" />
-          </linearGradient>
-
-          {/* Electric-Blue & Blue-White Filament Bloom Filter */}
-          <filter
-            id={`filamentGlow-${rawId}`}
-            x="-45%"
-            y="-45%"
-            width="190%"
-            height="190%"
-          >
-            <feGaussianBlur stdDeviation="4.5" result="blur1" />
-            <feGaussianBlur stdDeviation="11" result="blur2" />
-            <feMerge>
-              <feMergeNode in="blur2" />
-              <feMergeNode in="blur1" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-
-          {/* Soft Contact Shadow Blur */}
-          <filter id={`shadowBlur-${rawId}`} x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="5" />
-          </filter>
-
-          {/* Clip Path for Bulb Glass Interior */}
-          <clipPath id={`bulbShellClip-${rawId}`}>
-            <path d="M140 42 C82 42 48 84 48 136 C48 176 74 202 88 232 C95 247 98 260 98 270 L182 270 C182 260 185 247 192 232 C206 202 232 176 232 136 C232 84 198 42 140 42 Z" />
-          </clipPath>
         </defs>
 
-        {/* Ground Contact Shadow Beneath Base */}
-        <ellipse
-          cx="140"
-          cy="358"
-          rx="44"
-          ry="8"
-          fill="#111111"
-          fillOpacity={0.11 + coreIllumination * 0.04}
-          filter={`url(#shadowBlur-${rawId})`}
-        />
-        <ellipse
-          cx="140"
-          cy="358"
-          rx="54"
-          ry="10"
-          fill="#1557F5"
-          fillOpacity={haloOpacity * 0.16}
-          filter={`url(#shadowBlur-${rawId})`}
-        />
+        {/* Ground Ambient Glow & Contact Shadow */}
+        <ellipse cx="110" cy="112" rx="68" ry="16" fill={`url(#discGlow-${uid})`} />
+        <ellipse cx="110" cy="114" rx="44" ry="8" fill="#111111" fillOpacity="0.06" />
 
-        {/* Restrained Electric-Blue Radial Rays at Launch Brightness */}
-        <g
-          aria-hidden="true"
-          style={{
-            opacity: raysOpacity,
-            transition: prefersReducedMotion ? undefined : 'opacity 220ms ease-out',
-          }}
-        >
-          {[
-            { x1: 140, y1: 14, x2: 140, y2: 28 },
-            { x1: 204, y1: 30, x2: 196, y2: 42 },
-            { x1: 250, y1: 76, x2: 238, y2: 84 },
-            { x1: 266, y1: 138, x2: 252, y2: 138 },
-            { x1: 248, y1: 196, x2: 235, y2: 189 },
-            { x1: 76, y1: 30, x2: 84, y2: 42 },
-            { x1: 30, y1: 76, x2: 42, y2: 84 },
-            { x1: 14, y1: 138, x2: 28, y2: 138 },
-            { x1: 32, y1: 196, x2: 45, y2: 189 },
-          ].map((ray, i) => (
-            <line
-              key={i}
-              x1={ray.x1}
-              y1={ray.y1}
-              x2={ray.x2}
-              y2={ray.y2}
-              stroke="#1557F5"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeOpacity="0.65"
-            />
-          ))}
+        {/* Connected Discovery Network Lines */}
+        <g stroke="#1557F5" strokeOpacity={isActive ? 0.45 : 0.22} strokeWidth="1.2">
+          <path d="M52 54 L94 69" strokeDasharray="3 3" />
+          <path d="M168 46 L128 65" strokeDasharray="3 3" />
+          <path d="M164 96 L129 82" strokeDasharray="3 3" />
+          <path d="M56 96 L91 83" strokeDasharray="3 3" />
         </g>
 
-        {/* Glass Shell Base Silhouette + Internal Volumetric Illumination */}
-        <g clipPath={`url(#bulbShellClip-${rawId})`}>
-          {/* Unlit cool studio glass body */}
-          <rect x="44" y="38" width="192" height="238" fill={`url(#glassBody-${rawId})`} />
-
-          {/* Internal Blue-White Light Spreading Through Glass */}
+        {/* Floating 3D Target Disc */}
+        <g className={floatPrimary}>
+          {/* 3D Extruded Bottom Rim */}
           <ellipse
-            cx="140"
-            cy="132"
-            rx={62 + coreIllumination * 34}
-            ry={68 + coreIllumination * 42}
-            fill={`url(#blueCore-${rawId})`}
-            style={{ opacity: coreIllumination }}
-          />
-
-          {/* Subtle Blue Fresnel Rim Inside Glass */}
-          <path
-            d="M140 42 C82 42 48 84 48 136 C48 176 74 202 88 232 C95 247 98 260 98 270 L182 270 C182 260 185 247 192 232 C206 202 232 176 232 136 C232 84 198 42 140 42 Z"
+            cx="110"
+            cy="79"
+            rx="46"
+            ry="24"
+            fill="#DCE4F8"
             stroke="#1557F5"
-            strokeOpacity={0.1 + coreIllumination * 0.45}
-            strokeWidth="5"
+            strokeOpacity={0.22 * accentOpacity}
+            strokeWidth="1"
           />
+          {/* Top Target Disc Face */}
+          <ellipse
+            cx="110"
+            cy="73"
+            rx="46"
+            ry="24"
+            fill={`url(#discPlate-${uid})`}
+            stroke={isActive ? '#1557F5' : '#D5DAE4'}
+            strokeOpacity={isActive ? 0.5 : 0.9}
+            strokeWidth="1.25"
+          />
+          {/* Concentric Target Rings */}
+          <ellipse
+            cx="110"
+            cy="73"
+            rx="32"
+            ry="16.5"
+            stroke="#1557F5"
+            strokeOpacity={0.34 * accentOpacity}
+            strokeWidth="1.4"
+          />
+          <ellipse
+            cx="110"
+            cy="73"
+            rx="19"
+            ry="10"
+            fill="#1557F5"
+            fillOpacity={isActive ? 0.14 : 0.08}
+            stroke="#1557F5"
+            strokeOpacity={0.75 * accentOpacity}
+            strokeWidth="1.5"
+          />
+          {/* Glowing Electric-Blue Target Core */}
+          <ellipse
+            cx="110"
+            cy="73"
+            rx="7.5"
+            ry="4"
+            fill="#1557F5"
+            fillOpacity={accentOpacity}
+          />
+          <ellipse cx="109" cy="72" rx="2.6" ry="1.3" fill="#FFFFFF" fillOpacity="0.9" />
+        </g>
 
-          {/* Internal Glass Pinch Stem & Exhaust Tube */}
-          <path
-            d="M114 270 L124 218 C126 204 131 196 140 196 C149 196 154 204 156 218 L166 270 Z"
+        {/* Floating 3D Glass Magnifier Hovering Above Target */}
+        <g className={floatSecondary}>
+          <circle
+            cx="124"
+            cy="46"
+            r="16"
             fill="#FFFFFF"
-            fillOpacity="0.45"
-            stroke="#EAEAEA"
+            fillOpacity="0.72"
+            stroke="#1557F5"
+            strokeOpacity={0.9 * accentOpacity}
+            strokeWidth="2"
+          />
+          <path
+            d="M115 41 A10 10 0 0 1 127 36"
+            stroke="#FFFFFF"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <line
+            x1="136"
+            y1="57"
+            x2="147"
+            y2="68"
+            stroke="#111111"
+            strokeOpacity="0.82"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+        </g>
+
+        {/* Satellite Connected Discovery Nodes */}
+        {[
+          { cx: 50, cy: 52, r: 5.5, primary: true },
+          { cx: 170, cy: 44, r: 6, primary: true },
+          { cx: 166, cy: 96, r: 4.5, primary: false },
+          { cx: 54, cy: 96, r: 4.5, primary: false },
+        ].map((node, idx) => (
+          <g key={idx} className={idx % 2 === 0 ? floatSecondary : floatPrimary}>
+            <circle
+              cx={node.cx}
+              cy={node.cy}
+              r={node.r + 3.5}
+              fill="#1557F5"
+              fillOpacity={isActive ? 0.12 : 0.05}
+            />
+            <circle
+              cx={node.cx}
+              cy={node.cy}
+              r={node.r}
+              fill={node.primary ? '#1557F5' : '#FFFFFF'}
+              fillOpacity={node.primary ? accentOpacity : 1}
+              stroke="#1557F5"
+              strokeOpacity={0.75 * accentOpacity}
+              strokeWidth="1.4"
+            />
+          </g>
+        ))}
+      </svg>
+    );
+  }
+
+  if (stageId === 'design') {
+    return (
+      <svg
+        viewBox="0 0 220 140"
+        className="w-full h-full overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id={`desGlow-${uid}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#1557F5" stopOpacity={isActive ? '0.24' : '0.08'} />
+            <stop offset="100%" stopColor="#1557F5" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="110" cy="112" rx="70" ry="16" fill={`url(#desGlow-${uid})`} />
+
+        {/* Base Isometric Creative Layout Grid Plane */}
+        <g opacity={isActive ? 0.95 : 0.72}>
+          <path
+            d="M110 116 L44 84 L110 52 L176 84 Z"
+            fill="#FFFFFF"
+            fillOpacity="0.92"
+            stroke="#D6DCE8"
             strokeWidth="1.2"
           />
           <path
-            d="M133 270 L135 204 L145 204 L147 270"
+            d="M66 94.5 L132 62.5 M88 105.5 L154 73.5 M66 73.5 L132 105.5 M88 62.5 L154 94.5"
             stroke="#1557F5"
-            strokeOpacity={0.14 + filamentGlow * 0.28}
+            strokeOpacity="0.16"
             strokeWidth="1"
-          />
-
-          {/* Twin Lead-In Wires & Support Anchors */}
-          <path
-            d="M126 266 L124 202 L110 152"
-            stroke="#111111"
-            strokeOpacity="0.42"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M154 266 L156 202 L170 152"
-            stroke="#111111"
-            strokeOpacity="0.42"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {/* Subtle Center Molybdenum Support Arm */}
-          <path
-            d="M140 198 L140 144 M140 144 L126 126 M140 144 L154 126"
-            stroke="#1557F5"
-            strokeOpacity={0.28 + filamentGlow * 0.3}
-            strokeWidth="1"
-            strokeLinecap="round"
-          />
-
-          {/* Stage 02 — Design: Electric-Blue Pulse Traveling Up Stem Toward Filament */}
-          {pulseTravel > 0 && (
-            <g aria-hidden="true">
-              <circle
-                cx="140"
-                cy={pulseCy}
-                r={5 + (1 - pulseTravel) * 3}
-                fill="#1557F5"
-                fillOpacity={0.45 * (1 - Math.abs(pulseTravel - 0.5) * 1.4)}
-                filter={`url(#filamentGlow-${rawId})`}
-              />
-              <circle
-                cx="140"
-                cy={pulseCy}
-                r="2.8"
-                fill="#FFFFFF"
-                fillOpacity={0.95}
-              />
-            </g>
-          )}
-
-          {/* Coiled Electric-Blue Filament — Always Visible Structure (Unlit in Stage 01) */}
-          <path
-            d="M110 152 C112 134 118 124 122 130 C126 136 125 144 129 124 C132 110 137 126 140 120 C143 114 148 110 151 124 C155 144 154 136 158 130 C162 124 168 134 170 152"
-            stroke="#1557F5"
-            strokeOpacity={0.48 + filamentGlow * 0.52}
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* Illuminated Electric-Blue Filament Bloom Layer */}
-          <path
-            d="M110 152 C112 134 118 124 122 130 C126 136 125 144 129 124 C132 110 137 126 140 120 C143 114 148 110 151 124 C155 144 154 136 158 130 C162 124 168 134 170 152"
-            stroke="#1557F5"
-            strokeWidth="4.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            filter={`url(#filamentGlow-${rawId})`}
-            style={{ opacity: filamentGlow }}
-          />
-
-          {/* White-Blue Incandescent Electric Core Inside Filament */}
-          <path
-            d="M110 152 C112 134 118 124 122 130 C126 136 125 144 129 124 C132 110 137 126 140 120 C143 114 148 110 151 124 C155 144 154 136 158 130 C162 124 168 134 170 152"
-            stroke="#FFFFFF"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ opacity: filamentGlow * 0.96 }}
-          />
-
-          {/* Glass Reflections: Left Softbox Crescent & Right Specular Glint */}
-          <path
-            d="M84 74 C67 96 60 128 66 164 C69 180 78 198 84 210 C80 186 76 164 76 138 C76 112 81 92 94 74 C91 72 87 72 84 74 Z"
-            fill={`url(#glassHighlight-${rawId})`}
-            fillOpacity={0.72 + coreIllumination * 0.25}
-          />
-          <path
-            d="M198 76 C210 94 215 114 214 140"
-            stroke="#FFFFFF"
-            strokeOpacity={0.68 + coreIllumination * 0.28}
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-          <ellipse
-            cx="104"
-            cy="72"
-            rx="14"
-            ry="6"
-            transform="rotate(-24 104 72)"
-            fill="#FFFFFF"
-            fillOpacity={0.62 + coreIllumination * 0.25}
           />
         </g>
 
-        {/* Crisp Outer Glass Rim Outline */}
-        <path
-          d="M140 42 C82 42 48 84 48 136 C48 176 74 202 88 232 C95 247 98 260 98 270 L182 270 C182 260 185 247 192 232 C206 202 232 176 232 136 C232 84 198 42 140 42 Z"
-          stroke={isGlowing ? '#1557F5' : '#D2D6DE'}
-          strokeOpacity={isGlowing ? 0.26 + coreIllumination * 0.42 : 0.9}
-          strokeWidth="1.6"
-        />
-
-        {/* Metallic Silver-White Screw Base & Dark Collar Ring */}
-        <g>
-          {/* Precision Collar Gasket */}
-          <rect x="96" y="268" width="88" height="10" rx="4" fill="#111111" />
-          <rect x="108" y="270" width="24" height="3" rx="1.5" fill="#FFFFFF" fillOpacity="0.24" />
-
-          {/* Main Metallic Cylinder Body */}
+        {/* Middle Floating Wireframe UI Panel */}
+        <g className={floatPrimary}>
           <rect
-            x="101"
-            y="278"
-            width="78"
-            height="48"
+            x="64"
+            y="34"
+            width="86"
+            height="58"
+            rx="10"
+            fill="#FFFFFF"
+            fillOpacity="0.94"
+            stroke={isActive ? '#1557F5' : '#D5DAE4'}
+            strokeOpacity={isActive ? 0.55 : 0.95}
+            strokeWidth="1.35"
+          />
+          {/* Window Top Header */}
+          <line x1="64" y1="47" x2="150" y2="47" stroke="#EAEAEA" strokeWidth="1" />
+          <circle cx="74" cy="40.5" r="2" fill="#1557F5" fillOpacity={accentOpacity} />
+          <circle cx="81" cy="40.5" r="2" fill="#D4D9E3" />
+          <circle cx="88" cy="40.5" r="2" fill="#D4D9E3" />
+
+          {/* Wireframe UI Blocks Inside Panel */}
+          <rect x="73" y="54" width="32" height="29" rx="5" fill="#1557F5" fillOpacity={0.14 * accentOpacity} stroke="#1557F5" strokeOpacity={0.45 * accentOpacity} strokeWidth="1" />
+          <rect x="111" y="55" width="30" height="6" rx="3" fill="#111111" fillOpacity="0.72" />
+          <rect x="111" y="65" width="22" height="4.5" rx="2.25" fill="#111111" fillOpacity="0.22" />
+          <rect x="111" y="74" width="26" height="8.5" rx="4" fill="#1557F5" fillOpacity={accentOpacity} />
+        </g>
+
+        {/* Foreground Floating Glass Design Accent Layer + Bezier Curve */}
+        <g className={floatSecondary}>
+          <rect
+            x="128"
+            y="22"
+            width="48"
+            height="34"
             rx="8"
-            fill={`url(#metalBase-${rawId})`}
-            stroke="#B6BCC7"
-            strokeWidth="1"
+            fill="#FAF9F8"
+            fillOpacity="0.92"
+            stroke="#1557F5"
+            strokeOpacity={0.65 * accentOpacity}
+            strokeWidth="1.3"
           />
-
-          {/* Helical Silver-White Screw Thread Ribs */}
-          {[286, 297, 308, 319].map((yPos) => (
-            <g key={yPos}>
-              <path
-                d={`M99 ${yPos} Q140 ${yPos + 4.5} 181 ${yPos - 1}`}
-                stroke={`url(#metalGroove-${rawId})`}
-                strokeWidth="3.4"
-                strokeLinecap="round"
-              />
-              <path
-                d={`M102 ${yPos - 1.5} Q140 ${yPos + 3} 178 ${yPos - 2.5}`}
-                stroke="#FFFFFF"
-                strokeOpacity="0.82"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-              />
-            </g>
-          ))}
-
-          {/* Ceramic Insulator Taper */}
           <path
-            d="M108 326 L172 326 L158 340 L122 340 Z"
-            fill="#EAEAEA"
-            stroke="#C8CDD6"
-            strokeWidth="1"
+            d="M137 46 C144 30, 158 46, 167 31"
+            stroke="#1557F5"
+            strokeOpacity={accentOpacity}
+            strokeWidth="2"
+            strokeLinecap="round"
           />
+          <circle cx="137" cy="46" r="2.6" fill="#FFFFFF" stroke="#1557F5" strokeWidth="1.4" />
+          <circle cx="167" cy="31" r="2.6" fill="#1557F5" />
+        </g>
 
-          {/* Bottom Contact Terminal */}
-          <path d="M126 340 L154 340 L147 348 L133 348 Z" fill="#111111" />
+        {/* Left Floating Color / Component Swatch Chip */}
+        <g className={floatSecondary}>
+          <rect
+            x="42"
+            y="58"
+            width="32"
+            height="24"
+            rx="6"
+            fill="#FFFFFF"
+            stroke="#EAEAEA"
+            strokeWidth="1.2"
+          />
+          <rect x="47" y="63" width="10" height="14" rx="3" fill="#1557F5" fillOpacity={accentOpacity} />
+          <rect x="60" y="63" width="9" height="6" rx="2" fill="#111111" fillOpacity="0.8" />
+          <rect x="60" y="71" width="9" height="6" rx="2" fill="#EAEAEA" />
         </g>
       </svg>
-    </div>
+    );
+  }
+
+  if (stageId === 'develop') {
+    return (
+      <svg
+        viewBox="0 0 220 140"
+        className="w-full h-full overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id={`devGlow-${uid}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#1557F5" stopOpacity={isActive ? '0.28' : '0.1'} />
+            <stop offset="100%" stopColor="#1557F5" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={`cubeTop-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#E4ECFF" />
+          </linearGradient>
+          <linearGradient id={`cubeRight-${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#2E6FF8" />
+            <stop offset="100%" stopColor="#1557F5" />
+          </linearGradient>
+          <linearGradient id={`cubeLeft-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#F5F7FB" />
+            <stop offset="100%" stopColor="#DDE6FA" />
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="110" cy="112" rx="68" ry="16" fill={`url(#devGlow-${uid})`} />
+        <ellipse cx="110" cy="114" rx="36" ry="7.5" fill="#111111" fillOpacity="0.07" />
+
+        {/* Interconnected Circuit Links to Satellite Component Blocks */}
+        <g stroke="#1557F5" strokeOpacity={isActive ? 0.5 : 0.24} strokeWidth="1.25">
+          <path d="M56 54 H74 L82 62" />
+          <path d="M164 50 H148 L138 60" />
+          <path d="M162 94 H146 L138 84" />
+          <path d="M58 92 H74 L82 84" />
+        </g>
+
+        {/* Central Glowing 3D Software Cube */}
+        <g className={floatPrimary}>
+          {/* Top Face */}
+          <path
+            d="M110 28 L144 46 L110 64 L76 46 Z"
+            fill={`url(#cubeTop-${uid})`}
+            stroke="#1557F5"
+            strokeOpacity={0.55 * accentOpacity}
+            strokeWidth="1.3"
+          />
+          {/* Left Glass Face */}
+          <path
+            d="M76 46 L110 64 L110 102 L76 84 Z"
+            fill={`url(#cubeLeft-${uid})`}
+            stroke="#1557F5"
+            strokeOpacity={0.4 * accentOpacity}
+            strokeWidth="1.3"
+          />
+          {/* Right Electric-Blue Illuminated Face */}
+          <path
+            d="M144 46 L110 64 L110 102 L144 84 Z"
+            fill={`url(#cubeRight-${uid})`}
+            fillOpacity={isActive ? 0.96 : 0.72}
+            stroke="#1557F5"
+            strokeWidth="1.3"
+          />
+          {/* Crisp Code Bracket Detail on Cube */}
+          <path
+            d="M88 70 L83 74.5 L88 79 M100 70 L105 74.5 L100 79 M96 68 L92 81"
+            stroke="#111111"
+            strokeOpacity="0.72"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Glowing White Specular Edge Along Right Illuminated Face */}
+          <path
+            d="M119 72 L134 64 M119 80 L130 74 M119 88 L134 80"
+            stroke="#FFFFFF"
+            strokeOpacity="0.88"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          {/* Inner Core Dot on Top Face */}
+          <ellipse cx="110" cy="46" rx="7" ry="3.8" fill="#1557F5" fillOpacity={0.9 * accentOpacity} />
+        </g>
+
+        {/* Satellite Interconnected Digital Component Mini-Cubes */}
+        {[
+          { x: 42, y: 45, active: true },
+          { x: 162, y: 41, active: false },
+          { x: 160, y: 85, active: true },
+          { x: 44, y: 83, active: false },
+        ].map((blk, i) => (
+          <g key={i} className={floatSecondary}>
+            <rect
+              x={blk.x}
+              y={blk.y}
+              width="16"
+              height="16"
+              rx="4"
+              fill={blk.active ? '#1557F5' : '#FFFFFF'}
+              fillOpacity={blk.active ? accentOpacity : 0.96}
+              stroke="#1557F5"
+              strokeOpacity={0.65 * accentOpacity}
+              strokeWidth="1.3"
+            />
+            <circle
+              cx={blk.x + 8}
+              cy={blk.y + 8}
+              r="2.4"
+              fill={blk.active ? '#FFFFFF' : '#1557F5'}
+            />
+          </g>
+        ))}
+      </svg>
+    );
+  }
+
+  // Stage 04 — LAUNCH: Floating 3D Digital Globe + Electric-Blue Launch Glow & Ascending Trajectory
+  return (
+    <svg
+      viewBox="0 0 220 140"
+      className="w-full h-full overflow-visible"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id={`lnchGlow-${uid}`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#1557F5" stopOpacity={isActive ? '0.32' : '0.11'} />
+          <stop offset="60%" stopColor="#1557F5" stopOpacity="0.06" />
+          <stop offset="100%" stopColor="#1557F5" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`globeGrad-${uid}`} cx="38%" cy="32%" r="68%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="65%" stopColor="#EEF3FF" />
+          <stop offset="100%" stopColor="#D3E0FF" />
+        </radialGradient>
+      </defs>
+
+      {/* Electric-Blue Launch Aura Behind Globe */}
+      <circle cx="110" cy="70" r="56" fill={`url(#lnchGlow-${uid})`} />
+      <ellipse cx="110" cy="116" rx="40" ry="7.5" fill="#1557F5" fillOpacity={isActive ? 0.16 : 0.06} />
+
+      {/* Floating 3D Digital Globe */}
+      <g className={floatPrimary}>
+        <circle
+          cx="110"
+          cy="72"
+          r="34"
+          fill={`url(#globeGrad-${uid})`}
+          stroke="#1557F5"
+          strokeOpacity={0.68 * accentOpacity}
+          strokeWidth="1.5"
+        />
+        {/* Latitude & Meridian Wireframe Arcs */}
+        <ellipse
+          cx="110"
+          cy="72"
+          rx="16"
+          ry="34"
+          stroke="#1557F5"
+          strokeOpacity={0.35 * accentOpacity}
+          strokeWidth="1.15"
+        />
+        <ellipse
+          cx="110"
+          cy="72"
+          rx="34"
+          ry="12"
+          stroke="#1557F5"
+          strokeOpacity={0.35 * accentOpacity}
+          strokeWidth="1.15"
+        />
+        <path
+          d="M82 55 C96 62, 124 62, 138 55 M82 89 C96 82, 124 82, 138 89"
+          stroke="#1557F5"
+          strokeOpacity={0.26 * accentOpacity}
+          strokeWidth="1"
+        />
+
+        {/* Global Connection Nodes on Globe */}
+        <circle cx="96" cy="65" r="2.8" fill="#1557F5" fillOpacity={accentOpacity} />
+        <circle cx="122" cy="78" r="2.8" fill="#1557F5" fillOpacity={accentOpacity} />
+        <circle cx="114" cy="57" r="2.4" fill="#111111" fillOpacity="0.65" />
+      </g>
+
+      {/* Tilted Electric-Blue Orbital Launch Ring & Ascending Arrow */}
+      <g className={floatSecondary}>
+        <ellipse
+          cx="110"
+          cy="72"
+          rx="52"
+          ry="19"
+          transform="rotate(-24 110 72)"
+          stroke="#1557F5"
+          strokeOpacity={0.48 * accentOpacity}
+          strokeWidth="1.4"
+          strokeDasharray="5 4"
+        />
+        {/* Electric-Blue Launch Trajectory Arc + Upward Launch Arrow */}
+        <path
+          d="M116 64 C132 48, 145 36, 158 26"
+          stroke="#1557F5"
+          strokeOpacity={accentOpacity}
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+        <path
+          d="M148 25 L160 24 L158 36"
+          stroke="#1557F5"
+          strokeOpacity={accentOpacity}
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="158" cy="26" r="5" fill="#1557F5" fillOpacity={isActive ? 0.25 : 0.1} />
+      </g>
+    </svg>
   );
 };
 
 export const ProcessSection: React.FC<ProcessSectionProps> = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const stageTrackRef = useRef<HTMLDivElement | null>(null);
-  const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const desktopJourneyRef = useRef<HTMLDivElement | null>(null);
+  const mobileStepRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [isVisible, setIsVisible] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [manualStageIndex, setManualStageIndex] = useState<number | null>(null);
 
-  const lastClickScrollYRef = useRef<number | null>(null);
+  const manualScrollAnchorYRef = useRef<number | null>(null);
   const rafIdRef = useRef<number>(0);
 
   const { prefersReducedMotion } = useInteractive3D();
 
-  // IntersectionObserver for section entrance reveal
+  // Lightweight IntersectionObserver for clean entrance animation
   useEffect(() => {
     const el = sectionRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
@@ -449,439 +575,637 @@ export const ProcessSection: React.FC<ProcessSectionProps> = () => {
       return;
     }
 
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
+    const observer = new IntersectionObserver(
+      (entries) => {
         if (entries[0]?.isIntersecting) {
           setIsVisible(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.06 }
+      { threshold: 0.08 }
     );
 
-    revealObserver.observe(el);
-
-    return () => {
-      revealObserver.disconnect();
-    };
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
-  // Scroll-driven bulb illumination progress via requestAnimationFrame (bidirectional)
+  // Natural, non-forced scroll-triggered progression (horizontal desktop & vertical mobile)
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || typeof window === 'undefined') return;
 
-    const updateScroll = () => {
+    const updateProgress = () => {
       rafIdRef.current = 0;
-      const secEl = sectionRef.current;
-      const trackEl = stageTrackRef.current || secEl;
-      if (!secEl || !trackEl) return;
+      const sectionEl = sectionRef.current;
+      if (!sectionEl) return;
 
-      // Clear manual click lock once visitor resumes vertical scrolling
+      // Release manual stage selection once user resumes meaningful vertical scrolling
       if (
-        lastClickScrollYRef.current !== null &&
-        Math.abs(window.scrollY - lastClickScrollYRef.current) > 45
+        manualScrollAnchorYRef.current !== null &&
+        Math.abs(window.scrollY - manualScrollAnchorYRef.current) > 70
       ) {
-        lastClickScrollYRef.current = null;
+        manualScrollAnchorYRef.current = null;
         setManualStageIndex(null);
       }
 
       const vh = window.innerHeight || 800;
-      const secRect = secEl.getBoundingClientRect();
+      const isDesktop = window.innerWidth >= 1024;
+      let nextProgress = 0;
 
-      // Guarantee clean boundary states when completely above or below #process
-      if (secRect.top > vh + 240) {
-        setScrollProgress((prev) => (prev !== 0 ? 0 : prev));
-        return;
-      }
-      if (secRect.bottom < -240) {
-        setScrollProgress((prev) => (prev !== 1 ? 1 : prev));
-        return;
-      }
+      if (isDesktop) {
+        const journeyEl = desktopJourneyRef.current || sectionEl;
+        const rect = journeyEl.getBoundingClientRect();
 
-      const firstCard = stepRefs.current[0];
-      const lastCard = stepRefs.current[PROCESS_STEPS_DATA.length - 1];
-      let clamped = 0;
-
-      if (firstCard && lastCard) {
-        const firstTop = firstCard.getBoundingClientRect().top;
-        const lastTop = lastCard.getBoundingClientRect().top;
-        const isDesktop = window.innerWidth >= 1024;
-        const focusY = isDesktop
-          ? Math.min(255, vh * 0.32)
-          : Math.round(vh * 0.56);
-        const span = Math.max(220, lastTop - firstTop);
-        const raw = (focusY - firstTop) / span;
-        clamped = Math.max(0, Math.min(1, raw));
+        // Smooth progression as the horizontal 4-stage journey naturally travels through the viewport
+        const startTrigger = vh * 0.78;
+        const endTrigger = vh * 0.18;
+        const travelSpan = Math.max(240, startTrigger - endTrigger);
+        const raw = (startTrigger - rect.top) / travelSpan;
+        nextProgress = Math.max(0, Math.min(1, raw));
       } else {
-        const rect = trackEl.getBoundingClientRect();
-        const startY = vh * 0.45;
-        const distance = Math.max(220, rect.height - vh * 0.35);
-        clamped = Math.max(0, Math.min(1, (startY - rect.top) / distance));
+        // Mobile vertical journey: progress aligns cleanly with the 4 stacked stage cards
+        const firstCard = mobileStepRefs.current[0];
+        const lastCard = mobileStepRefs.current[JOURNEY_STAGES.length - 1];
+        if (firstCard && lastCard) {
+          const firstTop = firstCard.getBoundingClientRect().top;
+          const lastTop = lastCard.getBoundingClientRect().top;
+          const focusLine = vh * 0.52;
+          const span = Math.max(240, lastTop - firstTop);
+          nextProgress = Math.max(0, Math.min(1, (focusLine - firstTop) / span));
+        }
       }
 
       setScrollProgress((prev) =>
-        Math.abs(prev - clamped) > 0.004 ? clamped : prev
+        Math.abs(prev - nextProgress) > 0.004 ? nextProgress : prev
       );
     };
 
-    const onScroll = () => {
+    const handleScroll = () => {
       if (!rafIdRef.current) {
-        rafIdRef.current = window.requestAnimationFrame(updateScroll);
+        rafIdRef.current = window.requestAnimationFrame(updateProgress);
       }
     };
 
-    updateScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    updateProgress();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
 
     return () => {
       if (rafIdRef.current) {
         window.cancelAnimationFrame(rafIdRef.current);
         rafIdRef.current = 0;
       }
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
     };
   }, [prefersReducedMotion]);
 
-  const handleSelectStage = useCallback((index: number) => {
-    setManualStageIndex(index);
-    const stageTargets = [0.05, 0.36, 0.66, 0.98];
-    const targetProgress = stageTargets[index] ?? 0;
-    setScrollProgress(targetProgress);
+  const stageProgressTargets = [0, 0.3333, 0.6667, 1];
 
+  const handleSelectStage = useCallback((index: number) => {
+    const clampedIndex = Math.max(0, Math.min(JOURNEY_STAGES.length - 1, index));
+    setManualStageIndex(clampedIndex);
+    setScrollProgress(stageProgressTargets[clampedIndex] ?? 0);
     if (typeof window !== 'undefined') {
-      lastClickScrollYRef.current = window.scrollY;
-      const targetEl = stepRefs.current[index];
-      if (targetEl) {
-        const rect = targetEl.getBoundingClientRect();
-        const vh = window.innerHeight || 800;
-        const mobileStickyOffset = 73 + Math.min(360, Math.max(240, vh * 0.44)) + 16;
-        const headerOffset = window.innerWidth < 1024 ? mobileStickyOffset : 140;
-        if (rect.top < headerOffset || rect.bottom > vh - 24) {
-          const desiredTop = window.scrollY + rect.top - headerOffset;
-          window.scrollTo({
-            top: Math.max(0, desiredTop),
-            behavior: 'smooth',
-          });
-          lastClickScrollYRef.current = Math.max(0, desiredTop);
-        }
-      }
+      manualScrollAnchorYRef.current = window.scrollY;
     }
   }, []);
 
   const effectiveProgress =
     manualStageIndex !== null
-      ? [0.05, 0.36, 0.66, 0.98][manualStageIndex] ?? 0
+      ? stageProgressTargets[manualStageIndex] ?? 0
       : prefersReducedMotion
-      ? 0.98
+      ? 1
       : scrollProgress;
 
-  const bulbState = computeProcessBulbState(effectiveProgress);
-  const activeStepIndex = bulbState.activeStageIndex;
-  const activeStep = PROCESS_STEPS_DATA[activeStepIndex] ?? PROCESS_STEPS_DATA[0];
-  const lineProgress = bulbState.clampedProgress;
+  // Determine sequential active stage index (0..3) — Stage 01 starts active initially
+  const activeStageIndex =
+    manualStageIndex !== null
+      ? manualStageIndex
+      : effectiveProgress < 0.22
+      ? 0
+      : effectiveProgress < 0.54
+      ? 1
+      : effectiveProgress < 0.84
+      ? 2
+      : 3;
+
+  const activeStage = JOURNEY_STAGES[activeStageIndex] ?? JOURNEY_STAGES[0];
+  const pathwayPercent = Math.max(0, Math.min(100, effectiveProgress * 100));
 
   return (
     <section
       id="process"
       ref={sectionRef}
-      className="relative py-14 md:py-20 bg-[#FAF9F8] scroll-mt-16"
-      style={{ overflowX: 'clip' }}
+      data-testid="process-journey-section"
+      data-active-stage={activeStage.number}
+      className="relative py-16 md:py-24 bg-[#FAF9F8] scroll-mt-16 overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-6 relative">
-        {/* Section Heading & Original Intro */}
-        <div className="max-w-2xl space-y-4 mb-10 lg:mb-14">
-          <div
-            className={`text-xs font-bold tracking-wider uppercase text-[#1557F5] ${
-              prefersReducedMotion ? '' : 'transition-all duration-500 ease-out'
-            } ${
-              isVisible || prefersReducedMotion
-                ? 'opacity-100 translate-y-0'
-                : 'opacity-0 translate-y-2'
-            }`}
-          >
-            05. OUR PROCESS
+      {/* Subtle Minimal Architectural Background Accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div
+          className="absolute top-12 left-1/2 -translate-x-1/2 w-[min(920px,92vw)] h-[360px] rounded-full opacity-55"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, rgba(21, 87, 245, 0.055) 0%, rgba(21, 87, 245, 0.015) 48%, transparent 74%)',
+          }}
+        />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        {/* 1. Main Section Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-16">
+          <div className="max-w-2xl space-y-3.5">
+            <div
+              className={`text-xs font-bold tracking-wider uppercase text-[#1557F5] ${
+                prefersReducedMotion ? '' : 'transition-all duration-500 ease-out'
+              } ${
+                isVisible || prefersReducedMotion
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-2'
+              }`}
+            >
+              05. OUR PROCESS
+            </div>
+
+            <h2
+              className={`font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#111111] headline-balance ${
+                prefersReducedMotion ? '' : 'transition-all duration-500 ease-out delay-75'
+              } ${
+                isVisible || prefersReducedMotion
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-3'
+              }`}
+            >
+              FROM IDEA TO ONLINE.
+            </h2>
+
+            <p
+              className={`text-base sm:text-lg text-[#111111]/75 leading-relaxed ${
+                prefersReducedMotion ? '' : 'transition-all duration-500 ease-out delay-150'
+              } ${
+                isVisible || prefersReducedMotion
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-2'
+              }`}
+            >
+              A transparent four-stage workflow designed to move your project from initial
+              concept to polished launch without guesswork.
+            </p>
           </div>
 
-          <h2
-            className={`font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#111111] headline-balance ${
-              prefersReducedMotion ? '' : 'transition-all duration-500 ease-out delay-75'
-            } ${
-              isVisible || prefersReducedMotion
-                ? 'opacity-100 translate-y-0'
-                : 'opacity-0 translate-y-3'
-            }`}
-          >
-            FROM IDEA TO ONLINE.
-          </h2>
+          {/* Clean Unboxed Stage Counter & Quick Step Navigation (Desktop) */}
+          <div className="hidden lg:flex items-center gap-5 shrink-0 pb-1">
+            <div className="flex items-center gap-2 text-sm font-medium text-[#111111]/65 tabular-nums">
+              <span className="font-mono-num font-bold text-[#1557F5]">
+                {activeStage.number}
+              </span>
+              <span aria-hidden="true">/</span>
+              <span className="font-mono-num">04</span>
+              <span aria-hidden="true" className="mx-0.5 text-[#111111]/30">
+                ·
+              </span>
+              <span className="text-[#111111] font-semibold">{activeStage.title}</span>
+            </div>
 
-          <p
-            className={`text-base sm:text-lg text-[#111111]/75 leading-relaxed ${
-              prefersReducedMotion ? '' : 'transition-all duration-500 ease-out delay-150'
-            } ${
-              isVisible || prefersReducedMotion
-                ? 'opacity-100 translate-y-0'
-                : 'opacity-0 translate-y-2'
-            }`}
-          >
-            A transparent four-stage workflow designed to move your project from initial
-            concept to polished launch without guesswork.
-          </p>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleSelectStage(activeStageIndex - 1)}
+                disabled={activeStageIndex === 0}
+                aria-label="Previous process stage"
+                className="w-10 h-10 rounded-xl border border-[#EAEAEA] bg-white text-[#111111] flex items-center justify-center transition-all duration-200 hover:border-[#1557F5] hover:text-[#1557F5] disabled:opacity-35 disabled:pointer-events-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5]"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectStage(activeStageIndex + 1)}
+                disabled={activeStageIndex === JOURNEY_STAGES.length - 1}
+                aria-label="Next process stage"
+                className="w-10 h-10 rounded-xl border border-[#EAEAEA] bg-white text-[#111111] flex items-center justify-center transition-all duration-200 hover:border-[#1557F5] hover:text-[#1557F5] disabled:opacity-35 disabled:pointer-events-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5]"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Process Stages Track (Light bulb hidden as requested) */}
+        {/* =====================================================================
+            2. DESKTOP LAYOUT (>= 1024px) — HORIZONTAL 4-STAGE CONNECTED JOURNEY
+           ===================================================================== */}
         <div
-          ref={stageTrackRef}
-          className="relative max-w-4xl mx-auto"
+          ref={desktopJourneyRef}
+          data-testid="process-desktop-journey"
+          className="hidden lg:block relative"
         >
-          {/* Hidden Bulb Stages (hidden as requested) */}
+          {/* Continuous Horizontal Illuminated Electric-Blue Pathway Behind the 4 Nodes */}
           <div
-            data-testid="process-mobile-sticky-bulb"
-            className="hidden"
             aria-hidden="true"
-          />
-          <div
-            data-testid="process-desktop-sticky-bulb"
-            className="hidden"
-            aria-hidden="true"
-          />
-
-          {/* Vertical Four Process Stages + Segmented Ring-Ring Pipe Conduit */}
-          <div className="relative pt-3 sm:pt-5">
+            className="pointer-events-none absolute top-[34px] left-[12.5%] right-[12.5%] h-[4px] rounded-full bg-[#EAEAEA] z-0"
+          >
+            {/* Illuminated Electric-Blue Energy Line */}
             <div
-              data-testid="process-vertical-progress-bar"
-              className="flex flex-col gap-6 sm:gap-8 relative"
+              data-testid="process-desktop-pathway-fill"
+              className="relative h-full rounded-full bg-[#1557F5] overflow-hidden"
+              style={{
+                width: `${pathwayPercent.toFixed(2)}%`,
+                boxShadow:
+                  pathwayPercent > 1
+                    ? '0 0 14px rgba(21, 87, 245, 0.55), 0 0 4px rgba(21, 87, 245, 0.8)'
+                    : 'none',
+                transition: prefersReducedMotion
+                  ? undefined
+                  : 'width 260ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
             >
-              {PROCESS_STEPS_DATA.map((step, index) => {
-                const isActive = activeStepIndex === index;
-                const isCompleted = index < activeStepIndex;
-                const hasNextStage = index < PROCESS_STEPS_DATA.length - 1;
-                const segmentCount = Math.max(1, PROCESS_STEPS_DATA.length - 1);
-                const segmentFill = hasNextStage
-                  ? Math.max(0, Math.min(1, lineProgress * segmentCount - index))
-                  : 0;
-                const isPipeLit = segmentFill > 0.02;
-                const isPipeFull = segmentFill >= 0.98;
+              {!prefersReducedMotion && pathwayPercent > 3 && (
+                <div className="vl-process-beam-shimmer absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+              )}
+            </div>
 
-                return (
-                  <div
-                    key={step.number}
-                    ref={(el) => {
-                      stepRefs.current[index] = el;
-                    }}
-                    className={`relative flex items-stretch gap-4 sm:gap-6 ${
-                      prefersReducedMotion ? '' : 'transition-all duration-500 ease-out'
-                    } ${
-                      isVisible || prefersReducedMotion
-                        ? 'opacity-100 translate-y-0'
-                        : 'opacity-0 translate-y-4'
-                    }`}
-                    style={
-                      prefersReducedMotion
-                        ? undefined
-                        : { transitionDelay: `${index * 80}ms` }
-                    }
-                  >
-                    {/* Left Node + Premium Small Ring-Ring Pipe Conduit Column */}
-                    <div className="flex flex-col items-center shrink-0">
-                      {/* Sequential Number Indicator Node */}
-                      <button
-                        type="button"
-                        onClick={() => handleSelectStage(index)}
-                        aria-current={isActive ? 'step' : undefined}
-                        aria-label={`Select stage ${step.number} ${step.title}`}
-                        data-testid={`process-node-${step.number}`}
-                        className={`relative z-10 w-14 h-14 sm:w-16 sm:h-16 rounded-none font-mono-num text-base sm:text-lg font-bold flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5] ${
-                          prefersReducedMotion ? '' : 'transition-all duration-300 ease-out'
-                        } ${
-                          isActive
-                            ? 'bg-[#1557F5] text-white border-2 border-[#1557F5] shadow-[0_10px_24px_-6px_rgba(21,87,245,0.45)] ring-4 ring-[#1557F5]/15'
-                            : isCompleted
-                            ? 'bg-[#1557F5]/10 text-[#1557F5] border-2 border-[#1557F5]'
-                            : 'bg-white text-[#111111]/65 border-2 border-[#EAEAEA] hover:border-[#1557F5]/70 hover:text-[#1557F5]'
-                        }`}
-                      >
-                        <span>{step.number}</span>
-                        {isCompleted && (
-                          <span
-                            aria-label="Completed stage"
-                            className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-none bg-[#1557F5] text-white flex items-center justify-center shadow-xs"
-                          >
-                            <Check className="w-3 h-3" strokeWidth={3} />
-                          </span>
-                        )}
-                      </button>
+            {/* Luminous Leading Tip */}
+            {pathwayPercent > 1 && pathwayPercent < 99.5 && (
+              <span
+                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-white border-2 border-[#1557F5]"
+                style={{
+                  left: `${pathwayPercent.toFixed(2)}%`,
+                  boxShadow: '0 0 12px 3px rgba(21, 87, 245, 0.65)',
+                  transition: prefersReducedMotion
+                    ? undefined
+                    : 'left 260ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+              />
+            )}
+          </div>
 
-                      {/* Precision Small Ring-Ring Pipe Segment (Only between 01->02, 02->03, 03->04) */}
-                      {hasNextStage && (
-                        <div
-                          aria-hidden="true"
-                          data-testid={`process-ring-pipe-${step.number}`}
-                          className="relative flex-1 -mb-6 sm:-mb-8 flex flex-col items-center pointer-events-none select-none z-0"
-                        >
-                          {/* Top Machined Pipe Collar Ring */}
-                          <div
-                            className="w-[18px] h-[5px] rounded-full shrink-0 -mt-[1px] z-10 transition-all duration-300"
-                            style={{
-                              background: isPipeLit
-                                ? 'linear-gradient(90deg, #0E42C4 0%, #8CB5FF 36%, #1557F5 68%, #0B339B 100%)'
-                                : 'linear-gradient(90deg, #B5BDCB 0%, #FFFFFF 36%, #D7DCE5 70%, #9FA8B8 100%)',
-                              boxShadow: isPipeLit
-                                ? '0 1px 6px rgba(21, 87, 245, 0.35)'
-                                : '0 1px 2px rgba(17, 17, 17, 0.08)',
-                            }}
-                          />
+          {/* Four Evenly Spaced Connected Stage Columns */}
+          <div className="grid grid-cols-4 gap-6 xl:gap-7 relative z-10 items-stretch">
+            {JOURNEY_STAGES.map((stage, index) => {
+              const Icon = stage.icon;
+              const isActive = activeStageIndex === index;
+              const isCompleted = index < activeStageIndex;
 
-                          {/* Vertical Small Ring-Ring Corrugated Pipe Body */}
-                          <div
-                            className="relative flex-1 w-[13px] overflow-hidden border-x"
-                            style={{
-                              borderColor: isPipeLit
-                                ? 'rgba(21, 87, 245, 0.22)'
-                                : 'rgba(195, 202, 214, 0.85)',
-                              backgroundImage:
-                                'linear-gradient(90deg, rgba(17,17,17,0.14) 0%, rgba(255,255,255,0.88) 34%, rgba(255,255,255,0.22) 58%, rgba(17,17,17,0.18) 100%), repeating-linear-gradient(180deg, #CDD3DF 0px, #F6F8FB 2px, #FFFFFF 4px, #D7DCE6 6.5px, #AEB7C7 8px, #E4E8F0 9px)',
-                              boxShadow:
-                                'inset 0 2px 3px rgba(17,17,17,0.08), inset 0 -2px 3px rgba(17,17,17,0.08)',
-                            }}
-                          >
-                            {/* Illuminated Electric-Blue Ring-Ring Energy Fill */}
-                            <div
-                              className="absolute inset-x-0 top-0 w-full"
-                              style={{
-                                height: `${(segmentFill * 100).toFixed(2)}%`,
-                                backgroundImage:
-                                  'linear-gradient(90deg, rgba(8,30,104,0.34) 0%, rgba(196,219,255,0.82) 34%, rgba(21,87,245,0.12) 60%, rgba(8,30,104,0.36) 100%), repeating-linear-gradient(180deg, #0D3EC0 0px, #4C84FF 2px, #C6DBFF 4px, #1557F5 6.5px, #0B3196 8px, #2E6EF7 9px)',
-                                boxShadow: isPipeLit
-                                  ? '0 0 12px rgba(21, 87, 245, 0.42)'
-                                  : 'none',
-                                willChange: 'height',
-                              }}
-                            />
-
-                            {/* Leading Blue-White Ring Pulse Tip While Filling */}
-                            {segmentFill > 0.03 && segmentFill < 0.97 && (
-                              <div
-                                className="absolute inset-x-0 h-[5px] -translate-y-1/2 rounded-full bg-white"
-                                style={{
-                                  top: `${(segmentFill * 100).toFixed(2)}%`,
-                                  boxShadow:
-                                    '0 0 8px 2px rgba(21, 87, 245, 0.8), 0 0 3px 1px rgba(255, 255, 255, 0.95)',
-                                }}
-                              />
-                            )}
-                          </div>
-
-                          {/* Bottom Machined Pipe Collar Ring */}
-                          <div
-                            className="w-[18px] h-[5px] rounded-full shrink-0 -mb-[1px] z-10 transition-all duration-300"
-                            style={{
-                              background: isPipeFull
-                                ? 'linear-gradient(90deg, #0E42C4 0%, #8CB5FF 36%, #1557F5 68%, #0B339B 100%)'
-                                : 'linear-gradient(90deg, #B5BDCB 0%, #FFFFFF 36%, #D7DCE5 70%, #9FA8B8 100%)',
-                              boxShadow: isPipeFull
-                                ? '0 1px 6px rgba(21, 87, 245, 0.35)'
-                                : '0 1px 2px rgba(17, 17, 17, 0.08)',
-                            }}
-                          />
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Process Stage Card (Preserving Original Content) */}
-                    <div
-                      role="button"
-                      tabIndex={0}
+              return (
+                <div
+                  key={stage.number}
+                  className={`flex flex-col items-center h-full ${
+                    prefersReducedMotion ? '' : 'transition-all duration-500 ease-out'
+                  } ${
+                    isVisible || prefersReducedMotion
+                      ? 'opacity-100 translate-y-0'
+                      : 'opacity-0 translate-y-5'
+                  }`}
+                  style={
+                    prefersReducedMotion
+                      ? undefined
+                      : { transitionDelay: `${index * 85}ms` }
+                  }
+                >
+                  {/* Distinctive Numbered 3D Process Node */}
+                  <div className="relative flex items-center justify-center h-[72px]">
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="vl-process-node-halo pointer-events-none absolute w-[74px] h-[74px] rounded-2xl bg-[#1557F5]/20"
+                      />
+                    )}
+                    <button
+                      type="button"
                       onClick={() => handleSelectStage(index)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          handleSelectStage(index);
-                        }
-                      }}
-                      data-testid={`process-card-${step.number}`}
-                      className={`w-full rounded-none bg-white border p-6 sm:p-8 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5] ${
-                        prefersReducedMotion ? '' : 'transition-all duration-300 ease-out'
+                      aria-current={isActive ? 'step' : undefined}
+                      aria-label={`Select stage ${stage.number} ${stage.title}`}
+                      data-testid={`process-node-${stage.number}`}
+                      className={`relative z-10 w-[64px] h-[64px] rounded-2xl flex flex-col items-center justify-center gap-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1557F5] ${
+                        prefersReducedMotion
+                          ? ''
+                          : 'transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
                       } ${
                         isActive
-                          ? 'border-[#1557F5] shadow-[0_16px_34px_-18px_rgba(21,87,245,0.28)] opacity-100'
+                          ? 'bg-[#1557F5] text-white scale-110 vl-process-node-3d-active'
                           : isCompleted
-                          ? 'border-[#1557F5]/40 shadow-[0_4px_14px_-8px_rgba(21,87,245,0.1)] opacity-95 hover:border-[#1557F5]/75'
-                          : 'border-[#EAEAEA] shadow-[0_2px_10px_-6px_rgba(17,17,17,0.04)] opacity-80 hover:opacity-100 hover:border-[#1557F5]/45'
+                          ? 'bg-white text-[#1557F5] border-2 border-[#1557F5]/65 vl-process-node-3d hover:scale-105'
+                          : 'bg-white text-[#111111]/65 border border-[#EAEAEA] vl-process-node-3d hover:border-[#1557F5]/55 hover:text-[#1557F5] hover:scale-105'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <Icon className="w-4 h-4" strokeWidth={2.2} />
+                      <span className="font-mono-num text-xs font-bold leading-none tabular-nums">
+                        {stage.number}
+                      </span>
+
+                      {isCompleted && (
                         <span
-                          className={`font-mono-num text-xs font-bold transition-colors duration-300 ${
-                            isActive || isCompleted ? 'text-[#1557F5]' : 'text-[#111111]/45'
-                          }`}
+                          aria-hidden="true"
+                          className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#1557F5] text-white flex items-center justify-center shadow-xs"
                         >
-                          {step.number} — {step.title}
+                          <Check className="w-3 h-3" strokeWidth={3} />
                         </span>
-                        {(isActive || isCompleted) && (
-                          <span
-                            aria-hidden="true"
-                            className={`w-2 h-2 rounded-full transition-colors duration-300 ${
-                              isActive ? 'bg-[#1557F5]' : 'bg-[#1557F5]/45'
-                            }`}
-                          />
-                        )}
-                      </div>
-
-                      <h3
-                        className={`font-display text-xl sm:text-2xl font-extrabold transition-colors duration-300 ${
-                          isActive
-                            ? 'text-[#111111]'
-                            : isCompleted
-                            ? 'text-[#111111]/90'
-                            : 'text-[#111111]/70'
-                        }`}
-                      >
-                        {step.title}
-                      </h3>
-
-                      <p
-                        className={`text-sm sm:text-base font-medium mt-2 transition-colors duration-300 ${
-                          isActive ? 'text-[#111111]' : 'text-[#111111]/75'
-                        }`}
-                      >
-                        {step.description}
-                      </p>
-
-                      <p
-                        className={`text-xs sm:text-sm mt-3.5 pt-3.5 border-t border-[#EAEAEA] leading-relaxed transition-colors duration-300 ${
-                          isActive ? 'text-[#111111]/80' : 'text-[#111111]/60'
-                        }`}
-                      >
-                        {step.deliverableNote}
-                      </p>
-                    </div>
+                      )}
+                    </button>
                   </div>
-                );
-              })}
-            </div>
 
-            {/* Bottom Process CTA Bar */}
-            <div className="mt-8 p-6 rounded-none bg-white border border-[#EAEAEA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#1557F5]">
-                  Active Stage Focus: {activeStep.number} — {activeStep.title}
-                </p>
-                <p className="text-sm text-[#111111]/80">
-                  {activeStep.deliverableNote}
-                </p>
-              </div>
-              <a
-                href={VALENCE_INSTAGRAM_DM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-none bg-[#1557F5] text-white text-xs font-bold hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center"
-              >
-                Begin Step 01 — Discover
-              </a>
-            </div>
+                  {/* Crisp Vertical Connector Stem Linking Node -> Card */}
+                  <div
+                    aria-hidden="true"
+                    className="relative flex flex-col items-center h-8 shrink-0"
+                  >
+                    <div
+                      className={`w-[2px] flex-1 transition-colors duration-300 ${
+                        isActive
+                          ? 'bg-[#1557F5]'
+                          : isCompleted
+                          ? 'bg-[#1557F5]/45'
+                          : 'bg-[#EAEAEA]'
+                      }`}
+                    />
+                    <span
+                      className={`w-2 h-2 rounded-full -mb-1 transition-all duration-300 ${
+                        isActive
+                          ? 'bg-[#1557F5] scale-110 shadow-[0_0_8px_rgba(21,87,245,0.75)]'
+                          : isCompleted
+                          ? 'bg-[#1557F5]/55'
+                          : 'bg-[#D8DCE5]'
+                      }`}
+                    />
+                  </div>
+
+                  {/* Corresponding Rounded Glassmorphic Stage Card */}
+                  <article
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => handleSelectStage(index)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleSelectStage(index);
+                      }
+                    }}
+                    data-testid={`process-card-${stage.number}`}
+                    data-active={isActive ? 'true' : 'false'}
+                    className={`group relative w-full flex-1 flex flex-col rounded-2xl border p-6 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5] ${
+                      prefersReducedMotion
+                        ? ''
+                        : 'transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                    } ${
+                      isActive
+                        ? 'vl-process-card-active border-[#1557F5]/65 -translate-y-1.5 opacity-100'
+                        : isCompleted
+                        ? 'vl-process-card-glass border-[#1557F5]/25 opacity-[0.76] hover:opacity-100 hover:-translate-y-1 hover:border-[#1557F5]/55'
+                        : 'vl-process-card-glass border-[#EAEAEA] opacity-[0.82] hover:opacity-100 hover:-translate-y-1 hover:border-[#1557F5]/45'
+                    }`}
+                  >
+                    {/* Soft Blue Ambient Top Glow Inside Active Card */}
+                    {isActive && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-6 top-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#1557F5] to-transparent"
+                      />
+                    )}
+
+                    {/* Custom 3D Stage Visual Viewport */}
+                    <div
+                      className={`relative h-[148px] mb-5 rounded-xl flex items-center justify-center overflow-hidden border transition-colors duration-300 ${
+                        isActive
+                          ? 'bg-[#FAF9F8] border-[#1557F5]/15'
+                          : 'bg-[#FAF9F8]/80 border-[#EAEAEA]/80'
+                      }`}
+                    >
+                      <Stage3DVisual
+                        stageId={stage.id}
+                        isActive={isActive}
+                        isCompleted={isCompleted}
+                        prefersReducedMotion={prefersReducedMotion}
+                      />
+                    </div>
+
+                    {/* Unboxed Clean Editorial Stage Metadata */}
+                    <div className="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
+                      <span
+                        className={`font-mono-num tracking-wider uppercase transition-colors duration-300 ${
+                          isActive
+                            ? 'text-[#1557F5]'
+                            : isCompleted
+                            ? 'text-[#1557F5]/75'
+                            : 'text-[#111111]/45'
+                        }`}
+                      >
+                        Stage {stage.number}
+                      </span>
+                      <Icon
+                        className={`w-4 h-4 transition-colors duration-300 ${
+                          isActive
+                            ? 'text-[#1557F5]'
+                            : isCompleted
+                            ? 'text-[#1557F5]/65'
+                            : 'text-[#111111]/35 group-hover:text-[#1557F5]'
+                        }`}
+                        strokeWidth={2}
+                      />
+                    </div>
+
+                    {/* Stage Title */}
+                    <h3
+                      className={`font-display text-xl font-extrabold tracking-tight transition-colors duration-300 ${
+                        isActive ? 'text-[#111111]' : 'text-[#111111]/85'
+                      }`}
+                    >
+                      {stage.title}
+                    </h3>
+
+                    {/* Stage Primary Description */}
+                    <p
+                      className={`mt-2 text-sm font-medium leading-relaxed transition-colors duration-300 ${
+                        isActive ? 'text-[#111111]/85' : 'text-[#111111]/68'
+                      }`}
+                    >
+                      {stage.description}
+                    </p>
+                  </article>
+                </div>
+              );
+            })}
           </div>
+        </div>
+
+        {/* =====================================================================
+            3. MOBILE & TABLET LAYOUT (< 1024px) — VERTICAL CONNECTED JOURNEY
+               (Natural smooth scrolling, zero scroll lock, zero horizontal overflow)
+           ===================================================================== */}
+        <div
+          data-testid="process-mobile-journey"
+          className="lg:hidden relative"
+        >
+          {/* Continuous Vertical Electric-Blue Pathway Behind Left Nodes */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[28px] bottom-[28px] left-[27px] w-[3px] rounded-full bg-[#EAEAEA] z-0"
+          >
+            <div
+              data-testid="process-mobile-pathway-fill"
+              className="w-full rounded-full bg-[#1557F5]"
+              style={{
+                height: `${pathwayPercent.toFixed(2)}%`,
+                boxShadow:
+                  pathwayPercent > 1
+                    ? '0 0 10px rgba(21, 87, 245, 0.5)'
+                    : 'none',
+                transition: prefersReducedMotion
+                  ? undefined
+                  : 'height 220ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+            />
+          </div>
+
+          <div className="flex flex-col gap-5 sm:gap-6 relative z-10">
+            {JOURNEY_STAGES.map((stage, index) => {
+              const Icon = stage.icon;
+              const isActive = activeStageIndex === index;
+              const isCompleted = index < activeStageIndex;
+
+              return (
+                <div
+                  key={stage.number}
+                  ref={(el) => {
+                    mobileStepRefs.current[index] = el;
+                  }}
+                  className="flex items-start gap-4 sm:gap-5"
+                >
+                  {/* Numbered 3D Node on Left Vertical Axis */}
+                  <div className="relative shrink-0 pt-1">
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="vl-process-node-halo pointer-events-none absolute -inset-1 rounded-2xl bg-[#1557F5]/20"
+                      />
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleSelectStage(index)}
+                      aria-current={isActive ? 'step' : undefined}
+                      aria-label={`Select stage ${stage.number} ${stage.title}`}
+                      className={`relative z-10 w-[56px] h-[56px] rounded-2xl flex flex-col items-center justify-center gap-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5] ${
+                        prefersReducedMotion
+                          ? ''
+                          : 'transition-all duration-300 ease-out'
+                      } ${
+                        isActive
+                          ? 'bg-[#1557F5] text-white scale-105 vl-process-node-3d-active'
+                          : isCompleted
+                          ? 'bg-white text-[#1557F5] border-2 border-[#1557F5]/65 vl-process-node-3d'
+                          : 'bg-white text-[#111111]/65 border border-[#EAEAEA] vl-process-node-3d'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" strokeWidth={2.2} />
+                      <span className="font-mono-num text-[11px] font-bold leading-none tabular-nums">
+                        {stage.number}
+                      </span>
+                      {isCompleted && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#1557F5] text-white flex items-center justify-center"
+                        >
+                          <Check className="w-2.5 h-2.5" strokeWidth={3} />
+                        </span>
+                      )}
+                    </button>
+                  </div>
+
+                  {/* Compact Glassmorphic Stage Card */}
+                  <article
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => handleSelectStage(index)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleSelectStage(index);
+                      }
+                    }}
+                    data-active={isActive ? 'true' : 'false'}
+                    className={`flex-1 min-w-0 rounded-2xl border p-5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5] ${
+                      prefersReducedMotion
+                        ? ''
+                        : 'transition-all duration-300 ease-out'
+                    } ${
+                      isActive
+                        ? 'vl-process-card-active border-[#1557F5]/65 opacity-100'
+                        : isCompleted
+                        ? 'vl-process-card-glass border-[#1557F5]/25 opacity-[0.82]'
+                        : 'vl-process-card-glass border-[#EAEAEA] opacity-[0.88]'
+                    }`}
+                  >
+                    {/* Compact 3D Visual Stage Header */}
+                    <div
+                      className={`h-[118px] mb-4 rounded-xl flex items-center justify-center overflow-hidden border ${
+                        isActive
+                          ? 'bg-[#FAF9F8] border-[#1557F5]/15'
+                          : 'bg-[#FAF9F8]/80 border-[#EAEAEA]/80'
+                      }`}
+                    >
+                      <Stage3DVisual
+                        stageId={stage.id}
+                        isActive={isActive}
+                        isCompleted={isCompleted}
+                        prefersReducedMotion={prefersReducedMotion}
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 text-xs font-semibold mb-1.5">
+                      <span
+                        className={`font-mono-num tracking-wider uppercase ${
+                          isActive
+                            ? 'text-[#1557F5]'
+                            : isCompleted
+                            ? 'text-[#1557F5]/75'
+                            : 'text-[#111111]/45'
+                        }`}
+                      >
+                        Stage {stage.number}
+                      </span>
+                      <Icon
+                        className={`w-4 h-4 ${
+                          isActive ? 'text-[#1557F5]' : 'text-[#111111]/40'
+                        }`}
+                        strokeWidth={2}
+                      />
+                    </div>
+
+                    <h3 className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#111111]">
+                      {stage.title}
+                    </h3>
+
+                    <p className="mt-1.5 text-sm font-medium text-[#111111]/80 leading-relaxed">
+                      {stage.description}
+                    </p>
+                  </article>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 4. Clean Bottom Process Action Bar */}
+        <div className="mt-10 lg:mt-12 p-5 sm:p-6 rounded-2xl vl-process-card-glass border border-[#EAEAEA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#1557F5]">
+              Stage {activeStage.number} · {activeStage.title}
+            </p>
+            <p className="text-sm text-[#111111]/80 leading-relaxed">
+              {activeStage.description}
+            </p>
+          </div>
+
+          <a
+            href={VALENCE_INSTAGRAM_DM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#1557F5] text-white text-xs font-bold tracking-wider uppercase hover:bg-[#111111] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1557F5]"
+          >
+            <span>Start Your Project</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
         </div>
       </div>
     </section>

@@ -35,15 +35,7 @@ export interface ProjectDemoItem {
   };
 }
 
-export interface ProcessStep {
-  number: string;
-  title: string;
-  description: string;
-  deliverableNote: string;
-}
-
 export const MASCOT_HERO_IMAGE = '/assets/aistudio/image_f4c27848.png';
-export const MASCOT_PRESENTER_IMAGE = '/assets/aistudio/image_7fbc0f6d.png';
 export const MASCOT_CENTERED_PRESENTER_IMAGE = '/assets/aistudio/image_7fbc0f6d.png';
 export const MASCOT_WALKING_INTRO_IMAGE = '/assets/aistudio/image_c0b07820.png';
 
@@ -304,32 +296,5 @@ export const DEMO_PROJECTS_DATA: ProjectDemoItem[] = [
       primaryFlow: 'Identity Statement → Selected Work Inspection → Direct Contact',
       responsiveTarget: 'Adaptive Fluid Typography Across All Viewports',
     },
-  },
-];
-
-export const PROCESS_STEPS_DATA: ProcessStep[] = [
-  {
-    number: '01',
-    title: 'Discover',
-    description: 'Understand the business and requirements.',
-    deliverableNote: 'We map your core objectives, target audience, required features, and content structure before writing a line of code.',
-  },
-  {
-    number: '02',
-    title: 'Design',
-    description: 'Create the visual experience and interface.',
-    deliverableNote: 'We craft clean layouts, bold typographic hierarchy, interactive prototypes, and responsive screen designs aligned with your brand.',
-  },
-  {
-    number: '03',
-    title: 'Develop',
-    description: 'Build the website or digital solution.',
-    deliverableNote: 'We engineer fast, accessible, and maintainable frontend interfaces or custom systems tested across desktop and mobile devices.',
-  },
-  {
-    number: '04',
-    title: 'Launch',
-    description: 'Test, optimise and publish the final product.',
-    deliverableNote: 'We perform final quality assurance, responsiveness checks, and performance optimisation to take your digital presence live.',
   },
 ];
