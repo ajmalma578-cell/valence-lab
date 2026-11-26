@@ -69,10 +69,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
           {/* LEFT COLUMN: Existing About Heading and Description (Unchanged) */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
-            <div className="space-y-5">
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-6 sm:space-y-8">
+            <div className="space-y-4 sm:space-y-5">
               <div
                 className={`text-xs font-bold tracking-wider uppercase text-[#1557F5] ${
                   prefersReducedMotion ? '' : 'transition-all duration-500 ease-out'
@@ -98,7 +98,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               </h2>
 
               <p
-                className={`text-lg sm:text-xl font-medium text-[#111111] leading-relaxed ${
+                className={`text-base sm:text-xl font-medium text-[#111111] leading-relaxed ${
                   prefersReducedMotion ? '' : 'transition-all duration-500 ease-out delay-150'
                 } ${
                   isVisible || prefersReducedMotion
@@ -127,29 +127,44 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               )}
             </div>
 
-            {/* Existing Architectural Principles */}
-            <div className="pt-6 border-t border-[#EAEAEA] grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="space-y-1.5">
-                <h3 className="font-display text-base font-bold text-[#111111]">
-                  Built for Real Outcomes
-                </h3>
-                {!compactHome && (
-                  <p className="text-sm text-[#111111]/70 leading-relaxed">
-                    Whether launching a first company website or streamlining internal operations
-                    with a custom ERP interface, every layout is built for clarity and speed.
+            {/* Architectural Principles — Balanced 2-Column Editorial Strip on Mobile & Desktop */}
+            <div className="pt-5 sm:pt-6 border-t border-[#EAEAEA] grid grid-cols-2 gap-3 sm:gap-4 items-stretch">
+              <div className="bg-white border border-[#EAEAEA] p-4 sm:p-5 flex flex-col justify-between space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono-num text-[11px] font-bold text-[#1557F5]">
+                    01
+                  </span>
+                  <span aria-hidden="true" className="h-[1.5px] w-4 bg-[#1557F5]/35" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-display text-sm sm:text-base font-extrabold tracking-tight text-[#111111] leading-snug">
+                    Built for Real Outcomes
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#111111]/68 leading-relaxed">
+                    {compactHome
+                      ? 'Clarity and speed engineered for measurable growth.'
+                      : 'Whether launching a first company website or streamlining internal operations with a custom ERP interface, every layout is built for clarity and speed.'}
                   </p>
-                )}
+                </div>
               </div>
-              <div className="space-y-1.5">
-                <h3 className="font-display text-base font-bold text-[#111111]">
-                  Distinctive Brand Craft
-                </h3>
-                {!compactHome && (
-                  <p className="text-sm text-[#111111]/70 leading-relaxed">
-                    We pair bold typography and clean white space with responsive engineering so
-                    your digital presence stands out immediately.
+
+              <div className="bg-white border border-[#EAEAEA] p-4 sm:p-5 flex flex-col justify-between space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono-num text-[11px] font-bold text-[#1557F5]">
+                    02
+                  </span>
+                  <span aria-hidden="true" className="h-[1.5px] w-4 bg-[#1557F5]/35" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-display text-sm sm:text-base font-extrabold tracking-tight text-[#111111] leading-snug">
+                    Distinctive Brand Craft
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#111111]/68 leading-relaxed">
+                    {compactHome
+                      ? 'Bold typography and responsive engineering, zero templates.'
+                      : 'We pair bold typography and clean white space with responsive engineering so your digital presence stands out immediately.'}
                   </p>
-                )}
+                </div>
               </div>
             </div>
           </div>

@@ -20,6 +20,9 @@ const FOOTER_NAV_LINKS = [
   { id: 'contact', label: 'Contact' },
 ] as const;
 
+const FOOTER_LINK_CLASS =
+  "relative inline-block pb-0.5 transition-colors duration-200 hover:text-[#1557F5] focus-visible:text-[#1557F5] focus-visible:outline-none after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-[#1557F5] after:origin-left after:scale-x-0 after:transition-transform after:duration-[280ms] after:ease-[cubic-bezier(0.16,1,0.3,1)] hover:after:scale-x-100 focus-visible:after:scale-x-100";
+
 export const Footer: React.FC<FooterProps> = ({
   onNavigate,
   onSelectServiceDetail,
@@ -63,7 +66,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <a
                     href={`#${link.id}`}
                     onClick={(e) => handleNavClick(e, link.id)}
-                    className="hover:text-[#1557F5] transition-colors"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {link.label}
                   </a>
@@ -86,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({
                       e.preventDefault();
                       onSelectServiceDetail(service);
                     }}
-                    className="hover:text-[#1557F5] transition-colors"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {service.title}
                   </a>
@@ -106,7 +109,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href={VALENCE_LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#1557F5] transition-colors"
+                  className={FOOTER_LINK_CLASS}
                 >
                   LinkedIn
                 </a>
@@ -116,7 +119,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href={VALENCE_INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#1557F5] transition-colors"
+                  className={FOOTER_LINK_CLASS}
                 >
                   Instagram
                 </a>
