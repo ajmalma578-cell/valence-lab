@@ -15,6 +15,21 @@
     scroll-behavior: smooth;
   }
 
+  html,
+  body,
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
   h1, h2, h3, h4, .font-display {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
@@ -260,19 +275,19 @@
   position: relative;
   overflow-x: clip;
   background-color: #FAF9F8;
-  min-height: 360vh;
+  min-height: 460vh;
   scroll-margin-top: 4rem;
 }
 
 @media (min-width: 640px) {
   .vl-projects-section {
-    min-height: 350vh;
+    min-height: 470vh;
   }
 }
 
 @media (min-width: 1024px) {
   .vl-projects-section {
-    min-height: 350vh;
+    min-height: 490vh;
   }
 }
 
@@ -490,7 +505,14 @@
   perspective: 1400px;
   transform-style: preserve-3d;
   touch-action: pan-y;
+  overscroll-behavior-x: contain;
   user-select: none;
+  -webkit-user-select: none;
+}
+
+.vl-jumbo-deck a,
+.vl-jumbo-deck img {
+  -webkit-user-drag: none;
 }
 
 /* Mobile (<768px) & Tablet (768-1023px): Right-Stacked Layered Jumbo Carousel */
@@ -501,6 +523,11 @@
     align-items: center;
     justify-content: flex-start;
     padding: 0.45rem 0 0.65rem 0;
+    cursor: grab;
+  }
+
+  .vl-jumbo-deck.is-dragging {
+    cursor: grabbing;
   }
 }
 
@@ -603,8 +630,8 @@
   position: relative;
   display: block;
   width: 100%;
-  min-height: 262px;
-  aspect-ratio: 4 / 3.6;
+  min-height: 205px;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background-color: #FAF9F8;
   border-bottom: 1px solid #EAEAEA;
@@ -614,7 +641,7 @@
 @media (min-width: 640px) {
   .vl-project-preview-link {
     min-height: 0;
-    aspect-ratio: 16 / 10.4;
+    aspect-ratio: 16 / 9.4;
   }
 }
 

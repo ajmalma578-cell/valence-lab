@@ -458,3 +458,67 @@ export function computeProcessBulbState(progress: number): ProcessBulbState {
     pulseTravel,
   };
 }
+
+export function computeProjectSwipeProgress(
+  startIndex: number,
+  dragDeltaPx: number,
+  stridePx: number,
+  totalProjects: number
+): number {
+  const maxIndex = Math.max(0, totalProjects - 1);
+  const safeStride = Math.max(120, stridePx);
+  const raw = startIndex - dragDeltaPx / safeStride;
+
+  if (raw < 0) {
+    const overshoot = -raw;
+    const damped = (overshoot * 0.32) / (1 + overshoot * 0.55);
+    return Number((-Math.min(0.35, damped)).toFixed(4));
+  }
+
+  if (raw > maxIndex) {
+    const overshoot = raw - maxIndex;
+    const damped = (overshoot * 0.32) / (1 + overshoot * 0.55);
+    return Number((maxIndex + Math.min(0.35, damped)).toFixed(4));
+  }
+
+  return Number(raw.toFixed(4));
+}
+
+export function resolveProjectSwipeTarget(
+  startIndex: number,
+  dragDeltaPx: number,
+  velocityPxPerMs: number,
+  stridePx: number,
+  totalProjects: number
+): number {
+  const maxIndex = Math.max(0, totalProjects - 1);
+  const safeStart = Math.max(0, Math.min(maxIndex, Math.round(startIndex)));
+  const safeStride = Math.max(120, stridePx);
+
+  const absDrag = Math.abs(dragDeltaPx);
+  const absVel = Math.abs(velocityPxPerMs);
+  const distanceThreshold = Math.min(44, safeStride * 0.17);
+  const velocityThreshold = 0.3;
+
+  // Ignore tiny accidental horizontal jitter unless it's a deliberate fast flick
+  if (absDrag < distanceThreshold && (absVel < velocityThreshold || absDrag < 18)) {
+    return safeStart;
+  }
+
+  // Combine actual drag distance with velocity momentum projection
+  const momentumPx = absVel >= 0.22 ? velocityPxPerMs * 165 : 0;
+  const projectedPx = dragDeltaPx + momentumPx;
+  const rawDeltaCards = -projectedPx / safeStride;
+
+  // Guarantee at least 1 card step in the swipe direction once threshold is crossed
+  let stepDelta = Math.round(rawDeltaCards);
+  if (stepDelta === 0) {
+    const dir = projectedPx < 0 ? 1 : -1;
+    stepDelta = dir;
+  }
+
+  // Cap single-swipe jump to 2 cards so fast flicks feel controlled and predictable
+  const boundedDelta = Math.max(-2, Math.min(2, stepDelta));
+  return Math.max(0, Math.min(maxIndex, safeStart + boundedDelta));
+}
+

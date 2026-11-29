@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { DEMO_PROJECTS_DATA, ProjectDemoItem } from '../data/valenceData';
+import { LIVE_PROJECTS_DATA, LiveProjectItem, ProjectDemoItem } from '../data/valenceData';
+import { computeProjectSwipeProgress, resolveProjectSwipeTarget } from '../utils/validation';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,464 +14,25 @@ interface ProjectsSectionProps {
 
 const HEADING_WORDS = ['BUILT', 'TO', 'MAKE', 'AN', 'IMPRESSION.'];
 
-export interface ShowcaseProjectItem {
-  id: 'herbunic' | 'leapx' | 'nexaora' | 'veloura' | 'kinetix';
-  number: string;
-  name: string;
-  category: string;
-  href: string;
-  isExternal: boolean;
-  demoProject?: ProjectDemoItem;
-}
+export type ShowcaseProjectItem = LiveProjectItem;
 
-export const SHOWCASE_PROJECTS: readonly ShowcaseProjectItem[] = [
-  {
-    id: 'herbunic',
-    number: '01',
-    name: 'herbunic',
-    category: 'Botanical E-Commerce',
-    href: 'https://herbunic.com',
-    isExternal: true,
-  },
-  {
-    id: 'leapx',
-    number: '02',
-    name: 'leapx',
-    category: 'Digital Growth Studio',
-    href: 'https://leapx.studio',
-    isExternal: true,
-  },
-  {
-    id: 'nexaora',
-    number: '03',
-    name: 'nexaora',
-    category: 'Operations ERP Console',
-    href: '#projects',
-    isExternal: false,
-    demoProject: DEMO_PROJECTS_DATA[1],
-  },
-  {
-    id: 'veloura',
-    number: '04',
-    name: 'veloura',
-    category: 'Curated Retail Storefront',
-    href: '#projects',
-    isExternal: false,
-    demoProject: DEMO_PROJECTS_DATA[2],
-  },
-  {
-    id: 'kinetix',
-    number: '05',
-    name: 'kinetix',
-    category: 'Creative Tech Portfolio',
-    href: '#projects',
-    isExternal: false,
-    demoProject: DEMO_PROJECTS_DATA[3],
-  },
-] as const;
+export const SHOWCASE_PROJECTS: readonly ShowcaseProjectItem[] = LIVE_PROJECTS_DATA;
 
-const HerbunicHeroPreview: React.FC = () => (
-  <div
-    className="relative w-full h-full overflow-hidden select-none flex flex-col justify-between p-4 sm:p-5"
-    style={{
-      background: 'linear-gradient(155deg, #F8F6EE 0%, #EFF2E6 65%, #E3EAD9 100%)',
-    }}
-  >
-    <div className="flex items-center justify-between border-b border-[#1F3A2B]/10 pb-2.5">
-      <div className="flex items-center gap-1.5">
-        <span className="w-2 h-2 rounded-full bg-[#2F5D43]" />
-        <span className="font-display text-[11px] sm:text-xs font-extrabold tracking-tight text-[#1A2E22]">
-          herbunic
-        </span>
-      </div>
-      <div className="flex items-center gap-3 text-[9px] sm:text-[10px] font-medium text-[#1A2E22]/60">
-        <span>Elixirs</span>
-        <span>Scalp Care</span>
-        <span>Rituals</span>
-      </div>
-      <span className="px-2 py-0.5 text-[8.5px] sm:text-[9px] font-semibold bg-[#1F3A2B] text-[#F8F6EE] rounded-sm">
-        Shop
-      </span>
-    </div>
-
-    <div className="grid grid-cols-12 gap-3 items-center my-auto py-2">
-      <div className="col-span-7 space-y-2 pr-1">
-        <span className="block text-[8.5px] sm:text-[9px] font-semibold tracking-[0.14em] uppercase text-[#4B6B56]">
-          Botanical Hair Care
-        </span>
-        <h3 className="font-display text-sm sm:text-base md:text-lg font-extrabold leading-[1.1] tracking-tight text-[#16261D]">
-          Rooted in Pure Herbal Rituals.
-        </h3>
-        <p className="text-[9.5px] sm:text-[10.5px] leading-snug text-[#16261D]/70 max-w-[95%]">
-          Cold-pressed rosemary &amp; bhringraj formulations for daily balance.
-        </p>
-        <div className="pt-1 flex items-center gap-2">
-          <span className="inline-block px-2.5 py-1 bg-[#1F3A2B] text-[#F8F6EE] text-[9px] font-bold tracking-wide rounded-sm">
-            Explore Collection
-          </span>
-        </div>
-      </div>
-
-      <div className="col-span-5 relative flex items-center justify-center">
-        <div className="w-24 h-28 sm:w-28 sm:h-32 rounded-t-full bg-[#DCE6D5] border border-[#1F3A2B]/12 flex items-center justify-center relative overflow-hidden">
-          <svg
-            viewBox="0 0 120 140"
-            className="w-[82%] h-[82%] vl-work-preview-float"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle cx="60" cy="76" r="38" fill="#C7D7BE" opacity="0.55" />
-            <path
-              d="M34 92C24 72 30 50 48 42C48 64 46 80 34 92Z"
-              fill="#3A6B4C"
-              opacity="0.88"
-            />
-            <path
-              d="M88 88C98 70 92 48 74 42C75 62 76 78 88 88Z"
-              fill="#285037"
-              opacity="0.92"
-            />
-            <rect x="44" y="54" width="32" height="58" rx="6" fill="#9E6E2E" />
-            <rect x="47" y="58" width="6" height="48" rx="3" fill="#C9964D" opacity="0.55" />
-            <rect x="46" y="70" width="28" height="28" fill="#F8F6EE" />
-            <line x1="51" y1="79" x2="69" y2="79" stroke="#1F3A2B" strokeWidth="2.2" />
-            <line x1="54" y1="86" x2="66" y2="86" stroke="#4B6B56" strokeWidth="1.5" />
-            <rect x="52" y="42" width="16" height="12" rx="2" fill="#1F3A2B" />
-            <path d="M55 42V28C55 23 65 23 65 28V42H55Z" fill="#16261D" />
-          </svg>
-        </div>
-      </div>
-    </div>
-
-    <div className="flex items-center justify-between pt-2 border-t border-[#1F3A2B]/10 text-[8.5px] sm:text-[9px] text-[#1A2E22]/55 font-medium">
-      <span>100% Cold-Pressed Actives</span>
-      <span>Small Batch Crafted</span>
-    </div>
-  </div>
-);
-
-const LeapxHeroPreview: React.FC = () => (
-  <div
-    className="relative w-full h-full overflow-hidden select-none flex flex-col justify-between p-4 sm:p-5 text-white"
-    style={{
-      background:
-        'radial-gradient(circle at 82% 28%, rgba(21, 87, 245, 0.28) 0%, #111319 52%, #0B0C10 100%)',
-    }}
-  >
-    <div
-      className="pointer-events-none absolute inset-0 opacity-20"
-      style={{
-        backgroundImage:
-          'linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)',
-        backgroundSize: '26px 26px',
-      }}
-    />
-
-    <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-2.5">
-      <div className="flex items-center gap-1.5">
-        <span className="w-2.5 h-2.5 bg-[#1557F5] rounded-xs" />
-        <span className="font-display text-[11px] sm:text-xs font-extrabold tracking-tight text-white">
-          leapx
-        </span>
-      </div>
-      <div className="flex items-center gap-3 text-[9px] sm:text-[10px] font-medium text-white/60">
-        <span>Systems</span>
-        <span>Growth</span>
-        <span>Work</span>
-      </div>
-      <span className="px-2 py-0.5 text-[8.5px] sm:text-[9px] font-bold bg-[#1557F5] text-white rounded-sm">
-        Start
-      </span>
-    </div>
-
-    <div className="relative z-10 grid grid-cols-12 gap-3 items-center my-auto py-2">
-      <div className="col-span-7 space-y-2 pr-1">
-        <span className="block text-[8.5px] sm:text-[9px] font-semibold tracking-[0.14em] uppercase text-[#6EA0FF]">
-          Digital Growth Studio
-        </span>
-        <h3 className="font-display text-sm sm:text-base md:text-lg font-extrabold leading-[1.08] tracking-tight text-white">
-          Build Faster. Scale Smarter.
-        </h3>
-        <p className="text-[9.5px] sm:text-[10.5px] leading-snug text-white/70 max-w-[95%]">
-          High-converting websites &amp; acquisition engines built to compound.
-        </p>
-        <div className="pt-1 flex items-center gap-2">
-          <span className="inline-block px-2.5 py-1 bg-[#1557F5] text-white text-[9px] font-bold tracking-wide rounded-sm">
-            Launch Sprint
-          </span>
-        </div>
-      </div>
-
-      <div className="col-span-5 relative flex items-center justify-center">
-        <div className="w-24 h-28 sm:w-28 sm:h-32 rounded-xl border border-white/12 bg-white/[0.03] flex items-center justify-center relative overflow-hidden">
-          <svg
-            viewBox="0 0 120 130"
-            className="w-[88%] h-[88%] vl-work-preview-float"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle cx="62" cy="65" r="38" stroke="#1557F5" strokeWidth="1.2" strokeOpacity="0.45" />
-            <circle cx="62" cy="65" r="24" stroke="#6EA0FF" strokeWidth="1" strokeDasharray="3 4" />
-            <rect x="28" y="80" width="12" height="24" fill="#1E293B" stroke="#3B82F6" strokeWidth="1" />
-            <rect x="46" y="62" width="12" height="42" fill="#1D4ED8" stroke="#60A5FA" strokeWidth="1" />
-            <rect x="64" y="46" width="12" height="58" fill="#1557F5" />
-            <rect x="82" y="28" width="12" height="76" fill="#FFFFFF" />
-            <path
-              d="M26 70L52 50L68 38L92 20M92 20H79M92 20V33"
-              stroke="#6EA0FF"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-      </div>
-    </div>
-
-    <div className="relative z-10 flex items-center justify-between pt-2 border-t border-white/10 text-[8.5px] sm:text-[9px] text-white/55 font-medium">
-      <span>Web Engineering</span>
-      <span>Conversion Architecture</span>
-    </div>
-  </div>
-);
-
-const NexaoraHeroPreview: React.FC = () => (
-  <div
-    className="relative w-full h-full overflow-hidden select-none flex flex-col justify-between p-4 sm:p-5"
-    style={{
-      background: 'linear-gradient(145deg, #F4F7FE 0%, #FFFFFF 55%, #EBF1FF 100%)',
-    }}
-  >
-    <div className="flex items-center justify-between border-b border-[#111111]/10 pb-2.5">
-      <div className="flex items-center gap-1.5">
-        <span className="w-2.5 h-2.5 rounded-sm bg-[#1557F5]" />
-        <span className="font-display text-[11px] sm:text-xs font-extrabold tracking-tight text-[#111111]">
-          nexaora
-        </span>
-      </div>
-      <div className="flex items-center gap-3 text-[9px] sm:text-[10px] font-medium text-[#111111]/55">
-        <span>Pipelines</span>
-        <span>Resources</span>
-        <span>Reports</span>
-      </div>
-      <span className="px-2 py-0.5 text-[8.5px] sm:text-[9px] font-bold bg-[#1557F5] text-white rounded-sm">
-        Console
-      </span>
-    </div>
-
-    <div className="grid grid-cols-12 gap-3 items-center my-auto py-2">
-      <div className="col-span-7 space-y-2 pr-1">
-        <span className="block text-[8.5px] sm:text-[9px] font-semibold tracking-[0.14em] uppercase text-[#1557F5]">
-          Customised ERP Platform
-        </span>
-        <h3 className="font-display text-sm sm:text-base md:text-lg font-extrabold leading-[1.1] tracking-tight text-[#111111]">
-          Unified Workflow &amp; Resource Control.
-        </h3>
-        <p className="text-[9.5px] sm:text-[10.5px] leading-snug text-[#111111]/70 max-w-[95%]">
-          Real-time dispatch pipelines, automated checkpoints &amp; team capacity.
-        </p>
-        <div className="pt-1 flex items-center gap-2">
-          <span className="inline-block px-2.5 py-1 bg-[#111111] text-white text-[9px] font-bold tracking-wide rounded-sm">
-            Open Workspace
-          </span>
-        </div>
-      </div>
-
-      <div className="col-span-5 relative flex items-center justify-center">
-        <div className="w-24 h-28 sm:w-28 sm:h-32 rounded-xl bg-white border border-[#1557F5]/20 shadow-sm flex items-center justify-center relative overflow-hidden p-2">
-          <svg
-            viewBox="0 0 120 130"
-            className="w-full h-full vl-work-preview-float"
-            fill="none"
-            aria-hidden="true"
-          >
-            <rect x="10" y="14" width="100" height="22" rx="4" fill="#F4F7FE" stroke="#1557F5" strokeWidth="1" />
-            <circle cx="22" cy="25" r="4" fill="#1557F5" />
-            <rect x="32" y="22" width="44" height="6" rx="3" fill="#1557F5" opacity="0.7" />
-            <rect x="10" y="44" width="46" height="36" rx="4" fill="#1557F5" />
-            <path d="M20 68L28 58L36 63L46 52" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
-            <rect x="64" y="44" width="46" height="36" rx="4" fill="#FAF9F8" stroke="#EAEAEA" strokeWidth="1.2" />
-            <rect x="72" y="54" width="24" height="5" rx="2.5" fill="#111111" />
-            <rect x="72" y="64" width="30" height="5" rx="2.5" fill="#1557F5" opacity="0.5" />
-            <rect x="10" y="88" width="100" height="26" rx="4" fill="#FAF9F8" stroke="#EAEAEA" strokeWidth="1.2" />
-            <rect x="18" y="98" width="58" height="6" rx="3" fill="#1557F5" />
-            <rect x="84" y="96" width="18" height="10" rx="3" fill="#111111" />
-          </svg>
-        </div>
-      </div>
-    </div>
-
-    <div className="flex items-center justify-between pt-2 border-t border-[#111111]/10 text-[8.5px] sm:text-[9px] text-[#111111]/55 font-medium">
-      <span>Role-Based Pipelines</span>
-      <span>Live Telemetry Grid</span>
-    </div>
-  </div>
-);
-
-const VelouraHeroPreview: React.FC = () => (
-  <div
-    className="relative w-full h-full overflow-hidden select-none flex flex-col justify-between p-4 sm:p-5"
-    style={{
-      background: 'linear-gradient(150deg, #FAF8F5 0%, #F3EFEA 60%, #EAE3DC 100%)',
-    }}
-  >
-    <div className="flex items-center justify-between border-b border-[#1C1917]/10 pb-2.5">
-      <div className="flex items-center gap-1.5">
-        <span className="w-2 h-2 rounded-full bg-[#1C1917]" />
-        <span className="font-display text-[11px] sm:text-xs font-extrabold tracking-tight text-[#1C1917]">
-          veloura
-        </span>
-      </div>
-      <div className="flex items-center gap-3 text-[9px] sm:text-[10px] font-medium text-[#1C1917]/60">
-        <span>Objects</span>
-        <span>Lighting</span>
-        <span>Atelier</span>
-      </div>
-      <span className="px-2 py-0.5 text-[8.5px] sm:text-[9px] font-semibold bg-[#1C1917] text-[#FAF8F5] rounded-sm">
-        Bag (2)
-      </span>
-    </div>
-
-    <div className="grid grid-cols-12 gap-3 items-center my-auto py-2">
-      <div className="col-span-7 space-y-2 pr-1">
-        <span className="block text-[8.5px] sm:text-[9px] font-semibold tracking-[0.14em] uppercase text-[#78716C]">
-          Architectural Living
-        </span>
-        <h3 className="font-display text-sm sm:text-base md:text-lg font-extrabold leading-[1.1] tracking-tight text-[#1C1917]">
-          Sculpted Objects for Quiet Spaces.
-        </h3>
-        <p className="text-[9.5px] sm:text-[10.5px] leading-snug text-[#1C1917]/70 max-w-[95%]">
-          Hand-finished travertine, brushed brass &amp; tactile minimalist lighting.
-        </p>
-        <div className="pt-1 flex items-center gap-2">
-          <span className="inline-block px-2.5 py-1 bg-[#1C1917] text-[#FAF8F5] text-[9px] font-bold tracking-wide rounded-sm">
-            Shop Lookbook
-          </span>
-        </div>
-      </div>
-
-      <div className="col-span-5 relative flex items-center justify-center">
-        <div className="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl bg-[#E5DDD3] border border-[#1C1917]/12 flex items-center justify-center relative overflow-hidden">
-          <svg
-            viewBox="0 0 120 140"
-            className="w-[82%] h-[82%] vl-work-preview-float"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle cx="60" cy="48" r="28" fill="#FAF8F5" />
-            <path d="M32 48C32 32.5 44.5 20 60 20C75.5 20 88 32.5 88 48H32Z" fill="#1C1917" />
-            <rect x="57" y="48" width="6" height="44" fill="#78716C" />
-            <path d="M40 112L48 88H72L80 112H40Z" fill="#C7B9A8" stroke="#1C1917" strokeWidth="1.5" />
-          </svg>
-        </div>
-      </div>
-    </div>
-
-    <div className="flex items-center justify-between pt-2 border-t border-[#1C1917]/10 text-[8.5px] sm:text-[9px] text-[#1C1917]/55 font-medium">
-      <span>Curated Commerce</span>
-      <span>Slide-Over Bag UI</span>
-    </div>
-  </div>
-);
-
-const KinetixHeroPreview: React.FC = () => (
-  <div
-    className="relative w-full h-full overflow-hidden select-none flex flex-col justify-between p-4 sm:p-5 text-white"
-    style={{
-      background: 'linear-gradient(145deg, #0D0F14 0%, #131824 55%, #1557F5 135%)',
-    }}
-  >
-    <div className="relative z-10 flex items-center justify-between border-b border-white/12 pb-2.5">
-      <div className="flex items-center gap-1.5">
-        <span className="w-2 h-2 rounded-full bg-[#1557F5]" />
-        <span className="font-display text-[11px] sm:text-xs font-extrabold tracking-tight text-white">
-          kinetix
-        </span>
-      </div>
-      <div className="flex items-center gap-3 text-[9px] sm:text-[10px] font-medium text-white/60">
-        <span>Index</span>
-        <span>Archive</span>
-        <span>About</span>
-      </div>
-      <span className="px-2 py-0.5 text-[8.5px] sm:text-[9px] font-bold border border-white/25 text-white rounded-sm">
-        2026
-      </span>
-    </div>
-
-    <div className="relative z-10 grid grid-cols-12 gap-3 items-center my-auto py-2">
-      <div className="col-span-7 space-y-2 pr-1">
-        <span className="block text-[8.5px] sm:text-[9px] font-semibold tracking-[0.14em] uppercase text-[#6EA0FF]">
-          Creative Engineering Studio
-        </span>
-        <h3 className="font-display text-sm sm:text-base md:text-lg font-extrabold leading-[1.08] tracking-tight text-white">
-          Digital Systems With Visual Gravity.
-        </h3>
-        <p className="text-[9.5px] sm:text-[10.5px] leading-snug text-white/70 max-w-[95%]">
-          Interactive WebGL stages, kinetic typography &amp; flagship product launches.
-        </p>
-        <div className="pt-1 flex items-center gap-2">
-          <span className="inline-block px-2.5 py-1 bg-white text-[#111111] text-[9px] font-bold tracking-wide rounded-sm">
-            View Case Studies
-          </span>
-        </div>
-      </div>
-
-      <div className="col-span-5 relative flex items-center justify-center">
-        <div className="w-24 h-28 sm:w-28 sm:h-32 rounded-xl border border-white/15 bg-white/[0.04] flex items-center justify-center relative overflow-hidden">
-          <svg
-            viewBox="0 0 120 130"
-            className="w-[86%] h-[86%] vl-work-preview-float"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle cx="60" cy="65" r="36" stroke="#FFFFFF" strokeWidth="1.2" strokeOpacity="0.3" />
-            <ellipse cx="60" cy="65" rx="36" ry="16" stroke="#6EA0FF" strokeWidth="1.5" transform="rotate(-24 60 65)" />
-            <ellipse cx="60" cy="65" rx="36" ry="16" stroke="#1557F5" strokeWidth="1.5" transform="rotate(32 60 65)" />
-            <circle cx="60" cy="65" r="10" fill="#1557F5" />
-            <circle cx="60" cy="65" r="4" fill="#FFFFFF" />
-          </svg>
-        </div>
-      </div>
-    </div>
-
-    <div className="relative z-10 flex items-center justify-between pt-2 border-t border-white/12 text-[8.5px] sm:text-[9px] text-white/55 font-medium">
-      <span>Interactive Showreel</span>
-      <span>Motion Architecture</span>
-    </div>
-  </div>
-);
-
-const renderProjectPreview = (id: ShowcaseProjectItem['id']) => {
-  switch (id) {
-    case 'herbunic':
-      return <HerbunicHeroPreview />;
-    case 'leapx':
-      return <LeapxHeroPreview />;
-    case 'nexaora':
-      return <NexaoraHeroPreview />;
-    case 'veloura':
-      return <VelouraHeroPreview />;
-    case 'kinetix':
-      return <KinetixHeroPreview />;
-  }
-};
-
-export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
-  onSelectProjectDemo,
-}) => {
+export const ProjectsSection: React.FC<ProjectsSectionProps> = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const deckRef = useRef<HTMLDivElement | null>(null);
   const holderRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const swipeBarFillRef = useRef<HTMLDivElement | null>(null);
 
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [hasSwipedOnce, setHasSwipedOnce] = useState<boolean>(false);
 
   const activeIndexRef = useRef<number>(0);
   const progressProxyRef = useRef<{ value: number }>({ value: 0 });
-  const dragOffsetRef = useRef<number>(0);
   const isDraggingRef = useRef<boolean>(false);
-  const dragStartRef = useRef<{ x: number; y: number; lockedAxis: 'x' | 'y' | null } | null>(
-    null
-  );
+  const scrollSyncLockUntilRef = useRef<number>(0);
+  const lastManualSwipeScrollYRef = useRef<number | null>(null);
+  const suppressClickUntilRef = useRef<number>(0);
 
   const totalProjects = SHOWCASE_PROJECTS.length;
 
@@ -518,37 +80,33 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
   /**
    * Computes and applies continuous 3D Right-Stacked Jumbo Card transforms for
-   * Mobile (`<768px`) and Tablet (`768px-1023px`), driven smoothly by BOTH vertical page
-   * scrolling (`progressIndex`) AND live horizontal touch swipe (`dragPx`).
+   * Mobile (`<768px`) and Tablet (`768px-1023px`), driven smoothly by a single
+   * unified fractional `progressIndex` shared across vertical scroll and horizontal swipe.
    */
   const applyMobileTabletStackedTransforms = useCallback(
-    (progressIndex: number, dragPx: number) => {
+    (progressIndex: number) => {
       const isTablet = typeof window !== 'undefined' && window.innerWidth >= 640;
       const stackStepX = isTablet ? 34 : 21;
       const stackStepY = isTablet ? 4 : 3;
 
-      // Convert horizontal swipe drag into fractional card progress so scroll & swipe share one unified continuum
-      const dragDelta = -dragPx / 210;
       const effectiveIndex = Math.max(
         -0.35,
-        Math.min(totalProjects - 1 + 0.35, progressIndex + dragDelta)
+        Math.min(totalProjects - 1 + 0.35, progressIndex)
       );
 
       for (let i = 0; i < totalProjects; i++) {
         const holder = holderRefs.current[i];
         if (!holder) continue;
 
-        const rel = i - effectiveIndex; // 0 = front active card, +1 = 2nd right card, +2 = 3rd right card, <0 = sliding away left
+        const rel = i - effectiveIndex;
 
         if (rel < 0) {
-          // Card sliding away to the left as visitor scrolls down or swipes left
           const t = Math.min(1.25, -rel);
           const normT = Math.min(1, t);
           const slideEase = 1 - Math.pow(1 - normT, 1.35);
           const txPercent = -slideEase * 124 - Math.max(0, t - 1) * 30;
           const scale = Math.max(0.88, 1 - slideEase * 0.08);
           const rotZ = -slideEase * 3.6;
-          // Keep card opaque until it has slid past the center of the incoming card to prevent ghosting overlap
           const opacity = t <= 0.54 ? 1 : Math.max(0, 1 - (t - 0.54) / 0.42);
           const zIndex = t < 0.95 ? 35 : 5;
 
@@ -560,8 +118,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             2
           )}%, -50%, 8px) scale(${scale.toFixed(3)}) rotateZ(${rotZ.toFixed(2)}deg)`;
         } else if (rel <= 1) {
-          // Interpolating between slot 1 (rel=1, +stackStepX, scale 0.91) and Active Foreground Card (rel=0, 0px, scale 1.0)
-          const t = rel; // 0 at active front, 1 at 2nd card slot
+          const t = rel;
           const smoothT = t * t * (3 - 2 * t);
           const txPx = smoothT * stackStepX;
           const tyPx = smoothT * stackStepY;
@@ -579,8 +136,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             1
           )}px) scale(${scale.toFixed(3)})`;
         } else if (rel <= 2) {
-          // Interpolating between slot 2 (rel=2, +1.95*stackStepX, scale 0.82) and slot 1 (rel=1, +stackStepX, scale 0.91)
-          const t = rel - 1; // 0 at slot 1, 1 at slot 2
+          const t = rel - 1;
           const smoothT = t * t * (3 - 2 * t);
           const txPx = stackStepX * (1 + smoothT * 0.95);
           const tyPx = stackStepY * (1 + smoothT);
@@ -598,8 +154,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             1
           )}px) scale(${scale.toFixed(3)})`;
         } else if (rel <= 3) {
-          // 4th card emerging smoothly into slot 2 from behind
-          const t = rel - 2; // 0 at slot 2, 1 at slot 3
+          const t = rel - 2;
           const smoothT = t * t * (3 - 2 * t);
           const txPx = stackStepX * (1.95 + smoothT * 0.35);
           const tyPx = stackStepY * (2 + smoothT * 0.5);
@@ -631,7 +186,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   );
 
   /**
-   * Renders the current card positions for the active viewport mode (Desktop vs Mobile/Tablet).
+   * Renders the current card positions for the active viewport mode (Desktop vs Mobile/Tablet)
+   * and updates the live mobile horizontal swipe progress bar.
    */
   const renderCurrentFrame = useCallback(() => {
     if (typeof window === 'undefined') return;
@@ -639,12 +195,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     if (window.innerWidth >= 1024) {
       applyDesktopLayeredTransforms(currentProgress);
     } else {
-      applyMobileTabletStackedTransforms(currentProgress, dragOffsetRef.current);
+      applyMobileTabletStackedTransforms(currentProgress);
+    }
+
+    if (swipeBarFillRef.current) {
+      const normalized = Math.max(
+        0,
+        Math.min(1, currentProgress / Math.max(1, totalProjects - 1))
+      );
+      const minSegment = 1 / Math.max(1, totalProjects);
+      const scaleX = minSegment + normalized * (1 - minSegment);
+      swipeBarFillRef.current.style.transform = `scaleX(${scaleX.toFixed(4)})`;
     }
 
     const nearest = Math.max(
       0,
-      Math.min(totalProjects - 1, Math.round(currentProgress - dragOffsetRef.current / 210))
+      Math.min(totalProjects - 1, Math.round(currentProgress))
     );
     if (nearest !== activeIndexRef.current) {
       activeIndexRef.current = nearest;
@@ -654,7 +220,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
   /**
    * Navigates to a specific project card index across Desktop, Tablet, and Mobile,
-   * animating the cards with GSAP and syncing the section's sticky scroll track.
+   * springing smoothly from the exact current fractional progress and locking scroll sync
+   * so vertical scroll updates never fight horizontal swipe gestures.
    */
   const goToProject = useCallback(
     (targetIndex: number, syncScroll = true) => {
@@ -662,13 +229,29 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       activeIndexRef.current = clamped;
       setActiveIndex(clamped);
 
-      gsap.to(progressProxyRef.current, {
-        value: clamped,
-        duration: 0.48,
-        ease: 'power3.out',
-        overwrite: 'auto',
-        onUpdate: renderCurrentFrame,
-      });
+      const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      scrollSyncLockUntilRef.current = now + 750;
+      if (typeof window !== 'undefined') {
+        lastManualSwipeScrollYRef.current = window.scrollY;
+      }
+
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReducedMotion) {
+        gsap.killTweensOf(progressProxyRef.current);
+        progressProxyRef.current.value = clamped;
+        renderCurrentFrame();
+      } else {
+        gsap.to(progressProxyRef.current, {
+          value: clamped,
+          duration: 0.44,
+          ease: 'power3.out',
+          overwrite: 'auto',
+          onUpdate: renderCurrentFrame,
+        });
+      }
 
       if (syncScroll && typeof window !== 'undefined') {
         const section = sectionRef.current;
@@ -679,10 +262,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           const scrollableDistance = Math.max(1, (rect.height - window.innerHeight) * 0.9);
           if (rect.top <= stickyOffset + 120 && rect.bottom >= window.innerHeight * 0.5) {
             const targetProgress = clamped / Math.max(1, totalProjects - 1);
-            const targetScrollY = sectionTop - stickyOffset + targetProgress * scrollableDistance;
+            const targetScrollY = Math.max(
+              0,
+              sectionTop - stickyOffset + targetProgress * scrollableDistance
+            );
+            lastManualSwipeScrollYRef.current = targetScrollY;
             window.scrollTo({
-              top: Math.max(0, targetScrollY),
-              behavior: 'smooth',
+              top: targetScrollY,
+              behavior: prefersReducedMotion ? 'auto' : 'smooth',
             });
           }
         }
@@ -745,15 +332,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           )
         : null;
 
-    // Shapes continuous scroll progress (0..4) with a reading dwell plateau at each card
-    // and a silky S-curve transition ramp between cards.
+    // Shapes continuous scroll progress (0..totalProjects-1) with a reading dwell plateau at each card
     const shapeScrollProgressToIndex = (clampedProgress: number): number => {
-      if (clampedProgress <= 0.02) return 0;
-      if (clampedProgress >= 0.96) return totalProjects - 1;
+      if (clampedProgress <= 0.015) return 0;
+      if (clampedProgress >= 0.97) return totalProjects - 1;
       const rawFloat = clampedProgress * (totalProjects - 1);
       const base = Math.min(totalProjects - 2, Math.floor(rawFloat));
       const frac = rawFloat - base;
-      const plateau = 0.16;
+      const plateau = 0.14;
       if (frac <= plateau) return base;
       if (frac >= 1 - plateau) return base + 1;
       const u = (frac - plateau) / (1 - 2 * plateau);
@@ -767,18 +353,37 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       const vh = window.innerHeight || 800;
       const stickyOffset = 64;
 
-      // Heading underline progress
       const drawStart = vh * 0.92;
       const drawEnd = vh * 0.36;
       const rawDraw = (drawStart - rect.top) / Math.max(1, drawStart - drawEnd);
       const clampedDraw = Math.max(0, Math.min(1, rawDraw));
       section.style.setProperty('--underline-progress', clampedDraw.toFixed(3));
 
-      // Scroll-driven card progress across the sticky section track (works on Mobile, Tablet, AND Desktop)
       const scrollableDistance = Math.max(1, (rect.height - vh) * 0.9);
       const rawProgress = (stickyOffset - rect.top) / scrollableDistance;
 
-      if (rawProgress >= -0.12 && rawProgress <= 1.15 && !isDraggingRef.current) {
+      const now = performance.now();
+      const isScrollSyncLocked = now < scrollSyncLockUntilRef.current;
+      const preservePreStickySwipe =
+        rawProgress <= 0.02 &&
+        lastManualSwipeScrollYRef.current !== null &&
+        Math.abs(window.scrollY - lastManualSwipeScrollYRef.current) < 48;
+
+      if (
+        lastManualSwipeScrollYRef.current !== null &&
+        !isScrollSyncLocked &&
+        (rawProgress > 0.04 || Math.abs(window.scrollY - lastManualSwipeScrollYRef.current) >= 48)
+      ) {
+        lastManualSwipeScrollYRef.current = null;
+      }
+
+      if (
+        rawProgress >= -0.12 &&
+        rawProgress <= 1.15 &&
+        !isDraggingRef.current &&
+        !isScrollSyncLocked &&
+        !preservePreStickySwipe
+      ) {
         const clampedProgress = Math.max(0, Math.min(1, rawProgress));
         const isMobileOrTablet = window.innerWidth < 1024;
         const shapedTarget = shapeScrollProgressToIndex(clampedProgress);
@@ -787,11 +392,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           progressProxyRef.current.value = Math.round(shapedTarget);
           renderCurrentFrame();
         } else {
-          // Speed-controlled damping: caps fast scroll flicks to a smooth, readable transition pace
           const delta = Math.abs(shapedTarget - progressProxyRef.current.value);
           const controlledDuration = isMobileOrTablet
-            ? Math.min(0.68, Math.max(0.38, delta * 0.48))
-            : Math.min(0.54, Math.max(0.3, delta * 0.38));
+            ? Math.min(0.68, Math.max(0.36, delta * 0.46))
+            : Math.min(0.54, Math.max(0.28, delta * 0.36));
 
           gsap.to(progressProxyRef.current, {
             value: shapedTarget,
@@ -801,12 +405,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             onUpdate: renderCurrentFrame,
           });
 
-          // Magnetic scroll-idle settle: when scrolling pauses, finish settling to the nearest full card
           if (scrollIdleTimerId) {
             window.clearTimeout(scrollIdleTimerId);
           }
           scrollIdleTimerId = window.setTimeout(() => {
-            if (isDraggingRef.current) return;
+            if (isDraggingRef.current || performance.now() < scrollSyncLockUntilRef.current) return;
             const settledCardIndex = Math.max(
               0,
               Math.min(totalProjects - 1, Math.round(shapedTarget))
@@ -841,7 +444,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     revealObserver?.observe(section);
     viewportObserver?.observe(section);
 
-    // Initial render
     renderCurrentFrame();
     scheduleScrollUpdate();
 
@@ -886,78 +488,210 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     };
   }, [renderCurrentFrame, totalProjects]);
 
-  // Native Mobile & Tablet Touch Swipe Handlers (Never locks vertical page scrolling)
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches.length !== 1) return;
-    const touch = e.touches[0];
-    dragStartRef.current = { x: touch.clientX, y: touch.clientY, lockedAxis: null };
-    isDraggingRef.current = false;
-    dragOffsetRef.current = 0;
-  };
+  // Native Non-Passive Mobile & Tablet Horizontal Swipe-to-Scroll Engine
+  useEffect(() => {
+    const deck = deckRef.current;
+    if (!deck || typeof window === 'undefined') return;
 
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (!dragStartRef.current || e.touches.length !== 1) return;
-    const touch = e.touches[0];
-    const dx = touch.clientX - dragStartRef.current.x;
-    const dy = touch.clientY - dragStartRef.current.y;
-
-    if (!dragStartRef.current.lockedAxis) {
-      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-      dragStartRef.current.lockedAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    interface SwipeGestureState {
+      source: 'touch' | 'pointer';
+      pointerId: number | null;
+      startX: number;
+      startY: number;
+      startProgress: number;
+      lastX: number;
+      lastTime: number;
+      velocityPxPerMs: number;
+      lockedAxis: 'x' | 'y' | null;
     }
 
-    if (dragStartRef.current.lockedAxis === 'x') {
-      isDraggingRef.current = true;
-      if (
-        (activeIndexRef.current === 0 && dx > 0) ||
-        (activeIndexRef.current === totalProjects - 1 && dx < 0)
-      ) {
-        dragOffsetRef.current = dx * 0.35;
-      } else {
-        dragOffsetRef.current = dx;
+    let gesture: SwipeGestureState | null = null;
+
+    const getSwipeStride = () => {
+      const width = deck.clientWidth || window.innerWidth || 375;
+      return Math.max(180, Math.min(320, width * 0.62));
+    };
+
+    const beginGesture = (
+      source: 'touch' | 'pointer',
+      clientX: number,
+      clientY: number,
+      pointerId: number | null
+    ) => {
+      gsap.killTweensOf(progressProxyRef.current);
+      const now = performance.now();
+      gesture = {
+        source,
+        pointerId,
+        startX: clientX,
+        startY: clientY,
+        startProgress: progressProxyRef.current.value,
+        lastX: clientX,
+        lastTime: now,
+        velocityPxPerMs: 0,
+        lockedAxis: null,
+      };
+      isDraggingRef.current = false;
+    };
+
+    const moveGesture = (clientX: number, clientY: number, preventDefault: () => void) => {
+      if (!gesture) return;
+      const dx = clientX - gesture.startX;
+      const dy = clientY - gesture.startY;
+
+      if (!gesture.lockedAxis) {
+        if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+        gesture.lockedAxis = Math.abs(dx) > Math.abs(dy) * 1.1 ? 'x' : 'y';
       }
-      renderCurrentFrame();
-    }
-  };
 
-  const handleTouchEnd = () => {
-    if (!dragStartRef.current) return;
-    const wasHorizontal = dragStartRef.current.lockedAxis === 'x';
-    const finalDrag = dragOffsetRef.current;
-
-    dragStartRef.current = null;
-    isDraggingRef.current = false;
-    dragOffsetRef.current = 0;
-
-    if (wasHorizontal) {
-      const threshold = 40;
-      if (finalDrag <= -threshold && activeIndexRef.current < totalProjects - 1) {
-        goToProject(activeIndexRef.current + 1);
-        return;
-      } else if (finalDrag >= threshold && activeIndexRef.current > 0) {
-        goToProject(activeIndexRef.current - 1);
+      if (gesture.lockedAxis === 'y') {
         return;
       }
+
+      preventDefault();
+      const now = performance.now();
+      const dt = now - gesture.lastTime;
+      if (dt > 0) {
+        const instantVelocity = (clientX - gesture.lastX) / dt;
+        gesture.velocityPxPerMs = gesture.velocityPxPerMs * 0.62 + instantVelocity * 0.38;
+        gesture.lastX = clientX;
+        gesture.lastTime = now;
+      }
+
+      if (!isDraggingRef.current) {
+        isDraggingRef.current = true;
+        deck.classList.add('is-dragging');
+      }
+
+      progressProxyRef.current.value = computeProjectSwipeProgress(
+        gesture.startProgress,
+        dx,
+        getSwipeStride(),
+        totalProjects
+      );
       renderCurrentFrame();
-    }
-  };
+    };
+
+    const finishGesture = (clientX: number, cancelled = false) => {
+      if (!gesture) return;
+      const completed = gesture;
+      gesture = null;
+
+      deck.classList.remove('is-dragging');
+      isDraggingRef.current = false;
+
+      if (completed.lockedAxis !== 'x') return;
+
+      const finalDx = clientX - completed.startX;
+      if (Math.abs(finalDx) > 10) {
+        suppressClickUntilRef.current = performance.now() + 350;
+        setHasSwipedOnce(true);
+      }
+
+      if (cancelled) {
+        goToProject(Math.round(completed.startProgress), false);
+        return;
+      }
+
+      const timeSinceLastMove = performance.now() - completed.lastTime;
+      const effectiveVelocity = timeSinceLastMove > 120 ? 0 : completed.velocityPxPerMs;
+
+      const targetIndex = resolveProjectSwipeTarget(
+        Math.round(completed.startProgress),
+        finalDx,
+        effectiveVelocity,
+        getSwipeStride(),
+        totalProjects
+      );
+
+      goToProject(targetIndex, true);
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (window.innerWidth >= 1024 || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      beginGesture('touch', touch.clientX, touch.clientY, null);
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!gesture || gesture.source !== 'touch' || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      moveGesture(touch.clientX, touch.clientY, () => {
+        if (e.cancelable) e.preventDefault();
+      });
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (!gesture || gesture.source !== 'touch') return;
+      const touch = e.changedTouches[0];
+      finishGesture(touch ? touch.clientX : gesture.lastX, false);
+    };
+
+    const onTouchCancel = (e: TouchEvent) => {
+      if (!gesture || gesture.source !== 'touch') return;
+      const touch = e.changedTouches[0];
+      finishGesture(touch ? touch.clientX : gesture.lastX, true);
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (window.innerWidth >= 1024 || e.pointerType === 'touch' || e.button !== 0) return;
+      beginGesture('pointer', e.clientX, e.clientY, e.pointerId);
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (!gesture || gesture.source !== 'pointer' || gesture.pointerId !== e.pointerId) return;
+      moveGesture(e.clientX, e.clientY, () => {
+        e.preventDefault();
+      });
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      if (!gesture || gesture.source !== 'pointer' || gesture.pointerId !== e.pointerId) return;
+      finishGesture(e.clientX, false);
+    };
+
+    const onPointerCancel = (e: PointerEvent) => {
+      if (!gesture || gesture.source !== 'pointer' || gesture.pointerId !== e.pointerId) return;
+      finishGesture(e.clientX, true);
+    };
+
+    deck.addEventListener('touchstart', onTouchStart, { passive: true });
+    deck.addEventListener('touchmove', onTouchMove, { passive: false });
+    deck.addEventListener('touchend', onTouchEnd, { passive: true });
+    deck.addEventListener('touchcancel', onTouchCancel, { passive: true });
+
+    deck.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerCancel);
+
+    return () => {
+      deck.classList.remove('is-dragging');
+      deck.removeEventListener('touchstart', onTouchStart);
+      deck.removeEventListener('touchmove', onTouchMove);
+      deck.removeEventListener('touchend', onTouchEnd);
+      deck.removeEventListener('touchcancel', onTouchCancel);
+
+      deck.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerCancel);
+    };
+  }, [goToProject, renderCurrentFrame, totalProjects]);
 
   const handleCardActionClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    project: ShowcaseProjectItem,
     index: number
   ) => {
-    if (index !== activeIndex) {
+    if (performance.now() < suppressClickUntilRef.current) {
       e.preventDefault();
-      goToProject(index);
+      e.stopPropagation();
       return;
     }
 
-    if (!project.isExternal) {
+    if (index !== activeIndex) {
       e.preventDefault();
-      if (project.demoProject && onSelectProjectDemo) {
-        onSelectProjectDemo(project.demoProject);
-      }
+      goToProject(index);
     }
   };
 
@@ -1008,7 +742,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 <span className="text-[#1557F5]">
                   {SHOWCASE_PROJECTS[activeIndex]?.number ?? '01'}
                 </span>{' '}
-                / 0{totalProjects}
+                / {String(totalProjects).padStart(2, '0')}
               </div>
 
               <div className="flex items-center gap-2">
@@ -1041,10 +775,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             <div
               ref={deckRef}
               data-testid="work-jumbo-deck"
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-              onTouchCancel={handleTouchEnd}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Featured projects showcase"
               className="vl-jumbo-deck"
             >
               {SHOWCASE_PROJECTS.map((project, index) => {
@@ -1059,6 +792,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     data-testid={`work-holder-${project.id}`}
                     data-active={isActive ? 'true' : 'false'}
                     onClick={() => {
+                      if (performance.now() < suppressClickUntilRef.current) return;
                       if (!isActive) {
                         goToProject(index);
                       }
@@ -1071,42 +805,47 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                         isActive ? 'is-active-card' : 'cursor-pointer'
                       }`}
                     >
-                      {/* Hero Section Preview Picture */}
+                      {/* Live Website Hero Screenshot */}
                       <a
                         href={project.href}
-                        target={project.isExternal ? '_blank' : undefined}
-                        rel={project.isExternal ? 'noopener noreferrer' : undefined}
-                        onClick={(e) => handleCardActionClick(e, project, index)}
-                        aria-label={`Open ${project.name} project preview`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => handleCardActionClick(e, index)}
+                        aria-label={`Visit ${project.name} live website (${project.displayUrl})`}
                         className="vl-project-preview-link"
                       >
                         <div className="vl-project-preview-canvas">
-                          {renderProjectPreview(project.id)}
+                          <img
+                            src={project.imagePath}
+                            alt={`${project.name} — ${project.tagline}`}
+                            loading={index < 2 ? 'eager' : 'lazy'}
+                            decoding="async"
+                            draggable={false}
+                            className="w-full h-full object-cover object-top select-none"
+                          />
                         </div>
                         <div className="vl-project-preview-sheen" aria-hidden="true" />
                       </a>
 
-                      {/* Brand Name Link Underneath Preview (no domain extension displayed) */}
+                      {/* Project Brand Link Underneath Screenshot */}
                       <a
                         href={project.href}
-                        target={project.isExternal ? '_blank' : undefined}
-                        rel={project.isExternal ? 'noopener noreferrer' : undefined}
-                        onClick={(e) => handleCardActionClick(e, project, index)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => handleCardActionClick(e, index)}
                         data-testid={`work-link-${project.id}`}
                         className="vl-project-footer-link"
                       >
-                        <div className="vl-project-meta">
-                          <span className="vl-project-num">{project.number}</span>
-                          <span className="vl-project-name">{project.name}</span>
-                          <span className="hidden sm:inline-block text-xs text-[#111111]/45 font-medium pl-1">
+                        <div className="vl-project-meta min-w-0">
+                          <span className="vl-project-num shrink-0">{project.number}</span>
+                          <span className="vl-project-name truncate">{project.name}</span>
+                          <span className="hidden sm:inline-block text-xs text-[#111111]/45 font-medium pl-1 truncate">
                             · {project.category}
                           </span>
                         </div>
 
-                        <div className="vl-project-action-wrap">
-                          <span className="vl-project-visit-hint">
-                            {project.isExternal ? 'Visit' : 'Explore'}
-                          </span>
+                        <div className="vl-project-action-wrap shrink-0">
+                          <span className="vl-project-visit-hint">Visit</span>
                           <span className="vl-project-arrow-btn" aria-hidden="true">
                             <svg
                               viewBox="0 0 24 24"
@@ -1129,12 +868,38 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               })}
             </div>
 
+            {/* Mobile & Tablet Live Horizontal Swipe Progress Rail & Subtle Gesture Cue */}
+            <div className="mt-4 lg:hidden flex flex-col gap-2">
+              <div
+                aria-hidden="true"
+                className="w-full h-[2.5px] bg-[#111111]/10 rounded-full overflow-hidden"
+              >
+                <div
+                  ref={swipeBarFillRef}
+                  data-testid="work-swipe-progress-fill"
+                  className="h-full w-full bg-[#1557F5] origin-left will-change-transform"
+                  style={{ transform: `scaleX(${(1 / totalProjects).toFixed(4)})` }}
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-3 text-[11px] font-medium tracking-[0.04em] text-[#111111]/55">
+                <span className="transition-opacity duration-300 truncate">
+                  {hasSwipedOnce
+                    ? SHOWCASE_PROJECTS[activeIndex]?.category
+                    : 'Swipe horizontally to explore'}
+                </span>
+                <span className="font-mono-num text-[#111111]/50 shrink-0">
+                  {SHOWCASE_PROJECTS[activeIndex]?.displayUrl}
+                </span>
+              </div>
+            </div>
+
             {/* Pagination Dots Below the Carousel */}
             <div
               role="tablist"
               aria-label="Project showcase pagination"
               data-testid="work-pagination-dots"
-              className="mt-5 sm:mt-7 flex items-center justify-center gap-2.5"
+              className="mt-2 sm:mt-4 lg:mt-7 flex items-center justify-center gap-0 sm:gap-1"
             >
               {SHOWCASE_PROJECTS.map((project, index) => {
                 const isActive = index === activeIndex;
@@ -1147,12 +912,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     aria-label={`Show project ${project.number} ${project.name}`}
                     data-testid={`work-dot-${project.id}`}
                     onClick={() => goToProject(index)}
-                    className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      isActive
-                        ? 'w-8 bg-[#1557F5] shadow-[0_0_12px_rgba(21,87,245,0.45)]'
-                        : 'w-2.5 bg-[#111111]/20 hover:bg-[#1557F5]/50'
-                    }`}
-                  />
+                    className="group min-h-[44px] min-w-[26px] sm:min-w-[32px] px-1 sm:px-1.5 flex items-center justify-center cursor-pointer"
+                  >
+                    <span
+                      className={`block h-2.5 rounded-full transition-all duration-300 ${
+                        isActive
+                          ? 'w-6 sm:w-8 bg-[#1557F5] shadow-[0_0_12px_rgba(21,87,245,0.45)]'
+                          : 'w-2 sm:w-2.5 bg-[#111111]/20 group-hover:bg-[#1557F5]/50'
+                      }`}
+                    />
+                  </button>
                 );
               })}
             </div>

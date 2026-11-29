@@ -14,6 +14,8 @@ import {
   computeProjectColumnParallax,
   computeProcessTimelineState,
   computeProcessBulbState,
+  computeProjectSwipeProgress,
+  resolveProjectSwipeTarget,
 } from './validation';
 import { DEMO_PROJECTS_DATA, VALENCE_INSTAGRAM_DM_URL } from '../data/valenceData';
 
@@ -307,3 +309,36 @@ test('computeProcessBulbState starts OFF at Discover and progressively illuminat
   assert.equal(launch.haloOpacity, 1);
   assert.equal(launch.raysOpacity, 1);
 });
+
+test('computeProjectSwipeProgress interpolates continuously across cards and applies rubber-band damping at edges', () => {
+  // Swiping left by half a stride from card 0 moves halfway to card 1
+  const halfNext = computeProjectSwipeProgress(0, -120, 240, 5);
+  assert.equal(halfNext, 0.5);
+
+  // Pulling right past card 0 applies bounded elastic resistance
+  const leftEdge = computeProjectSwipeProgress(0, 180, 240, 5);
+  assert.ok(leftEdge < 0 && leftEdge >= -0.35);
+
+  // Pulling left past last card (index 4) applies bounded elastic resistance
+  const rightEdge = computeProjectSwipeProgress(4, -180, 240, 5);
+  assert.ok(rightEdge > 4 && rightEdge <= 4.35);
+});
+
+test('resolveProjectSwipeTarget supports short fast flicks, multi-card drags, and boundary clamping', () => {
+  // Small accidental touch jitter returns to start card
+  assert.equal(resolveProjectSwipeTarget(1, -12, -0.05, 240, 5), 1);
+
+  // Quick left flick (short distance, high velocity) advances cleanly to next card
+  assert.equal(resolveProjectSwipeTarget(0, -26, -0.58, 240, 5), 1);
+
+  // Quick right flick moves to previous card
+  assert.equal(resolveProjectSwipeTarget(2, 28, 0.62, 240, 5), 1);
+
+  // Strong continuous drag glides across up to 2 cards cleanly
+  assert.equal(resolveProjectSwipeTarget(0, -390, -0.35, 240, 5), 2);
+
+  // Boundary clamping prevents out-of-range indices
+  assert.equal(resolveProjectSwipeTarget(0, 140, 0.8, 240, 5), 0);
+  assert.equal(resolveProjectSwipeTarget(4, -220, -1.2, 240, 5), 4);
+});
+

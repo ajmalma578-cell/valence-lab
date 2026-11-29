@@ -35,6 +35,37 @@ export interface ProjectDemoItem {
   };
 }
 
+export type LiveProjectFilterGroup =
+  | 'All Work'
+  | 'E-Commerce'
+  | 'Business & Advisory'
+  | 'Architecture & Realty'
+  | 'Creative & Culture';
+
+export interface LiveProjectItem {
+  id:
+    | 'akritistudio'
+    | 'herbunic'
+    | 'inknsouls'
+    | 'magicmoments'
+    | 'skumarrealty'
+    | 'rudrakshvedhastudio'
+    | 'leapx'
+    | 'primelabuae'
+    | 'artiquedesign';
+  number: string;
+  name: string;
+  displayUrl: string;
+  href: string;
+  category: string;
+  filterGroup: Exclude<LiveProjectFilterGroup, 'All Work'>;
+  serviceId: string;
+  imagePath: string;
+  tagline: string;
+  description: string;
+  highlights: readonly string[];
+}
+
 export const MASCOT_HERO_IMAGE = '/assets/aistudio/image_f4c27848.png';
 export const MASCOT_CENTERED_PRESENTER_IMAGE = '/assets/aistudio/image_7fbc0f6d.png';
 export const MASCOT_WALKING_INTRO_IMAGE = '/assets/aistudio/image_c0b07820.png';
@@ -201,6 +232,188 @@ export const WHY_CHOOSE_US_DATA: ValueItem[] = [
     iconName: 'globe-2',
   },
 ];
+
+export const LIVE_PROJECT_FILTER_GROUPS: readonly LiveProjectFilterGroup[] = [
+  'All Work',
+  'E-Commerce',
+  'Business & Advisory',
+  'Architecture & Realty',
+  'Creative & Culture',
+] as const;
+
+export const LIVE_PROJECTS_DATA: readonly LiveProjectItem[] = [
+  {
+    id: 'akritistudio',
+    number: '01',
+    name: 'Akriti Studio',
+    displayUrl: 'www.akritistudio.com',
+    href: 'https://www.akritistudio.com',
+    category: 'Art & Online Courses',
+    filterGroup: 'Creative & Culture',
+    serviceId: 'business-websites',
+    imagePath: '/assets/aistudio/Screenshot_2026-11-29_120544_a822de81.png',
+    tagline: 'Be an Artist — Online Drawing Classes',
+    description:
+      'Vibrant course showcase built for an online drawing studio, pairing expressive brush-stroke artwork with clear course discovery and instant WhatsApp enrollment.',
+    highlights: [
+      'Expressive artist-first hero with custom brush visuals',
+      'Streamlined course browsing and inquiry actions',
+      'Direct WhatsApp student enrollment handoff',
+    ],
+  },
+  {
+    id: 'herbunic',
+    number: '02',
+    name: 'Herbunic',
+    displayUrl: 'www.herbunic.com',
+    href: 'https://www.herbunic.com',
+    category: 'Botanical E-Commerce',
+    filterGroup: 'E-Commerce',
+    serviceId: 'ecommerce',
+    imagePath: '/assets/aistudio/Screenshot_2026-11-29_120604_e3b4c313.png',
+    tagline: 'Pure Herbal Hair Care Storefront',
+    description:
+      'Direct-to-consumer e-commerce storefront for botanical hair care formulations, pairing warm editorial product storytelling with fast mobile checkout.',
+    highlights: [
+      'Flagship product showcase with prepaid shipping offers',
+      'Mobile-first shopping cart and customer accounts',
+      'Clean typography balanced with natural tones',
+    ],
+  },
+  {
+    id: 'inknsouls',
+    number: '03',
+    name: 'Ink N Souls',
+    displayUrl: 'www.inknsouls.com',
+    href: 'https://www.inknsouls.com',
+    category: 'Art & Poetry Community',
+    filterGroup: 'Creative & Culture',
+    serviceId: 'portfolios',
+    imagePath: '/assets/aistudio/Screenshot_2026-11-29_120628_5289b8b8.png',
+    tagline: 'Your Art. Our Collective Heartbeat.',
+    description:
+      'Collaborative art and poetry platform designed as a warm, gallery-inspired home where creators publish, search, and share words and visual artwork.',
+    highlights: [
+      'Atmospheric gallery hero with editorial serif typography',
+      'Integrated artwork search and poetry archive navigation',
+      'Member login and creator registration workflow',
+    ],
+  },
+  {
+    id: 'magicmoments',
+    number: '04',
+    name: 'Magic Moments',
+    displayUrl: 'www.magicmoments.co',
+    href: 'https://www.magicmoments.co',
+    category: 'Event Management',
+    filterGroup: 'Business & Advisory',
+    serviceId: 'business-websites',
+    imagePath: '/assets/aistudio/Screenshot_2026-11-29_120645_10f98711.png',
+    tagline: 'Events That Deliver Unforgettable Moments',
+    description:
+      'Bold visual flagship for an experiential event management agency, putting live installations, brand activations, and project galleries front and center.',
+    highlights: [
+      'Full-bleed event photography with high-impact typography',
+      'Structured services and past activations showcase',
+      'Direct inquiry pathways for brand and mall events',
+    ],
+  },
+  {
+    id: 'skumarrealty',
+    number: '05',
+    name: 'SKumar Realty',
+    displayUrl: 'www.skumarrealty.in',
+    href: 'https://www.skumarrealty.in',
+    category: 'Real Estate Advisory',
+    filterGroup: 'Architecture & Realty',
+    serviceId: 'business-websites',
+    imagePath: '/assets/aistudio/Screenshot_2026-11-29_120702_dbb30734.png',
+    tagline: 'Guiding You Through Every Square Foot',
+    description:
+      'Refined real estate advisory flagship helping buyers, sellers, and builders navigate property transactions with clarity and confidence.',
+    highlights: [
+      'Dual audience journeys tailored for Buyers and Builders',
+      'Architectural photography with calm editorial contrast',
+      'Curated advisory services and property gallery',
+    ],
+  },
+  {
+    id: 'rudrakshvedhastudio',
+    number: '06',
+    name: 'Rudraksh Vedha Studio',
+    displayUrl: 'www.rudrakshvedhastudio.com',
+    href: 'https://www.rudrakshvedhastudio.com',
+    category: 'Spiritual E-Commerce',
+    filterGroup: 'E-Commerce',
+    serviceId: 'ecommerce',
+    imagePath: '/assets/aistudio/Screenshot_2026-11-29_120513_b78a8c35.png',
+    tagline: 'Sacred Malas, Bracelets & Fragrances',
+    description:
+      'Atmospheric online store for spiritual wearables and fragrances, highlighting authentic craftsmanship with studio product photography and global order chat.',
+    highlights: [
+      'Category browsing across Malas, Pendants, and Bracelets',
+      'High-contrast dark studio photography showcase',
+      'Dedicated international order chat assistance',
+    ],
+  },
+  {
+    id: 'leapx',
+    number: '07',
+    name: 'LeapX Studio',
+    displayUrl: 'www.leapx.studio',
+    href: 'https://www.leapx.studio',
+    category: 'Growth & Digital Agency',
+    filterGroup: 'Business & Advisory',
+    serviceId: 'business-websites',
+    imagePath: '/assets/aistudio/Screenshot_2026-11-29_120739_73f2c263.png',
+    tagline: 'Design for Experience and Real Revenue',
+    description:
+      'High-impact digital studio site engineered around bold kinetic typography, 3D visual accents, and conversion-focused lead systems.',
+    highlights: [
+      'Kinetic hero typography paired with 3D visual elements',
+      'Clear revenue-focused positioning and direct CTAs',
+      'Instant Instagram and WhatsApp lead handoff',
+    ],
+  },
+  {
+    id: 'primelabuae',
+    number: '08',
+    name: 'Prime Lab UAE',
+    displayUrl: 'www.primelabuae.me',
+    href: 'https://www.primelabuae.me',
+    category: 'Engineering & Testing',
+    filterGroup: 'Business & Advisory',
+    serviceId: 'business-websites',
+    imagePath: '/assets/aistudio/Screenshot_2026-11-29_120757_55432600.png',
+    tagline: 'Permits, Lab Testing & Surveys Across Dubai',
+    description:
+      'Authoritative B2B corporate platform for a Dubai & UAE engineering consultancy serving contractors, consultants, and asset owners.',
+    highlights: [
+      'Dubai skyline hero signaling regional technical authority',
+      'Structured navigation for permits, lab testing, and surveys',
+      'High-contrast corporate identity with instant inquiry CTA',
+    ],
+  },
+  {
+    id: 'artiquedesign',
+    number: '09',
+    name: 'Artique Design',
+    displayUrl: 'www.artiquedesign.in',
+    href: 'https://www.artiquedesign.in',
+    category: 'Architecture & Restoration',
+    filterGroup: 'Architecture & Realty',
+    serviceId: 'portfolios',
+    imagePath: '/assets/aistudio/Screenshot_2026-11-29_120818_24dada37.png',
+    tagline: 'Architectural Consultancy for Restoration & Reuse',
+    description:
+      'Minimal architectural portfolio presenting contemporary residences, restoration work, and adaptive reuse projects framed with floating glass navigation.',
+    highlights: [
+      'Full-viewport architectural photography showcase',
+      'Floating translucent header with Swiss typography',
+      'Curated project portfolio and consultation workflow',
+    ],
+  },
+] as const;
 
 export const PROJECT_CATEGORIES = [
   'All Categories',
